@@ -1,97 +1,26 @@
 """Render both languages to docs/ using the Python standard library."""
+from argparse import ArgumentParser
+from datetime import date
 from html import escape
+import json
+import re
+from urllib.parse import urlsplit
 from pathlib import Path
 from shutil import copytree
+from tempfile import TemporaryDirectory
 import os
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs"
 SITE_URL = os.environ.get("NIEGE_SITE_URL", "https://niege9292.github.io").rstrip("/")
 GITHUB = "https://github.com/niege9292"
-ISSUES = GITHUB + "/niege9292.github.io/issues/new?template=collaboration.md"
 DATE = '<time datetime="2026-12-04">2026-12-04</time>'
 HOME, TOOLS, ARTICLE, PRODUCT = "", "tools/", "notes/text-cleaner/", "products/text-cleaner/"
 
-TEXT = {
-    "zh": {
-        "lang": "zh-CN", "alt_lang": "en", "switch": "EN", "skip": "跳到正文",
-        "light": "切换浅色模式", "dark": "切换深色模式", "back": "回到首页",
-        "nav": (("products", "产品"), ("tools", "免费工具"), ("notes", "文章"), ("contact", "合作")),
-        "hero_title": '把麻烦<br><span class="accent">做成工具</span>',
-        "role": "独立开发者 · AI 产品创作者",
-        "hero": "我是 Niege，八步赶蝉。我做 AI 应用、效率工具和内容创作工具，想让每天重复的小事更省力。",
-        "browse": "查看产品方向", "try": "试用文本整理器",
-        "about": "关于我", "about_text": "我关注工作里反复出现的具体问题。把原始素材整理成能继续处理的内容，把一次次手动操作变成一个顺手的小工具。",
-        "products": "产品矩阵", "matrix_desc": "目前关注三个方向。能直接使用的工具列在下方。",
-        "areas": (
-            ("AI 应用", "把 AI 用在明确的任务里，让构思、整理与迭代更容易。"),
-            ("效率工具", "减少复制、格式整理和转换中的重复操作。"),
-            ("内容创作工具", "让素材收集、写作和发布之间的衔接更顺手。"),
-        ),
-        "tools": "免费工具", "tool": "文本整理器", "tool_desc": "去掉每行首尾的空格，统一换行，按需压缩连续空行。文本在浏览器本地处理。",
-        "details": "详情与教程", "open": "打开工具", "notes": "文章", "updates": "更新动态",
-        "note": "整理文本时，哪些空格该保留？",
-        "note_desc": "从聊天记录、网页或草稿中复制文本后，先分清段落和缩进，再做清理。",
-        "update_title": "官网与文本整理器开放访问",
-        "update_desc": "首版提供中英文页面、浏览器文本整理工具和公开反馈入口。",
-        "contact": "合作与反馈",
-        "contact_desc": "欢迎交流明确的使用场景、工具反馈和合作想法。GitHub 讨论内容公开，请只分享适合公开的信息。",
-        "issue": "在 GitHub 发起讨论", "wechat": "公众号：在微信内搜索「八步赶蝉」。",
-        "input": "原始文本", "output": "整理结果", "collapse": "将多个连续空行压缩为一个",
-        "clear": "清空", "copy": "复制结果", "count": "共 {n} 行", "copied": "已复制。", "selected": "已选中结果，可手动复制。",
-        "noscript": "请启用 JavaScript 以在浏览器中使用此工具。",
-        "guide": "使用教程", "guide_steps": (
-            "把要整理的内容粘贴到「原始文本」。",
-            "根据需要选择是否压缩连续空行。每行首尾多余空格会自动移除。",
-            "检查结果，再点击「复制结果」带回原来的文档。",
-        ),
-        "download": "下载", "download_desc": "当前版本直接在浏览器使用，暂无独立下载。",
-        "note_sections": (
-            ("先看段落", "保留有意义的段落边界。把许多连续空行压缩成一个空行，通常比删光空行更容易阅读。"),
-            ("留意有结构的缩进", "代码、Markdown 列表和一些逐行对齐的数据可能依赖缩进。处理这类内容之前保留原稿，或者只选取需要整理的普通段落。"),
-            ("整理后再复制", "先在结果区检查标题、段落边界和特殊字符，再复制到目标位置。这一步能减少重复粘贴和返工。"),
-        ),
-    },
-    "en": {
-        "lang": "en", "alt_lang": "zh-CN", "switch": "中文", "skip": "Skip to content",
-        "light": "Switch to light mode", "dark": "Switch to dark mode", "back": "Back to home",
-        "nav": (("products", "Products"), ("tools", "Tools"), ("notes", "Writing"), ("contact", "Contact")),
-        "hero_title": 'Tools for<br><span class="accent">everyday work</span>',
-        "role": "Independent developer · AI product creator",
-        "hero": "I’m Niege, also known as 八步赶蝉. I make AI applications, productivity utilities, and tools for people who create.",
-        "browse": "Explore what I build", "try": "Try Text Cleaner",
-        "about": "About Niege", "about_text": "I work on recurring, concrete problems, from turning raw material into something usable to replacing repetitive steps with a small utility.",
-        "products": "What I build", "matrix_desc": "Three areas I’m exploring. The tools you can use today are listed below.",
-        "areas": (
-            ("AI applications", "Use AI in well-defined tasks to make drafting, organizing, and refining easier."),
-            ("Productivity tools", "Cut down repetitive copying, formatting, and conversion."),
-            ("Creator tools", "Make it easier to move from collecting material to writing and publishing."),
-        ),
-        "tools": "Free tools", "tool": "Text Cleaner", "tool_desc": "Trim each line, normalize line breaks, and collapse extra blank lines. Processing happens inside your browser.",
-        "details": "Details and guide", "open": "Open tool", "notes": "Writing", "updates": "Updates",
-        "note": "Which whitespace is worth keeping?",
-        "note_desc": "When content comes from a chat, a webpage, or a draft, check its paragraphs and indentation before cleaning it.",
-        "update_title": "Website and Text Cleaner are available",
-        "update_desc": "The first release includes Chinese and English pages, an in-browser text utility, and a public feedback channel.",
-        "contact": "Collaboration and feedback",
-        "contact_desc": "Share a concrete use case, tool feedback, or an idea for working together. GitHub discussions here are public, so share only public information.",
-        "issue": "Start a GitHub issue", "wechat": "WeChat official account: search for 八步赶蝉 in WeChat.",
-        "input": "Original text", "output": "Cleaned text", "collapse": "Collapse consecutive blank lines",
-        "clear": "Clear", "copy": "Copy result", "count": "{n} lines", "copied": "Copied.", "selected": "Result selected. You can copy it manually.",
-        "noscript": "Enable JavaScript to use this tool in your browser.",
-        "guide": "How to use it", "guide_steps": (
-            "Paste the content you want to clean into Original text.",
-            "Choose whether to collapse consecutive blank lines. Text Cleaner automatically trims the edges of each line.",
-            "Review the result, then use Copy result to take it back to your document.",
-        ),
-        "download": "Download", "download_desc": "This version runs in the browser. A standalone download is currently unavailable.",
-        "note_sections": (
-            ("Look at paragraphs first", "Keep meaningful paragraph breaks. Collapsing multiple blank lines into one often makes a passage easier to read."),
-            ("Check structured indentation", "Code, Markdown lists, and some aligned data depend on indentation. Keep the original or select only the plain paragraphs you want to clean."),
-            ("Review before copying", "Look through the result for headings, paragraph breaks, and special characters before moving the text back to its destination."),
-        ),
-    },
-}
+TEXT = json.loads((ROOT / "content" / "ui.json").read_text(encoding="utf-8"))
+CATALOG = json.loads((ROOT / "content" / "catalog.json").read_text(encoding="utf-8"))
+PAGES = ("products/", "articles/", "works/", "lab/", "collaboration/", "about/")
+NAV = tuple(zip(PAGES, ("products", "articles", "works", "lab", "collab", "about")))
 
 
 def page_path(locale, route):
@@ -117,8 +46,8 @@ def shell(locale, route, title, description, content, script=""):
     base = href["up"]
     canonical = SITE_URL + "/" + page_path(locale, route)
     navigation = "".join(
-        f'<a href="{href["home"] if route else ""}#{target}">{label}</a>'
-        for target, label in t["nav"]
+        f'<a href="{base + page_path(locale, target)}"{nav_current(route, target)}>{t[label]}</a>'
+        for target, label in NAV
     )
     additional = f'<script defer src="{base}assets/{script}"></script>' if script else ""
     return f"""<!doctype html>
@@ -129,8 +58,8 @@ def shell(locale, route, title, description, content, script=""):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{escape(canonical)}">
-<link rel="alternate" hreflang="zh-CN" href="{SITE_URL}/{route}">
-<link rel="alternate" hreflang="en" href="{SITE_URL}/en/{route}">
+<link rel="alternate" hreflang="zh-CN" href="{escape(SITE_URL)}/{route}">
+<link rel="alternate" hreflang="en" href="{escape(SITE_URL)}/en/{route}">
 <link rel="icon" href="{base}assets/mark.svg" type="image/svg+xml">
 <script src="{base}assets/theme.js"></script>
 <link rel="stylesheet" href="{base}assets/site.css">
@@ -140,7 +69,7 @@ def shell(locale, route, title, description, content, script=""):
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top"><div class="nav wrap">
 <a class="brand" href="{href['home']}"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
-<nav class="navlinks" aria-label="{'主导航' if locale == 'zh' else 'Main navigation'}">{navigation}</nav>
+<nav class="navlinks" aria-label="{t['nav_label']}">{navigation}</nav>
 <div class="controls"><a hreflang="{t['alt_lang']}" lang="{t['alt_lang']}" href="{href['switch']}">{t['switch']}</a>
 <button class="theme" id="theme" type="button" data-light="{t['light']}" data-dark="{t['dark']}" aria-label="{t['dark']}">☾</button></div>
 </div></header>
@@ -149,31 +78,6 @@ def shell(locale, route, title, description, content, script=""):
 </body>
 </html>
 """
-
-
-def home(locale):
-    t = TEXT[locale]
-    links = local_links(locale, HOME)
-    cards = "".join(f'<section class="card"><h3>{name}</h3><p class="muted">{description}</p></section>' for name, description in t["areas"])
-    content = f"""<main id="main">
-<div class="hero wrap">
-<div><p class="kicker">{t['role']}</p><h1>{t['hero_title']}</h1><p class="lead">{t['hero']}</p>
-<div class="actions"><a class="button primary" href="#products">{t['browse']}</a><a class="button" href="{links['tools']}">{t['try']}</a></div></div>
-<figure class="stage" aria-hidden="true"><canvas></canvas><figcaption class="stage-caption mono">八步赶蝉 / NIEGE</figcaption></figure>
-</div>
-<section class="section" id="about"><div class="wrap intro"><h2>{t['about']}</h2><p class="desc">{t['about_text']}</p></div></section>
-<section class="section" id="products"><div class="wrap"><h2>{t['products']}</h2><p class="desc">{t['matrix_desc']}</p><div class="matrix">{cards}</div></div></section>
-<section class="section" id="tools"><div class="wrap"><h2>{t['tools']}</h2>
-<div class="feature"><div><h3>{t['tool']}</h3><p class="muted">{t['tool_desc']}</p></div>
-<div class="actions"><a href="{links['product']}">{t['details']}</a><a class="button primary" href="{links['tools']}">{t['open']}</a></div></div></div></section>
-<div class="section"><div class="wrap split">
-<section id="notes"><h2>{t['notes']}</h2><article class="entry"><span class="mono muted">{DATE}</span><h3><a href="{links['article']}">{t['note']}</a></h3><p class="muted">{t['note_desc']}</p></article></section>
-<section id="updates"><h2>{t['updates']}</h2><article class="entry"><span class="mono muted">{DATE}</span><h3>{t['update_title']}</h3><p class="muted">{t['update_desc']}</p></article></section>
-</div></div>
-<section class="section contact" id="contact"><div class="wrap intro"><h2>{t['contact']}</h2>
-<div><p class="desc">{t['contact_desc']}</p><p class="contact-links"><a href="{ISSUES}">{t['issue']}</a><a href="{GITHUB}">GitHub</a></p><p>{t['wechat']}</p></div></div></section>
-</main>"""
-    return shell(locale, HOME, "八步赶蝉 · Niege", t["hero"], content, "art.js")
 
 
 def detail(locale, route, heading, description, body, script=""):
@@ -219,14 +123,278 @@ def article(locale):
     return detail(locale, ARTICLE, t["note"], t["note_desc"], body)
 
 
+def nav_current(route, target):
+    return ' aria-current="page"' if route == target else ""
+
+
+def label(item, field, locale):
+    values = item[field]
+    return escape(values.get(locale) or values["zh"])
+
+
+def heading(locale, route, title, lead, body):
+    return shell(locale, route, title + " · Niege", lead, f"""<main id="main" class="wrap catalog">
+<header class="page-heading"><h1>{escape(title)}</h1><p class="desc">{escape(lead)}</p></header>
+{body}
+</main>""")
+
+
+def collection_item(locale, route, item):
+    ui = TEXT[locale]
+    base = local_links(locale, route)["up"]
+    kind = item["kind"]
+    group = "works/" if kind in ("stickers", "design") else "products/"
+    href = base + page_path(locale, group + item["slug"] + "/")
+    title = label(item, "title", locale)
+    description = label(item, "description", locale)
+    status = f'<span class="state {item["status"]}">{ui[item["status"]]}</span>' if "status" in item else ""
+    image = ""
+    if item.get("image"):
+        source = base + "assets/" + escape(item["image"])
+        image = f'<img class="card-image {kind}" src="{source}" alt="" loading="lazy" decoding="async">'
+    return f'<article class="catalog-item {kind}">{image}<div class="card-body">{status}<h3><a href="{href}">{title}</a></h3><p class="muted">{description}</p></div></article>'
+
+
+def card_group(locale, route, title, items, css=""):
+    if not items:
+        return ""
+    cards = "".join(collection_item(locale, route, item) for item in items)
+    return f'<section class="group"><h2>{title}</h2><div class="collection {css}">{cards}</div></section>'
+
+
+def articles_list(locale, articles, show_category=True):
+    ui = TEXT[locale]
+    rows = []
+    for item in articles:
+        category = f'<span>{label(item, "category", locale)}</span>' if show_category else ""
+        published = item["published_on"]
+        time = f'<time datetime="{escape(published)}">{escape(published)}</time>' if published else ui["date_missing"]
+        reviewed = item["reviewed_on"]
+        review = f'<span>{ui["reviewed"]} <time datetime="{escape(reviewed)}">{escape(reviewed)}</time></span>' if reviewed else ""
+        title = escape(item["title_original"])
+        rows.append(f"""<li><div class="row-meta">{category}<span>{time}</span>{review}</div>
+<a lang="zh-CN" href="{escape(item['url'])}">{title}</a><span class="source-label">{ui['read_original']}</span></li>""")
+    return '<ul class="reading-list">' + "".join(rows) + "</ul>"
+
+
+def home(locale):
+    ui = TEXT[locale]
+    path = lambda route: local_links(locale, HOME)["up"] + page_path(locale, route)
+    links = local_links(locale, HOME)
+    websites = [item for item in CATALOG["products"] if item["kind"] == "web"]
+    featured = [item for item in CATALOG["articles"] if item["featured"]]
+    content = f"""<main id="main">
+<div class="hero wrap lab-hero"><div><p class="kicker">{ui['hero']}</p><h1>{ui['headline']}<br>
+{ui['headline_end']}</h1>
+<p class="lead">{ui['intro']}</p><div class="actions"><a class="button primary" href="{path('products/')}">{ui['browse']}</a>
+<a class="button" href="{path('collaboration/')}">{ui['work_together']}</a></div></div>
+<figure class="stage" aria-hidden="true"><canvas></canvas><figcaption class="stage-caption mono">八步赶蝉 / NIEGE</figcaption></figure></div>
+<section class="section" id="products"><div class="wrap">
+{card_group(locale, HOME, ui['web'], websites)}
+<p class="actions index-links"><a href="{path('products/')}#mini">{ui['mini']}</a><a href="{path('works/')}">{ui['works']}</a><a href="{path('lab/')}">{ui['lab']}</a></p></div></section>
+<section class="section" id="notes"><div class="wrap">
+<div class="section-head"><h2>{ui['featured']}</h2><a href="{path('articles/')}">{ui['all_articles']}</a></div>
+{articles_list(locale, featured)}</div></section>
+<section class="section" id="tools"><div class="wrap">
+<div class="section-head"><h2>{ui['utility']}</h2><a href="{links['article']}">{ui['site_note']}</a></div>
+<div class="feature"><div><h3>{ui['tool']}</h3><p class="muted">{ui['tool_desc']}</p></div>
+<a class="button primary" href="{links['tools']}">{ui['open']}</a></div></div></section>
+<section class="section contact" id="contact"><div class="wrap intro"><h2>{ui['collab']}</h2>
+<div><p>{ui['service_intro']}</p><a class="button" href="{path('collaboration/')}">{ui['work_together']}</a></div></div></section>
+<div class="wrap home-about actions" id="about"><a href="{path('about/')}">{ui['about']}</a><a id="updates" href="{path('about/')}#updates">{ui['updates']}</a></div>
+</main>"""
+    return shell(locale, HOME, "八步赶蝉 · Niege", ui["intro"], content, "art.js")
+
+
+def products(locale):
+    ui = TEXT[locale]
+    route = "products/"
+    groups = {
+        kind: [item for item in CATALOG["products"] if item["kind"] == kind]
+        for kind in ("web", "mini")
+    }
+    body = f'<p class="catalog-jump"><a href="#mini">{ui["mini"]}</a></p>'
+    body += card_group(locale, route, ui["web"], groups["web"])
+    body += f'<div id="mini">{card_group(locale, route, ui["mini"], groups["mini"], "mini-grid")}</div>'
+    return heading(locale, route, ui["products"], ui["product_intro"], body)
+
+
+def archive(locale):
+    ui = TEXT[locale]
+    by_category = {}
+    for item in CATALOG["articles"]:
+        by_category.setdefault(item["category"]["zh"], []).append(item)
+    body = f'<p class="muted">{ui["original_language"]}</p>' if locale == "en" else ""
+    body += "".join(
+        f'<section class="group"><h2>{label(items[0], "category", locale)}</h2>{articles_list(locale, items, False)}</section>'
+        for items in by_category.values()
+    )
+    return heading(locale, "articles/", ui["articles"], ui["article_intro"], body)
+
+
+def works(locale):
+    ui = TEXT[locale]
+    body = "".join(
+        card_group(locale, "works/", ui[kind], [item for item in CATALOG["works"] if item["kind"] == kind])
+        for kind in ("stickers", "design")
+    )
+    return heading(locale, "works/", ui["works"], ui["works_intro"], body)
+
+
+def lab(locale):
+    ui = TEXT[locale]
+    sections = []
+    for status in ("development", "experiment"):
+        items = [item for item in CATALOG["lab"] if item["status"] == status]
+        rows = "".join(f'<li><h3>{label(item, "title", locale)}</h3><p>{label(item, "description", locale)}</p></li>' for item in items)
+        if rows:
+            sections.append(f'<section class="group"><h2>{ui[status]}</h2><ul class="lab-list">{rows}</ul></section>')
+    return heading(locale, "lab/", ui["lab"], ui["lab_intro"], "".join(sections))
+
+
+def collaboration(locale, preview_wechat):
+    ui = TEXT[locale]
+    cards = "".join(
+        f'<section class="card"><h2>{label(service, "title", locale)}</h2><p class="muted">{label(service, "description", locale)}</p></section>'
+        for service in CATALOG["services"]
+    )
+    contact = preview_wechat or CATALOG["contact"]["wechat_id"]
+    direct = f'<p><strong>{ui["wechat_contact"]}</strong> <span class="mono">{escape(contact)}</span></p>' if contact else ""
+    contact_note = f'<p class="muted">{ui["preview_contact"]}</p>' if preview_wechat else ""
+    body = f"""<div class="services">{cards}</div>
+<section class="brief"><h2>{ui['work_together']}</h2><p>{ui['brief']}</p>
+{direct}{contact_note}<p><strong>{ui['wechat_account']}</strong> {ui['wechat_search']}</p></section>"""
+    return heading(locale, "collaboration/", ui["collab"], ui["service_intro"], body)
+
+
+def about(locale):
+    ui = TEXT[locale]
+    body = f"""<div class="brief"><p><strong>{ui["wechat_account"]}</strong> {ui["wechat_search"]}</p>
+<a href="{GITHUB}">GitHub / niege9292</a></div>
+<section class="group" id="updates"><h2>{ui["updates"]}</h2><article class="entry">
+{DATE}<h3>{ui["update_title"]}</h3><p>{ui["update_desc"]}</p></article></section>"""
+    return heading(locale, "about/", ui["about"], ui["intro"], body)
+
+
+def item_detail(locale, item, group):
+    ui = TEXT[locale]
+    route = f"{group}/{item['slug']}/"
+    base = local_links(locale, route)["up"]
+    listing = base + page_path(locale, group + "/")
+    body = f'<p><a href="{listing}">{ui[group]}</a></p>'
+    url = item.get("url")
+    if "status" in item:
+        body += f'<p><span class="state {item["status"]}">{ui[item["status"]]}</span></p>'
+    if url:
+        body += f'<p><a class="button primary" href="{escape(url)}">{ui["visit"]}</a></p>'
+        check_label = {"homepage": "homepage_checked", "restricted": "limited"}.get(item.get("access_check"))
+        if check_label and item.get("checked_at"):
+            checked = escape(item["checked_at"])
+            body += f'<p class="muted">{ui[check_label]} · <time datetime="{checked}">{checked}</time></p>'
+    if item.get("image"):
+        src = base + "assets/" + escape(item["image"])
+        body += f'<p><a href="{src}">{ui["open_image"]}</a></p><img class="detail-image {item["kind"]}" src="{src}" alt="{label(item, "title", locale)}">'
+    if locale == "en" and item["kind"] in {"mini", "stickers"}:
+        body += f'<p lang="zh-CN">{label(item, "title", "zh")}</p>'
+    if item.get("image") and item["kind"] in {"mini", "stickers"}:
+        body += f'<p>{ui["scan"]} · {ui["scan_tip"]}</p>'
+    if item.get("credit"):
+        body += f'<p>{ui["sticker_credit"]} · {escape(item["credit"])}</p>'
+    if not item.get("image") and not url:
+        body += f'<p>{ui["entry_pending"]}</p>'
+    return detail(locale, route, item["title"].get(locale) or item["title"]["zh"], item["description"].get(locale) or item["description"]["zh"], body)
+
+
+def output_pages(locale, preview_wechat):
+    yield from (
+        (HOME, home(locale)), ("products/", products(locale)), ("articles/", archive(locale)),
+        ("works/", works(locale)), ("lab/", lab(locale)), ("collaboration/", collaboration(locale, preview_wechat)),
+        ("about/", about(locale)), (TOOLS, utility(locale)), (PRODUCT, product(locale)), (ARTICLE, article(locale)),
+    )
+    for group in ("products", "works"):
+        for item in CATALOG[group]:
+            yield f"{group}/{item['slug']}/", item_detail(locale, item, group)
+
+
+def validate_catalog():
+    ids = set()
+    slugs = {"text-cleaner"}
+    article_urls = set()
+    media = (ROOT / "source" / "assets" / "media").resolve()
+    allowed = {"products": {"mini", "web"}, "works": {"stickers", "design"}, "lab": {"lab"}}
+    for section, entries in CATALOG.items():
+        if section == "contact":
+            continue
+        for item in entries:
+            identifier = item["id"]
+            if identifier in ids or not re.fullmatch(r"[A-Z0-9]+", identifier):
+                raise ValueError(f"Duplicate or invalid ID: {identifier}")
+            ids.add(identifier)
+            if "slug" in item:
+                slug = item["slug"]
+                if slug in slugs or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+                    raise ValueError(f"Duplicate or invalid slug: {identifier}")
+                slugs.add(slug)
+            if section in allowed and item.get("kind") not in allowed[section]:
+                raise ValueError(f"Invalid category: {identifier}")
+            if section in {"products", "lab"} and item.get("status") not in {"available", "early", "development", "experiment"}:
+                raise ValueError(f"Invalid status: {identifier}")
+            for field in ("title", "description", "category"):
+                if field in item and any(not item[field].get(loc, "").strip() for loc in TEXT):
+                    raise ValueError(f"Missing translation: {identifier}/{field}")
+            url = item.get("url")
+            if url:
+                parsed = urlsplit(url)
+                if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+                    raise ValueError(f"Invalid public link: {identifier}")
+            if section == "articles":
+                if not url or urlsplit(url).hostname != "mp.weixin.qq.com" or url in article_urls or not item["title_original"].strip():
+                    raise ValueError(f"Missing or duplicate original article: {identifier}")
+                article_urls.add(url)
+            for field in ("published_on", "reviewed_on", "checked_at"):
+                if item.get(field):
+                    date.fromisoformat(item[field])
+            if item.get("image"):
+                file = (ROOT / "source" / "assets" / item["image"]).resolve()
+                if media not in file.parents or not file.is_file():
+                    raise ValueError(f"Missing or invalid media file: {identifier}")
+
+
+def write_site(output, preview_wechat):
+    output = output.resolve()
+    manifest_name = ".generated-files.json"
+    manifest = output / manifest_name
+    old = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else []
+    with TemporaryDirectory(prefix="niege-build-") as temp:
+        stage = Path(temp)
+        copytree(ROOT / "source" / "assets", stage / "assets")
+        (stage / ".nojekyll").touch()
+        for locale in TEXT:
+            for route, html in output_pages(locale, preview_wechat):
+                destination = stage / page_path(locale, route) / "index.html"
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_text(html, encoding="utf-8")
+        files = {path.relative_to(stage).as_posix() for path in stage.rglob("*") if path.is_file()}
+        stale = [output / path for path in set(old) - files]
+        if any(output not in candidate.resolve().parents or candidate == manifest for candidate in stale):
+            raise ValueError("Invalid path in generated file manifest")
+        copytree(stage, output, dirs_exist_ok=True)
+    for candidate in stale:
+        if candidate.is_file():
+            candidate.unlink()
+    manifest.write_text(json.dumps(sorted(files), indent=2) + "\n", encoding="utf-8")
+
+
 def main():
-    copytree(ROOT / "source" / "assets", OUTPUT / "assets", dirs_exist_ok=True)
-    (OUTPUT / ".nojekyll").touch()
-    for locale in TEXT:
-        for route, render in ((HOME, home), (TOOLS, utility), (PRODUCT, product), (ARTICLE, article)):
-            destination = OUTPUT / page_path(locale, route) / "index.html"
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_text(render(locale), encoding="utf-8")
+    parser = ArgumentParser()
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    preview_wechat = os.environ.get("NIEGE_PREVIEW_WECHAT")
+    if preview_wechat and (output == ROOT or ROOT in output.parents):
+        parser.error("Preview contact can only be rendered outside the repository")
+    validate_catalog()
+    write_site(output, preview_wechat)
 
 
 if __name__ == "__main__":

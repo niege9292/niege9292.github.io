@@ -1,0 +1,482 @@
+{
+  "products": [
+    {
+      "id": "MP02",
+      "slug": "ai-avatar-score",
+      "kind": "mini",
+      "title": {
+        "zh": "AI头像评分",
+        "en": "AI Avatar Score"
+      },
+      "description": {
+        "zh": "AI 应用",
+        "en": "AI app"
+      },
+      "status": "available",
+      "image": "media/mini/ai-avatar-score.png",
+      "url": null,
+      "checked_at": null
+    },
+    {
+      "id": "MP03",
+      "slug": "baby-stories",
+      "kind": "mini",
+      "title": {
+        "zh": "宝宝故事自动生成",
+        "en": "Baby Story Generator"
+      },
+      "description": {
+        "zh": "AI 亲子",
+        "en": "AI for families"
+      },
+      "status": "available",
+      "image": "media/mini/baby-stories.png",
+      "url": null,
+      "checked_at": null
+    },
+    {
+      "id": "MP04",
+      "slug": "link-to-card",
+      "kind": "mini",
+      "title": {
+        "zh": "链接转卡片助手",
+        "en": "Link to Card"
+      },
+      "description": {
+        "zh": "效率工具",
+        "en": "Productivity"
+      },
+      "status": "available",
+      "image": "media/mini/link-to-card.png",
+      "url": null,
+      "checked_at": null
+    },
+    {
+      "id": "MP05",
+      "slug": "photo-compress",
+      "kind": "mini",
+      "title": {
+        "zh": "照片压缩改大小助手",
+        "en": "Photo Compressor & Resizer"
+      },
+      "description": {
+        "zh": "图片工具",
+        "en": "Image utility"
+      },
+      "status": "available",
+      "image": "media/mini/photo-compress.png",
+      "url": null,
+      "checked_at": null
+    },
+    {
+      "id": "MP06",
+      "slug": "bamboo-cicada",
+      "kind": "mini",
+      "title": {
+        "zh": "竹知了挑战",
+        "en": "Bamboo Cicada Challenge"
+      },
+      "description": {
+        "zh": "微信小游戏",
+        "en": "WeChat Mini Game"
+      },
+      "status": "available",
+      "image": "media/mini/bamboo-cicada.png",
+      "url": null,
+      "checked_at": null
+    },
+    {
+      "id": "WEB01",
+      "slug": "inkloom",
+      "kind": "web",
+      "title": {
+        "zh": "墨构 · 网文作者工具箱",
+        "en": "Inkloom · Web Fiction Toolkit"
+      },
+      "description": {
+        "zh": "人物关系、剧情时间线、伏笔、世界观和一致性检查。",
+        "en": "Character relationships, plot timelines, foreshadowing, worldbuilding, and consistency checks."
+      },
+      "status": "early",
+      "image": null,
+      "url": "https://inkloom-writer.congenialledge4.chatgpt.site",
+      "access_check": "homepage",
+      "checked_at": "2026-12-06"
+    },
+    {
+      "id": "WEB02",
+      "slug": "time-into-story",
+      "kind": "web",
+      "title": {
+        "zh": "时光入戏",
+        "en": "Time Into Story"
+      },
+      "description": {
+        "zh": "面向短剧和小说创作者的中国历史穿越选题与时代资料工具。",
+        "en": "Chinese historical settings and time-travel story ideas for fiction and short drama creators."
+      },
+      "status": "early",
+      "image": null,
+      "url": "https://shiguang-zhinan-chronicle.congenialledge4.chatgpt.site",
+      "access_check": "homepage",
+      "checked_at": "2026-12-06"
+    },
+    {
+      "id": "WEB03",
+      "slug": "suishou-studio",
+      "kind": "web",
+      "title": {
+        "zh": "随手片场 · 微信贴图创作台",
+        "en": "Suishou Studio · WeChat Sticker Workspace"
+      },
+      "description": {
+        "zh": "面向贴图创作者的图片创作、配文和发布素材工作台。",
+        "en": "A workspace for sticker artwork, captions, and publishing materials."
+      },
+      "status": "early",
+      "image": null,
+      "url": "https://suishou-studio.congenialledge4.chatgpt.site",
+      "access_check": "homepage",
+      "checked_at": "2026-12-06"
+    }
+  ],
+  "works": [
+    {
+      "id": "ST01",
+      "slug": "low-battery-daily",
+      "kind": "stickers",
+      "title": {
+        "zh": "欠电团日常",
+        "en": "Low Battery Crew · Daily"
+      },
+      "description": {
+        "zh": "日常聊天",
+        "en": "Everyday conversations"
+      },
+      "image": "media/stickers/low-battery-daily.png",
+      "credit": "zhukang"
+    },
+    {
+      "id": "ST02",
+      "slug": "low-battery-work",
+      "kind": "stickers",
+      "title": {
+        "zh": "欠电团开工",
+        "en": "Low Battery Crew · At Work"
+      },
+      "description": {
+        "zh": "职场与 AI",
+        "en": "Work and AI"
+      },
+      "image": "media/stickers/low-battery-work.png",
+      "credit": "zhukang"
+    },
+    {
+      "id": "ST03",
+      "slug": "token-fever",
+      "kind": "stickers",
+      "title": {
+        "zh": "Token上头",
+        "en": "Token Fever"
+      },
+      "description": {
+        "zh": "AI 深度使用者",
+        "en": "For heavy AI users"
+      },
+      "image": "media/stickers/token-fever.jpg",
+      "credit": "zhukang"
+    }
+  ],
+  "articles": [
+    {
+      "id": "A01",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "普通人怎么用好AI？从聊天到做产品的36条实用方法",
+      "url": "https://mp.weixin.qq.com/s/_X6m-VNysGMUHoU9E2bL4A",
+      "featured": true,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A02",
+      "category": {
+        "zh": "行业观察",
+        "en": "Industry observations"
+      },
+      "title_original": "孙宇晨4小时访谈：AI、赚钱，以及普通人的机会",
+      "url": "https://mp.weixin.qq.com/s/vqBKrOEhQOfzWwni8C0JUQ",
+      "featured": false,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A03",
+      "category": {
+        "zh": "行业观察",
+        "en": "Industry observations"
+      },
+      "title_original": "Anthropic招股书：一家5岁的公司，正在冲击全球前10",
+      "url": "https://mp.weixin.qq.com/s/joBz5RTPzVMecRyQ3El92w",
+      "featured": false,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A04",
+      "category": {
+        "zh": "行业观察",
+        "en": "Industry observations"
+      },
+      "title_original": "当一个人开始拥有一个剧组的生产能力",
+      "url": "https://mp.weixin.qq.com/s/sC7vMl667FndJRZkn94Hdw",
+      "featured": true,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A05",
+      "category": {
+        "zh": "独立开发",
+        "en": "Independent development"
+      },
+      "title_original": "个人开发者0成本做AI小程序",
+      "url": "https://mp.weixin.qq.com/s/IURPv06JAuKDcLiWHDLXFw",
+      "featured": true,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A06",
+      "category": {
+        "zh": "独立开发",
+        "en": "Independent development"
+      },
+      "title_original": "普通人如何用一个周末开发 3 个小程序",
+      "url": "https://mp.weixin.qq.com/s/amNgodMEQUFiQXnyYxH7ew",
+      "featured": true,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A07",
+      "category": {
+        "zh": "生活知识",
+        "en": "Life and health"
+      },
+      "title_original": "76 条医学常识",
+      "url": "https://mp.weixin.qq.com/s/A_8DLnW3huUwMS1PS7zV7A",
+      "featured": false,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A08",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "人类对 AI 的 15 个误解",
+      "url": "https://mp.weixin.qq.com/s/NCfmx4_bSBkr0gzk890tQA",
+      "featured": false,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A09",
+      "category": {
+        "zh": "效率技巧",
+        "en": "Productivity tips"
+      },
+      "title_original": "用好 Chrome 开发者工具",
+      "url": "https://mp.weixin.qq.com/s/XA2l5bR4VZ3ApTBZm5ynhA",
+      "featured": true,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A10",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "DeepSeek 50 个实用指令",
+      "url": "https://mp.weixin.qq.com/s/ocQtLk74ReoT9_KO6Z9hEw",
+      "featured": false,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A11",
+      "category": {
+        "zh": "效率技巧",
+        "en": "Productivity tips"
+      },
+      "title_original": "使用微信的 100 个小技巧",
+      "url": "https://mp.weixin.qq.com/s/pDIeIBG5aXfL6lZOb9jd9g",
+      "featured": false,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A12",
+      "category": {
+        "zh": "效率技巧",
+        "en": "Productivity tips"
+      },
+      "title_original": "怎么用 Web Scraper 爬取网页内容？",
+      "url": "https://mp.weixin.qq.com/s/d2cQl7DclXP1vr8NYFHFGw",
+      "featured": false,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A13",
+      "category": {
+        "zh": "效率技巧",
+        "en": "Productivity tips"
+      },
+      "title_original": "使用 Mac 的 97 个小技巧",
+      "url": "https://mp.weixin.qq.com/s/A5lLTsqX_DIOF8-X957mEQ",
+      "featured": true,
+      "published_on": null,
+      "reviewed_on": null,
+      "historical": true
+    }
+  ],
+  "lab": [
+    {
+      "id": "WEB05",
+      "slug": "quota-returned",
+      "kind": "lab",
+      "title": {
+        "zh": "额度回来了",
+        "en": "Quota Tracker"
+      },
+      "description": {
+        "zh": "整理各 AI 平台的额度、重置信息和使用记录。",
+        "en": "Organizing AI platform quotas, reset times, and usage records."
+      },
+      "status": "development"
+    },
+    {
+      "id": "LAB02",
+      "slug": "wechat-video",
+      "kind": "lab",
+      "title": {
+        "zh": "微信视频号下载工具",
+        "en": "WeChat Channels Save Tool"
+      },
+      "description": {
+        "zh": "探索保存自己有权留存的视频内容。",
+        "en": "Exploring ways to save videos you have permission to keep."
+      },
+      "status": "development"
+    },
+    {
+      "id": "LAB03",
+      "slug": "ai-reader",
+      "kind": "lab",
+      "title": {
+        "zh": "AI 阅读助手",
+        "en": "AI Reading Assistant"
+      },
+      "description": {
+        "zh": "探索在本地处理已正常打开的公众号文章，并导出便于归档的格式。",
+        "en": "Exploring local processing and archival exports for WeChat articles already opened normally."
+      },
+      "status": "development"
+    },
+    {
+      "id": "EXP01",
+      "slug": "story-development",
+      "kind": "lab",
+      "title": {
+        "zh": "小说、短剧与 AI 影像",
+        "en": "Fiction, short drama, and AI video"
+      },
+      "description": {
+        "zh": "探索选题、写作和影像创作流程。",
+        "en": "Exploring research, writing, and visual production workflows."
+      },
+      "status": "experiment"
+    },
+    {
+      "id": "EXP02",
+      "slug": "global-products",
+      "kind": "lab",
+      "title": {
+        "zh": "出海产品与 YouTube",
+        "en": "Global products and YouTube"
+      },
+      "description": {
+        "zh": "探索面向不同语言用户的工具和内容。",
+        "en": "Exploring tools and content for audiences across languages."
+      },
+      "status": "experiment"
+    }
+  ],
+  "services": [
+    {
+      "id": "S01",
+      "title": {
+        "zh": "宣传与活动视觉",
+        "en": "Promotional and event design"
+      },
+      "description": {
+        "zh": "商业宣传设计、海报、易拉宝、活动主视觉、背景陈列。",
+        "en": "Promotional visuals, posters, roll-up banners, event identities, and backdrops."
+      }
+    },
+    {
+      "id": "S02",
+      "title": {
+        "zh": "应用与工具定制",
+        "en": "Custom apps and tools"
+      },
+      "description": {
+        "zh": "微信小程序、网站与实用工具定制开发。",
+        "en": "Custom WeChat Mini Programs, websites, and utilities."
+      }
+    },
+    {
+      "id": "S03",
+      "title": {
+        "zh": "AI 应用与工作流",
+        "en": "AI applications and workflows"
+      },
+      "description": {
+        "zh": "内容生产、资料处理、自动化和效率提升方案。",
+        "en": "Content production, information processing, automation, and productivity workflows."
+      }
+    },
+    {
+      "id": "S04",
+      "title": {
+        "zh": "AI 创意项目",
+        "en": "Creative AI projects"
+      },
+      "description": {
+        "zh": "围绕真实需求，讨论原型、验证方法和可行的交付范围。",
+        "en": "Define a prototype, a way to test it, and a deliverable scope around an actual need."
+      }
+    }
+  ],
+  "contact": {
+    "wechat_id": null
+  }
+}

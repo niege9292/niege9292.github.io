@@ -1,0 +1,73 @@
+"""Check the rendered site without accessing external services."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+import re
+import sys
+
+from build import CATALOG, OUTPUT, page_path
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.ids = set()
+        self.refs = []
+        self.article_links = []
+        self.lang = ""
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "html":
+            self.lang = values.get("lang")
+        if "id" in values:
+            if values["id"] in self.ids:
+                raise ValueError(f"Duplicate HTML ID in {self.path.name}")
+            self.ids.add(values["id"])
+        if tag in {"img", "script", "link", "a"}:
+            for key in ("href", "src"):
+                if key not in values:
+                    continue
+                link = values[key]
+                if tag == "a" and urlsplit(link).hostname == "mp.weixin.qq.com":
+                    self.article_links.append(link)
+                asset = tag in {"img", "script"} or values.get("rel") in {"stylesheet", "icon"}
+                self.refs.append((link, asset))
+
+
+def check_site(output):
+    pages = {path: Page(path) for path in output.rglob("*.html")}
+    if not pages:
+        raise ValueError("Build docs before checking")
+    for path, page in pages.items():
+        relative = path.relative_to(output)
+        expected_lang = "en" if relative.parts[0] == "en" else "zh-CN"
+        assert page.lang == expected_lang, relative
+        for link, asset in page.refs:
+            parsed = urlsplit(link)
+            if parsed.netloc:
+                assert parsed.scheme == "https" and not asset, (relative, link)
+                continue
+            assert not parsed.scheme, (relative, link)
+            target = (path.parent / parsed.path).resolve() if parsed.path else path
+            if target.is_dir():
+                target /= "index.html"
+            assert output in target.parents and target.is_file(), (relative, link)
+            if parsed.fragment:
+                assert target in pages and parsed.fragment in pages[target].ids, (relative, link)
+    for loc in ("zh", "en"):
+        for route, featured_only in (("", True), ("articles/", False)):
+            page = pages[output / page_path(loc, route) / "index.html"]
+            expected = {item["url"] for item in CATALOG["articles"] if not featured_only or item["featured"]}
+            assert set(page.article_links) == expected and len(page.article_links) == len(expected), route
+    sensitive = re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[A-Z0-9]{16})\b|-----BEGIN [A-Z ]*PRIVATE KEY-----")
+    for path in output.rglob("*"):
+        if path.suffix in {".html", ".js", ".css", ".json"}:
+            assert not sensitive.search(path.read_text(encoding="utf-8")), path.name
+    print(f"Verified {len(pages)} pages, local assets, links, language, archive and homepage recommendations.")
+
+
+if __name__ == "__main__":
+    check_site(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else OUTPUT)
