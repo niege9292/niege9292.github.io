@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiguang · Screen Recording · Niege</title>
+<meta name="description" content="Select a tab or window in a desktop browser to record video you have permission to keep. Authorized direct video file links are also supported.">
+<link rel="canonical" href="https://niege9292.github.io/en/tools/video-file-saver/">
+<link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/video-file-saver/">
+<link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/video-file-saver/">
+<link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<script defer src="../../../assets/product-tools.js"></script><script defer src="../../../assets/authorized-recorder.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="nav wrap">
+<a class="brand" href="../../../en/"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
+<nav class="navlinks" aria-label="Main navigation"><a href="../../../en/products/">Products</a><a href="../../../en/articles/">Writing</a><a href="../../../en/works/">Creative work</a><a href="../../../en/lab/">Lab</a><a href="../../../en/collaboration/">Collaboration</a><a href="../../../en/about/">About</a></nav>
+<div class="controls"><a hreflang="zh-CN" lang="zh-CN" href="../../../tools/video-file-saver/">中文</a>
+<button class="theme" id="theme" type="button" data-light="Switch to light mode" data-dark="Switch to dark mode" aria-label="Switch to dark mode">☾</button></div>
+</div></header>
+<main id="main" class="page wrap">
+<a href="../../../en/">Back to home</a>
+<h1>Shiguang · Screen Recording</h1><p class="desc">Select a tab or window in a desktop browser to record video you have permission to keep. Authorized direct video file links are also supported.</p>
+<p><a href="../../../en/products/video-file-saver/">Product details</a></p>
+<div class="product-tool" data-kind="video" data-nav="Product details" data-direct-mode="I have an authorized direct video link" data-input="Direct video file URL" data-filename="Save as (optional)" data-rights="I have permission to save this file" data-save="Download video file" data-browser="Open video in browser" data-note="Record content you are authorized to keep in a desktop browser, or save an MP4 or WebM file from an authorized direct link." data-constraint="In-page downloads support files up to 100 MB from servers that allow cross-origin requests. You can also open the original file in your browser." data-invalid="Enter a direct HTTPS link to an MP4 or WebM file." data-waiting="Reading video…" data-large="The file is over 100 MB. Open the original in your browser instead." data-not-video="The URL did not return MP4 or WebM video." data-failed="Your browser could not read this file. Open the original or choose a different direct link." data-saved="The file was handed to your browser to save.">
+<p>Record content you are authorized to keep in a desktop browser, or save an MP4 or WebM file from an authorized direct link.</p><section class="work-panel authorized-recorder" id="recording" data-unsupported="This browser cannot record the screen. Try a desktop browser that supports screen sharing and recording." data-selecting="Select what to record in the browser’s sharing dialog." data-recording="Recording. Use Stop recording or stop sharing in your browser when you are finished." data-silent="Recording video. The selected source did not provide audio." data-stopping="Preparing the recording…" data-ready="Recording ready to preview and download." data-limited="Reached the duration or file-size limit. You can preview and download the recorded portion." data-canceled="Recording did not start. You can choose a source again." data-empty="No video was captured. Try recording for a little longer." data-failed="The browser could not finish recording. Select a source and try again." data-cleared="Recording cleared. You can start another one.">
+<h2>Record a video you have open</h2>
+<p>Open the video in a desktop browser with screen-sharing support. Start recording, then select the video tab or window in the browser’s sharing dialog.</p>
+<label class="consent"><input id="recording-rights" type="checkbox" autocomplete="off">I published this content or have permission to record and save it</label>
+<label class="consent"><input id="recording-audio" type="checkbox" autocomplete="off">Include audio from the selected source when supported</label>
+<div class="actions">
+<button class="button primary" type="button" id="recording-start" disabled>Choose what to record</button>
+<button class="button" type="button" id="recording-stop" disabled>Stop recording</button>
+</div>
+<p class="muted">The recording stays on this page until you download it. Each recording is limited to 10 minutes and about 100 MB.</p>
+<p class="status" id="recording-status" role="status"></p>
+<div class="recording-preview" id="recording-preview" hidden>
+<video id="recording-video" controls playsinline preload="metadata" aria-label="Recording preview"></video>
+<div class="actions">
+<a class="button primary" id="recording-download" download>Download recording</a>
+<button class="button" type="button" id="recording-clear">Clear recording</button>
+</div>
+</div>
+<noscript><p>Enable JavaScript to record from this browser.</p></noscript>
+</section><details class="work-panel"><summary>I have an authorized direct video link</summary>
+<form id="product-form">
+<label for="video-url">Direct video file URL<input id="video-url" type="url" placeholder="https://example.com/video.mp4" required></label>
+<label for="video-filename">Save as (optional)<input id="video-filename" maxlength="120"></label>
+<label class="consent"><input id="video-rights" type="checkbox" required>I have permission to save this file</label>
+<div class="actions"><button class="button primary" id="video-save" type="submit">Download video file</button>
+<a class="button" id="video-original" target="_blank" rel="noopener noreferrer" hidden>Open video in browser</a></div>
+</form></details>
+<p class="status" id="product-status" role="status"></p><p class="muted">In-page downloads support files up to 100 MB from servers that allow cross-origin requests. You can also open the original file in your browser.</p></div>
+</main>
+<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+</body>
+</html>

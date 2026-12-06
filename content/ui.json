@@ -58,7 +58,7 @@
     "browse": "浏览产品",
     "work_together": "聊聊合作",
     "nav_label": "主导航",
-    "product_intro": "这里可以找到已可使用的微信小程序和仍在迭代的网站产品。",
+    "product_intro": "这里有面向创作者的网站工具、可直接在浏览器使用的工具，以及通过微信使用的小程序和小游戏。",
     "web": "网站产品",
     "mini": "微信小程序",
     "stickers": "微信表情包",
@@ -83,7 +83,7 @@
     "details": "查看详情",
     "entry_pending": "使用入口待补充",
     "limited": "本次访问检查受限",
-    "lab_intro": "开发中的项目与正在探索的题材。已可使用的项目集中在产品页，网站产品另标注早期迭代。",
+    "lab_intro": "这里记录正在探索的方向。已可使用的工具可从产品页打开。",
     "service_intro": "如果你有想实现的产品、创意，或者希望用 AI 解决一个实际问题，欢迎交流。",
     "brief": "初次沟通可以提供使用场景、预期成果和时间要求，我们一起确认范围与可行性。",
     "wechat_account": "公众号",
@@ -94,7 +94,18 @@
     "site_note": "站内笔记",
     "updates": "网站更新",
     "homepage_checked": "已核对公开首页，国内访问待测",
-    "headline_end": "也记录实践"
+    "headline_end": "也记录实践",
+    "browser_tools": "浏览器工具",
+    "try_product": "打开工具",
+    "get_mini": "微信使用",
+    "first_step": "从这里开始",
+    "bio_more": "更多关于我",
+    "bio_intro": "我是 Niege，也是公众号「八步赶蝉」的作者。做过互联网，也做过金融，现在独立开发 AI 产品和实用工具。",
+    "bio_background": [
+      "5 年互联网，曾在字节、轻芒、BOSS 直聘工作。",
+      "5 年金融，曾在中信银行工作。"
+    ],
+    "bio_focus": "平时关注 AI 产品与工作流，也关注美股、比特币和出海业务。日常高频使用 ChatGPT 和 Claude。"
   },
   "en": {
     "lang": "en",
@@ -155,7 +166,7 @@
     "browse": "Browse products",
     "work_together": "Work together",
     "nav_label": "Main navigation",
-    "product_intro": "Find available WeChat Mini Programs and early-stage web products.",
+    "product_intro": "Find web workspaces for creators, tools that run in your browser, and Mini Programs and games you can open in WeChat.",
     "web": "Web products",
     "mini": "WeChat Mini Programs",
     "stickers": "WeChat stickers",
@@ -180,7 +191,7 @@
     "details": "View details",
     "entry_pending": "Access details pending",
     "limited": "Access check returned a restriction",
-    "lab_intro": "Work under development and topics I’m exploring. The product catalog lists available tools and labels early web releases.",
+    "lab_intro": "These are topics I’m exploring. Tools you can use now are in the product catalog.",
     "service_intro": "Get in touch if you have a product idea, a creative brief, or a practical problem you’d like to solve with AI.",
     "brief": "For an initial conversation, share the use case, desired outcome, and timing so we can agree on scope and feasibility.",
     "wechat_account": "WeChat Official Account",
@@ -191,6 +202,17 @@
     "site_note": "Site note",
     "updates": "Site updates",
     "homepage_checked": "Public homepage checked. Access from mainland China is unverified.",
-    "headline_end": "and field notes"
+    "headline_end": "and field notes",
+    "browser_tools": "Browser tools",
+    "try_product": "Open tool",
+    "get_mini": "Use in WeChat",
+    "first_step": "Get started",
+    "bio_more": "More about me",
+    "bio_intro": "I’m Niege, the writer behind 八步赶蝉 on WeChat. After working in internet companies and finance, I now build AI products and practical tools independently.",
+    "bio_background": [
+      "Five years in internet companies, including ByteDance, Qingmang, and BOSS Zhipin.",
+      "Five years in finance, including China CITIC Bank."
+    ],
+    "bio_focus": "I follow AI products and workflows, U.S. equities, Bitcoin, and businesses expanding internationally. ChatGPT and Claude are part of my daily work."
   }
 }

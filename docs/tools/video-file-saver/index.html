@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光 · 视频号录屏保存 · Niege</title>
+<meta name="description" content="在桌面浏览器选择要录制的标签页或窗口，把你有权留存的视频内容保存为本地文件。也可以保存获授权的视频文件直链。">
+<link rel="canonical" href="https://niege9292.github.io/tools/video-file-saver/">
+<link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/video-file-saver/">
+<link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/video-file-saver/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/product-tools.js"></script><script defer src="../../assets/authorized-recorder.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="nav wrap">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
+<nav class="navlinks" aria-label="主导航"><a href="../../products/">产品</a><a href="../../articles/">文章</a><a href="../../works/">创作</a><a href="../../lab/">实验室</a><a href="../../collaboration/">合作</a><a href="../../about/">关于我</a></nav>
+<div class="controls"><a hreflang="en" lang="en" href="../../en/tools/video-file-saver/">EN</a>
+<button class="theme" id="theme" type="button" data-light="切换浅色模式" data-dark="切换深色模式" aria-label="切换深色模式">☾</button></div>
+</div></header>
+<main id="main" class="page wrap">
+<a href="../../">回到首页</a>
+<h1>拾光 · 视频号录屏保存</h1><p class="desc">在桌面浏览器选择要录制的标签页或窗口，把你有权留存的视频内容保存为本地文件。也可以保存获授权的视频文件直链。</p>
+<p><a href="../../products/video-file-saver/">返回产品详情</a></p>
+<div class="product-tool" data-kind="video" data-nav="返回产品详情" data-direct-mode="已有授权视频直链" data-input="可直接访问的视频文件链接" data-filename="保存名称（选填）" data-rights="我有权保存这个文件" data-save="下载视频文件" data-browser="在浏览器打开视频" data-note="桌面浏览器可录制你有权保存的内容。如果已有可访问的 MP4 或 WebM 直链，也可以直接保存文件。" data-constraint="站内下载支持允许跨域读取、大小不超过 100 MB 的视频。若源站限制，仍可通过浏览器打开源文件。" data-invalid="请输入 HTTPS 的 MP4 或 WebM 文件直链。" data-waiting="正在读取视频…" data-large="文件超过 100 MB，请使用浏览器打开源文件。" data-not-video="源地址返回的内容不是 MP4 或 WebM 视频。" data-failed="浏览器无法读取此文件。可以打开源文件，或换一个可直接访问的链接。" data-saved="已交给浏览器保存。">
+<p>桌面浏览器可录制你有权保存的内容。如果已有可访问的 MP4 或 WebM 直链，也可以直接保存文件。</p><section class="work-panel authorized-recorder" id="recording" data-unsupported="当前浏览器不支持屏幕录制。可在电脑上使用支持屏幕共享和录制的浏览器。" data-selecting="请在浏览器共享窗口中选择要录制的画面。" data-recording="正在录制。录完后点击「停止录制」，也可在浏览器中停止共享。" data-silent="正在录制画面，当前共享来源没有提供声音。" data-stopping="正在整理录制文件…" data-ready="录制完成，可以预览和下载。" data-limited="已达到时间或文件大小上限。可以预览并下载已录制的部分。" data-canceled="未开始录制。可以再次选择画面。" data-empty="本次没有生成可保存的画面。请延长录制时间后重试。" data-failed="浏览器未能完成录制。请重新选择画面后重试。" data-cleared="录制已清空，可以开始下一次录制。">
+<h2>录制已打开的视频</h2>
+<p>在支持屏幕共享的桌面浏览器中打开视频。开始录制后，在浏览器的共享窗口中选择视频所在标签页或窗口。</p>
+<label class="consent"><input id="recording-rights" type="checkbox" autocomplete="off">这是我发布的内容，或我已获得录制和保存的授权</label>
+<label class="consent"><input id="recording-audio" type="checkbox" autocomplete="off">录制共享来源的声音（浏览器支持时）</label>
+<div class="actions">
+<button class="button primary" type="button" id="recording-start" disabled>选择画面并录制</button>
+<button class="button" type="button" id="recording-stop" disabled>停止录制</button>
+</div>
+<p class="muted">录制暂存在当前页面，离开前请下载。每次最长 10 分钟，文件上限约 100 MB。</p>
+<p class="status" id="recording-status" role="status"></p>
+<div class="recording-preview" id="recording-preview" hidden>
+<video id="recording-video" controls playsinline preload="metadata" aria-label="录制预览"></video>
+<div class="actions">
+<a class="button primary" id="recording-download" download>下载录制文件</a>
+<button class="button" type="button" id="recording-clear">清空录制</button>
+</div>
+</div>
+<noscript><p>启用 JavaScript 后可以使用浏览器录制。</p></noscript>
+</section><details class="work-panel"><summary>已有授权视频直链</summary>
+<form id="product-form">
+<label for="video-url">可直接访问的视频文件链接<input id="video-url" type="url" placeholder="https://example.com/video.mp4" required></label>
+<label for="video-filename">保存名称（选填）<input id="video-filename" maxlength="120"></label>
+<label class="consent"><input id="video-rights" type="checkbox" required>我有权保存这个文件</label>
+<div class="actions"><button class="button primary" id="video-save" type="submit">下载视频文件</button>
+<a class="button" id="video-original" target="_blank" rel="noopener noreferrer" hidden>在浏览器打开视频</a></div>
+</form></details>
+<p class="status" id="product-status" role="status"></p><p class="muted">站内下载支持允许跨域读取、大小不超过 100 MB 的视频。若源站限制，仍可通过浏览器打开源文件。</p></div>
+</main>
+<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>额度回来了 · AI 额度倒计时 · Niege</title>
+<meta name="description" content="把 ChatGPT、Claude 等平台显示的额度恢复时间放在一起，查看倒计时，或导出日历事件。">
+<link rel="canonical" href="https://niege9292.github.io/tools/quota-returned/">
+<link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/quota-returned/">
+<link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/quota-returned/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/product-tools.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="nav wrap">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
+<nav class="navlinks" aria-label="主导航"><a href="../../products/">产品</a><a href="../../articles/">文章</a><a href="../../works/">创作</a><a href="../../lab/">实验室</a><a href="../../collaboration/">合作</a><a href="../../about/">关于我</a></nav>
+<div class="controls"><a hreflang="en" lang="en" href="../../en/tools/quota-returned/">EN</a>
+<button class="theme" id="theme" type="button" data-light="切换浅色模式" data-dark="切换深色模式" aria-label="切换深色模式">☾</button></div>
+</div></header>
+<main id="main" class="page wrap">
+<a href="../../">回到首页</a>
+<h1>额度回来了 · AI 额度倒计时</h1><p class="desc">把 ChatGPT、Claude 等平台显示的额度恢复时间放在一起，查看倒计时，或导出日历事件。</p>
+<p><a href="../../products/quota-returned/">返回产品详情</a></p>
+<div class="product-tool" data-kind="quota" data-nav="返回产品详情" data-platform="平台或模型" data-platform-hint="例如 ChatGPT · GPT-5" data-reset="平台显示的恢复时间" data-save="保存倒计时" data-edit-save="保存修改" data-cancel="取消编辑" data-items="我的倒计时" data-empty="添加第一条记录，方便安排下一次使用。" data-note="请从平台界面查看恢复时间，再手动填入。记录保存在当前浏览器，平台变动时请以实际显示为准。日历文件可导入日历应用。" data-edit="编辑" data-remove="移除" data-calendar="导出日历" data-ready="已到记录的恢复时间" data-remaining="剩余 {hours} 小时 {minutes} 分钟" data-storage-error="浏览器未能保存记录，刷新后本次变更会丢失。" data-invalid="请输入有效的平台名称和恢复时间。">
+<p>请从平台界面查看恢复时间，再手动填入。记录保存在当前浏览器，平台变动时请以实际显示为准。日历文件可导入日历应用。</p><form id="product-form" class="work-panel">
+<div class="field-pair"><label for="quota-platform">平台或模型<input id="quota-platform" required maxlength="80" placeholder="例如 ChatGPT · GPT-5"></label>
+<label for="quota-reset">平台显示的恢复时间<input id="quota-reset" type="datetime-local" required></label></div>
+<div class="actions"><button class="button primary" type="submit" id="quota-save">保存倒计时</button>
+<button class="button" type="button" id="quota-cancel" hidden>取消编辑</button></div>
+</form>
+<section class="work-panel"><h2>我的倒计时</h2><p id="quota-empty">添加第一条记录，方便安排下一次使用。</p><ul id="quota-list" class="quota-list"></ul></section>
+<p class="status" id="product-status" role="status"></p></div>
+</main>
+<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+</body>
+</html>

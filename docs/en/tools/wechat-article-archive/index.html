@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeChat Article Archiver · Niege</title>
+<meta name="description" content="Turn an article you have opened, or a local HTML file, into plain text, Markdown, or HTML for your notes or an AI reading workflow.">
+<link rel="canonical" href="https://niege9292.github.io/en/tools/wechat-article-archive/">
+<link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/wechat-article-archive/">
+<link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/wechat-article-archive/">
+<link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<script defer src="../../../assets/product-tools.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="nav wrap">
+<a class="brand" href="../../../en/"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
+<nav class="navlinks" aria-label="Main navigation"><a href="../../../en/products/">Products</a><a href="../../../en/articles/">Writing</a><a href="../../../en/works/">Creative work</a><a href="../../../en/lab/">Lab</a><a href="../../../en/collaboration/">Collaboration</a><a href="../../../en/about/">About</a></nav>
+<div class="controls"><a hreflang="zh-CN" lang="zh-CN" href="../../../tools/wechat-article-archive/">中文</a>
+<button class="theme" id="theme" type="button" data-light="Switch to light mode" data-dark="Switch to dark mode" aria-label="Switch to dark mode">☾</button></div>
+</div></header>
+<main id="main" class="page wrap">
+<a href="../../../en/">Back to home</a>
+<h1>WeChat Article Archiver</h1><p class="desc">Turn an article you have opened, or a local HTML file, into plain text, Markdown, or HTML for your notes or an AI reading workflow.</p>
+<p><a href="../../../en/products/wechat-article-archive/">Product details</a></p>
+<div class="product-tool" data-kind="archive" data-nav="Product details" data-source="Paste article text or HTML" data-file="Or import a local HTML or TXT file" data-picture-files="Local images to include in the HTML (optional)" data-prepare="Prepare archive" data-example="Try an example" data-result="Cleaned text" data-markdown="Download Markdown" data-html="Download HTML" data-copy="Copy plain text" data-note="Open the article normally first, then paste content you are entitled to archive or import a file you saved. Processing happens locally." data-constraint="Open WeChat share links in WeChat or your browser first. Image URLs appear at the end. Up to 10 MB of selected local images can be embedded in the exported HTML." data-size="File exceeds the 5 MB limit." data-empty="Paste article content or choose a file." data-invalid="No article text was found." data-copied="Copied." data-selected="Text selected for manual copying." data-failed="Could not read that file." data-images="Original image links" data-local-images="Local images" data-image-error="Choose PNG, JPEG, WebP, or GIF images totaling up to 10 MB.">
+<p>Open the article normally first, then paste content you are entitled to archive or import a file you saved. Processing happens locally.</p><form id="product-form" class="work-panel">
+<label for="archive-input">Paste article text or HTML<textarea id="archive-input" rows="6"></textarea></label>
+<label for="archive-file">Or import a local HTML or TXT file<input id="archive-file" type="file" accept=".html,.htm,.txt,text/html,text/plain"></label>
+<label for="archive-images">Local images to include in the HTML (optional)<input id="archive-images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple></label>
+<div class="actions"><button class="button primary" type="submit">Prepare archive</button>
+<button class="button" type="button" id="archive-example">Try an example</button></div></form>
+<section class="work-panel" id="archive-result" hidden>
+<label for="archive-output">Cleaned text<textarea id="archive-output" rows="9" readonly></textarea></label>
+<div class="actions"><button class="button" type="button" id="archive-copy">Copy plain text</button>
+<button class="button primary" type="button" id="archive-markdown">Download Markdown</button>
+<button class="button" type="button" id="archive-html">Download HTML</button></div></section>
+<p class="status" id="product-status" role="status"></p><p class="muted">Open WeChat share links in WeChat or your browser first. Image URLs appear at the end. Up to 10 MB of selected local images can be embedded in the exported HTML.</p></div>
+</main>
+<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+</body>
+</html>

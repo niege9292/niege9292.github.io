@@ -9,11 +9,16 @@
         "en": "AI Avatar Score"
       },
       "description": {
-        "zh": "AI 应用",
-        "en": "AI app"
+        "zh": "上传一张头像，看看 AI 对头像风格的第一印象和趣味评分。结果仅供娱乐。",
+        "en": "Upload a profile picture for a playful AI first impression and score. Results are for entertainment."
+      },
+      "first_step": {
+        "zh": "在微信中点「点击分析」，选择一张头像图片。",
+        "en": "In WeChat, tap the analysis button and choose a profile picture."
       },
       "status": "available",
       "image": "media/mini/ai-avatar-score.png",
+      "screenshot": "media/mini/ai-avatar-score-screen.jpg",
       "url": null,
       "checked_at": null
     },
@@ -26,11 +31,16 @@
         "en": "Baby Story Generator"
       },
       "description": {
-        "zh": "AI 亲子",
-        "en": "AI for families"
+        "zh": "用孩子的昵称、年龄、冒险伙伴和主题，生成一篇适合亲子共读的定制故事。",
+        "en": "Use a child’s nickname, age, adventure companion, and a theme to generate a story to read together."
+      },
+      "first_step": {
+        "zh": "设置年龄，填写角色和主题，点击「给我一个哄娃灵感」。家长可以先读一遍再讲给孩子听。",
+        "en": "Set the age, add the characters and theme, then tap the orange button. Read the story before sharing it with your child."
       },
       "status": "available",
       "image": "media/mini/baby-stories.png",
+      "screenshot": "media/mini/baby-stories-screen.jpg",
       "url": null,
       "checked_at": null
     },
@@ -43,11 +53,16 @@
         "en": "Link to Card"
       },
       "description": {
-        "zh": "效率工具",
-        "en": "Productivity"
+        "zh": "把网页、文章链接或文字做成可保存的二维码图片或分享海报，方便线上转发和线下展示。",
+        "en": "Turn a website, article link, or text into a downloadable QR image or poster for sharing online or in print."
+      },
+      "first_step": {
+        "zh": "进入「火星制码」，粘贴链接或文字，点击「一键生成二维码」，然后保存图片。",
+        "en": "Open the Mars QR screen, paste a link or text, and tap Generate QR Code to save the image."
       },
       "status": "available",
       "image": "media/mini/link-to-card.png",
+      "screenshot": "media/mini/link-to-card-screen.jpg",
       "url": null,
       "checked_at": null
     },
@@ -60,11 +75,16 @@
         "en": "Photo Compressor & Resizer"
       },
       "description": {
-        "zh": "图片工具",
-        "en": "Image utility"
+        "zh": "调整照片宽高、压缩到指定的 KB 范围，也可以按一寸、二寸等规格裁剪证件照。",
+        "en": "Resize a photo, target a file size range in KB, or crop it to a standard ID-photo size."
+      },
+      "first_step": {
+        "zh": "进入「火星像素裁剪」，上传照片，选择证件照规格和文件大小范围，再点「生成并保存」。",
+        "en": "Open Mars Pixel Crop, upload a photo, choose an ID-photo preset and file size range, then generate and save."
       },
       "status": "available",
       "image": "media/mini/photo-compress.png",
+      "screenshot": "media/mini/photo-compress-screen.jpg",
       "url": null,
       "checked_at": null
     },
@@ -77,11 +97,16 @@
         "en": "Bamboo Cicada Challenge"
       },
       "description": {
-        "zh": "微信小游戏",
-        "en": "WeChat Mini Game"
+        "zh": "一款限时微信小游戏。围着竹知了滑动让它转起来，连续滑动可加成，挑战更高转速和分数。",
+        "en": "A timed WeChat mini game. Swipe around the bamboo cicada to spin it, keep your streak going, and aim for a higher speed and score."
+      },
+      "first_step": {
+        "zh": "开始后用手指绕着竹知了持续滑动，观察转速和当前得分。",
+        "en": "Start the game, circle the cicada with your finger, and watch your speed and score."
       },
       "status": "available",
       "image": "media/mini/bamboo-cicada.png",
+      "screenshot": "media/mini/bamboo-cicada-screen.jpg",
       "url": null,
       "checked_at": null
     },
@@ -94,14 +119,18 @@
         "en": "Inkloom · Web Fiction Toolkit"
       },
       "description": {
-        "zh": "人物关系、剧情时间线、伏笔、世界观和一致性检查。",
-        "en": "Character relationships, plot timelines, foreshadowing, worldbuilding, and consistency checks."
+        "zh": "给网文作者梳理长篇设定。整理人物关系、剧情时间线和伏笔，写到后面也能回查前文。",
+        "en": "Plan a long-running web novel. Organize character relationships, timeline events, and foreshadowing so you can check earlier chapters as you write."
       },
       "status": "early",
-      "image": null,
+      "image": "media/web/inkloom.jpg",
       "url": "https://inkloom-writer.congenialledge4.chatgpt.site",
       "access_check": "homepage",
-      "checked_at": "2026-12-06"
+      "checked_at": "2026-12-06",
+      "first_step": {
+        "zh": "点击「新建作品」，或先打开内置示例《雾港来信》。添加人物与关键事件后，再补关系、伏笔和世界观。无需登录，记录保存在当前设备。",
+        "en": "Start a new project or open the built-in sample. Add characters and timeline events first, then add relationships, plot clues, and worldbuilding. Projects stay on this device, with no sign-in required."
+      }
     },
     {
       "id": "WEB02",
@@ -112,14 +141,18 @@
         "en": "Time Into Story"
       },
       "description": {
-        "zh": "面向短剧和小说创作者的中国历史穿越选题与时代资料工具。",
-        "en": "Chinese historical settings and time-travel story ideas for fiction and short drama creators."
+        "zh": "给短剧与小说创作者找中国历史穿越的切入点。先找选题，再查时代背景，为选角、冲突和剧情走向做准备。",
+        "en": "Find a starting point for a Chinese-history time-travel story, then look up the period for character, conflict, and plot development."
       },
       "status": "early",
-      "image": null,
+      "image": "media/web/time-into-story.jpg",
       "url": "https://shiguang-zhinan-chronicle.congenialledge4.chatgpt.site",
       "access_check": "homepage",
-      "checked_at": "2026-12-06"
+      "checked_at": "2026-12-06",
+      "first_step": {
+        "zh": "点击「开始探索历史」，选择一个朝代，沿时间轴看人物与事件，再按需要查地图和服饰。",
+        "en": "Choose Start Exploring History, pick a dynasty, and browse people and events on its timeline. Use the maps and clothing references when needed."
+      }
     },
     {
       "id": "WEB03",
@@ -130,14 +163,78 @@
         "en": "Suishou Studio · WeChat Sticker Workspace"
       },
       "description": {
-        "zh": "面向贴图创作者的图片创作、配文和发布素材工作台。",
-        "en": "A workspace for sticker artwork, captions, and publishing materials."
+        "zh": "给微信贴图创作者整理一组作品。从拍摄单和参考人物出发，继续创作图片，再准备配文及发布素材。",
+        "en": "Plan a WeChat sticker set from a shot list and reference character, then organize the images, captions, and files you need to publish it."
       },
       "status": "early",
-      "image": null,
+      "image": "media/web/suishou-studio.jpg",
       "url": "https://suishou-studio.congenialledge4.chatgpt.site",
       "access_check": "homepage",
-      "checked_at": "2026-12-06"
+      "checked_at": "2026-12-06",
+      "first_step": {
+        "zh": "从「拍一组照片」开始，选内置 AI 模特与场景。需要生成图片时前往即梦，完成后回站挑片、配文、整理发布包。",
+        "en": "Start with a shoot, then choose a built-in AI model and scene. Generate the images in Jimeng and return to the studio to select, caption, and package them."
+      }
+    },
+    {
+      "id": "WEB05",
+      "slug": "quota-returned",
+      "kind": "tool",
+      "title": {
+        "zh": "额度回来了 · AI 额度倒计时",
+        "en": "Quota Reset · AI Countdown"
+      },
+      "description": {
+        "zh": "把 ChatGPT、Claude 等平台显示的额度恢复时间放在一起，查看倒计时，或导出日历事件。",
+        "en": "Track reset times shown by ChatGPT, Claude, and other platforms in one place, with countdowns and calendar export."
+      },
+      "status": "available",
+      "app": "quota",
+      "first_step": {
+        "zh": "从平台界面查到恢复时间，手动填入平台名称与日期时间。工具在浏览器保存记录。",
+        "en": "Enter the reset time shown in your platform. The tool stores your records in this browser."
+      },
+      "image": "media/tools/quota-returned.jpg"
+    },
+    {
+      "id": "LAB02",
+      "slug": "video-file-saver",
+      "kind": "tool",
+      "title": {
+        "zh": "拾光 · 视频号录屏保存",
+        "en": "Shiguang · Screen Recording"
+      },
+      "description": {
+        "zh": "在桌面浏览器选择要录制的标签页或窗口，把你有权留存的视频内容保存为本地文件。也可以保存获授权的视频文件直链。",
+        "en": "Select a tab or window in a desktop browser to record video you have permission to keep. Authorized direct video file links are also supported."
+      },
+      "status": "available",
+      "app": "video",
+      "first_step": {
+        "zh": "先正常打开你有权保存的内容，再在工具中选择对应屏幕或窗口。结束录制后预览并下载。",
+        "en": "Open the content you are entitled to keep, then select its screen or window in the tool. Stop to preview and save the recording."
+      },
+      "image": "media/tools/video-file-saver.jpg"
+    },
+    {
+      "id": "LAB03",
+      "slug": "wechat-article-archive",
+      "kind": "tool",
+      "title": {
+        "zh": "公众号文章归档助手",
+        "en": "WeChat Article Archiver"
+      },
+      "description": {
+        "zh": "把已打开的文章正文或本地 HTML 整理成纯文本、Markdown 或 HTML，方便交给 AI 阅读或留作笔记。",
+        "en": "Turn an article you have opened, or a local HTML file, into plain text, Markdown, or HTML for your notes or an AI reading workflow."
+      },
+      "status": "available",
+      "app": "archive",
+      "first_step": {
+        "zh": "在微信或浏览器正常打开正文，再复制内容或导入已保存的文件。可以先用示例试一下。",
+        "en": "Open the article normally, then paste its content or import a saved file. Try the built-in example to see how it works."
+      },
+      "image": "media/tools/wechat-article-archive.jpg"
     }
   ],
   "works": [
@@ -359,48 +456,6 @@
     }
   ],
   "lab": [
-    {
-      "id": "WEB05",
-      "slug": "quota-returned",
-      "kind": "lab",
-      "title": {
-        "zh": "额度回来了",
-        "en": "Quota Tracker"
-      },
-      "description": {
-        "zh": "整理各 AI 平台的额度、重置信息和使用记录。",
-        "en": "Organizing AI platform quotas, reset times, and usage records."
-      },
-      "status": "development"
-    },
-    {
-      "id": "LAB02",
-      "slug": "wechat-video",
-      "kind": "lab",
-      "title": {
-        "zh": "微信视频号下载工具",
-        "en": "WeChat Channels Save Tool"
-      },
-      "description": {
-        "zh": "探索保存自己有权留存的视频内容。",
-        "en": "Exploring ways to save videos you have permission to keep."
-      },
-      "status": "development"
-    },
-    {
-      "id": "LAB03",
-      "slug": "ai-reader",
-      "kind": "lab",
-      "title": {
-        "zh": "AI 阅读助手",
-        "en": "AI Reading Assistant"
-      },
-      "description": {
-        "zh": "探索在本地处理已正常打开的公众号文章，并导出便于归档的格式。",
-        "en": "Exploring local processing and archival exports for WeChat articles already opened normally."
-      },
-      "status": "development"
-    },
     {
       "id": "EXP01",
       "slug": "story-development",

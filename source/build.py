@@ -10,6 +10,9 @@ from shutil import copytree
 from tempfile import TemporaryDirectory
 import os
 
+from product_tools import RENDERERS, render_tool
+from recording_view import render_recording
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs"
 SITE_URL = os.environ.get("NIEGE_SITE_URL", "https://niege9292.github.io").rstrip("/")
@@ -49,7 +52,8 @@ def shell(locale, route, title, description, content, script=""):
         f'<a href="{base + page_path(locale, target)}"{nav_current(route, target)}>{t[label]}</a>'
         for target, label in NAV
     )
-    additional = f'<script defer src="{base}assets/{script}"></script>' if script else ""
+    scripts = (script,) if isinstance(script, str) and script else script
+    additional = "".join(f'<script defer src="{base}assets/{name}"></script>' for name in scripts)
     return f"""<!doctype html>
 <html lang="{t['lang']}">
 <head>
@@ -85,7 +89,7 @@ def detail(locale, route, heading, description, body, script=""):
     t = TEXT[locale]
     content = f"""<main id="main" class="page wrap">
 <a href="{links['home']}">{t['back']}</a>
-<h1>{heading}</h1><p class="desc">{description}</p>
+<h1>{escape(heading)}</h1><p class="desc">{escape(description)}</p>
 {body}
 </main>"""
     return shell(locale, route, heading + " · Niege", description, content, script)
@@ -148,11 +152,21 @@ def collection_item(locale, route, item):
     title = label(item, "title", locale)
     description = label(item, "description", locale)
     status = f'<span class="state {item["status"]}">{ui[item["status"]]}</span>' if "status" in item else ""
+    media = item.get("screenshot") if kind == "mini" else item.get("image")
     image = ""
-    if item.get("image"):
-        source = base + "assets/" + escape(item["image"])
+    if media:
+        source = base + "assets/" + escape(media)
         image = f'<img class="card-image {kind}" src="{source}" alt="" loading="lazy" decoding="async">'
-    return f'<article class="catalog-item {kind}">{image}<div class="card-body">{status}<h3><a href="{href}">{title}</a></h3><p class="muted">{description}</p></div></article>'
+    action = ""
+    if kind == "mini":
+        action = f'<a class="button compact" href="{href}#wechat">{ui["get_mini"]}</a>'
+    elif item.get("app"):
+        action = f'<a class="button primary compact" href="{base + page_path(locale, app_route(item))}">{ui["try_product"]}</a>'
+    elif kind == "web" and item.get("url"):
+        action = f'<a class="button primary compact" href="{escape(item["url"])}" rel="noreferrer">{ui["visit"]}</a>'
+    if action:
+        action = f'<div class="card-actions">{action}</div>'
+    return f'<article class="catalog-item {kind}">{image}<div class="card-body">{status}<h3><a href="{href}">{title}</a></h3><p class="muted">{description}</p>{action}</div></article>'
 
 
 def card_group(locale, route, title, items, css=""):
@@ -177,11 +191,18 @@ def articles_list(locale, articles, show_category=True):
     return '<ul class="reading-list">' + "".join(rows) + "</ul>"
 
 
+def biography(locale):
+    ui = TEXT[locale]
+    areas = "".join(f"<li>{escape(area)}</li>" for area in ui["bio_background"])
+    return f'<p>{escape(ui["bio_intro"])}</p><ul class="bio-background">{areas}</ul><p>{escape(ui["bio_focus"])}</p>'
+
+
 def home(locale):
     ui = TEXT[locale]
     path = lambda route: local_links(locale, HOME)["up"] + page_path(locale, route)
     links = local_links(locale, HOME)
     websites = [item for item in CATALOG["products"] if item["kind"] == "web"]
+    applications = [item for item in CATALOG["products"] if item["kind"] == "tool"]
     featured = [item for item in CATALOG["articles"] if item["featured"]]
     content = f"""<main id="main">
 <div class="hero wrap lab-hero"><div><p class="kicker">{ui['hero']}</p><h1>{ui['headline']}<br>
@@ -191,7 +212,11 @@ def home(locale):
 <figure class="stage" aria-hidden="true"><canvas></canvas><figcaption class="stage-caption mono">八步赶蝉 / NIEGE</figcaption></figure></div>
 <section class="section" id="products"><div class="wrap">
 {card_group(locale, HOME, ui['web'], websites)}
+{card_group(locale, HOME, ui['browser_tools'], applications)}
 <p class="actions index-links"><a href="{path('products/')}#mini">{ui['mini']}</a><a href="{path('works/')}">{ui['works']}</a><a href="{path('lab/')}">{ui['lab']}</a></p></div></section>
+<section class="section" id="about"><div class="wrap intro">
+<h2>{ui['about']}</h2><div>{biography(locale)}<p><a href="{path('about/')}">{ui['bio_more']}</a></p></div>
+</div></section>
 <section class="section" id="notes"><div class="wrap">
 <div class="section-head"><h2>{ui['featured']}</h2><a href="{path('articles/')}">{ui['all_articles']}</a></div>
 {articles_list(locale, featured)}</div></section>
@@ -201,7 +226,7 @@ def home(locale):
 <a class="button primary" href="{links['tools']}">{ui['open']}</a></div></div></section>
 <section class="section contact" id="contact"><div class="wrap intro"><h2>{ui['collab']}</h2>
 <div><p>{ui['service_intro']}</p><a class="button" href="{path('collaboration/')}">{ui['work_together']}</a></div></div></section>
-<div class="wrap home-about actions" id="about"><a href="{path('about/')}">{ui['about']}</a><a id="updates" href="{path('about/')}#updates">{ui['updates']}</a></div>
+<div class="wrap home-about actions"><a id="updates" href="{path('about/')}#updates">{ui['updates']}</a></div>
 </main>"""
     return shell(locale, HOME, "八步赶蝉 · Niege", ui["intro"], content, "art.js")
 
@@ -211,10 +236,11 @@ def products(locale):
     route = "products/"
     groups = {
         kind: [item for item in CATALOG["products"] if item["kind"] == kind]
-        for kind in ("web", "mini")
+        for kind in ("web", "tool", "mini")
     }
     body = f'<p class="catalog-jump"><a href="#mini">{ui["mini"]}</a></p>'
     body += card_group(locale, route, ui["web"], groups["web"])
+    body += card_group(locale, route, ui["browser_tools"], groups["tool"])
     body += f'<div id="mini">{card_group(locale, route, ui["mini"], groups["mini"], "mini-grid")}</div>'
     return heading(locale, route, ui["products"], ui["product_intro"], body)
 
@@ -269,7 +295,7 @@ def collaboration(locale, preview_wechat):
 
 def about(locale):
     ui = TEXT[locale]
-    body = f"""<div class="brief"><p><strong>{ui["wechat_account"]}</strong> {ui["wechat_search"]}</p>
+    body = f"""{biography(locale)}<div class="brief"><p><strong>{ui["wechat_account"]}</strong> {ui["wechat_search"]}</p>
 <a href="{GITHUB}">GitHub / niege9292</a></div>
 <section class="group" id="updates"><h2>{ui["updates"]}</h2><article class="entry">
 {DATE}<h3>{ui["update_title"]}</h3><p>{ui["update_desc"]}</p></article></section>"""
@@ -285,24 +311,53 @@ def item_detail(locale, item, group):
     url = item.get("url")
     if "status" in item:
         body += f'<p><span class="state {item["status"]}">{ui[item["status"]]}</span></p>'
-    if url:
-        body += f'<p><a class="button primary" href="{escape(url)}">{ui["visit"]}</a></p>'
+    if item.get("app"):
+        launch = base + page_path(locale, app_route(item))
+        body += f'<p><a class="button primary" href="{launch}">{ui["try_product"]}</a></p>'
+    elif url:
+        body += f'<p><a class="button primary" href="{escape(url)}" rel="noreferrer">{ui["visit"]}</a></p>'
         check_label = {"homepage": "homepage_checked", "restricted": "limited"}.get(item.get("access_check"))
         if check_label and item.get("checked_at"):
             checked = escape(item["checked_at"])
             body += f'<p class="muted">{ui[check_label]} · <time datetime="{checked}">{checked}</time></p>'
-    if item.get("image"):
-        src = base + "assets/" + escape(item["image"])
-        body += f'<p><a href="{src}">{ui["open_image"]}</a></p><img class="detail-image {item["kind"]}" src="{src}" alt="{label(item, "title", locale)}">'
+    if item.get("first_step"):
+        body += f'<section class="first-step"><h2>{ui["first_step"]}</h2><p>{label(item, "first_step", locale)}</p></section>'
     if locale == "en" and item["kind"] in {"mini", "stickers"}:
         body += f'<p lang="zh-CN">{label(item, "title", "zh")}</p>'
-    if item.get("image") and item["kind"] in {"mini", "stickers"}:
-        body += f'<p>{ui["scan"]} · {ui["scan_tip"]}</p>'
+    screenshot = item.get("screenshot")
+    if screenshot:
+        src = base + "assets/" + escape(screenshot)
+        body += f'<figure class="product-screenshot"><img src="{src}" alt="{label(item, "title", locale)}"></figure>'
+    if item.get("image"):
+        src = base + "assets/" + escape(item["image"])
+        action = f'<a href="{src}">{ui["open_image"]}</a>'
+        asset = f'<img class="detail-image {item["kind"]}" src="{src}" alt="{label(item, "title", locale)}">'
+        if item["kind"] == "mini":
+            body += f"""<details class="mini-access" id="wechat" open><summary>{ui["scan"]}</summary><p>{ui["scan_tip"]}</p>
+{asset}<p>{action}</p></details>"""
+        else:
+            body += f'<p>{action}</p>{asset}'
+            if item["kind"] == "stickers":
+                body += f'<p>{ui["scan"]} · {ui["scan_tip"]}</p>'
     if item.get("credit"):
         body += f'<p>{ui["sticker_credit"]} · {escape(item["credit"])}</p>'
-    if not item.get("image") and not url:
+    if not item.get("image") and not url and not item.get("app"):
         body += f'<p>{ui["entry_pending"]}</p>'
-    return detail(locale, route, item["title"].get(locale) or item["title"]["zh"], item["description"].get(locale) or item["description"]["zh"], body)
+    return detail(locale, route, item["title"][locale], item["description"][locale], body)
+
+
+def app_route(item):
+    return f"tools/{item['slug']}/"
+
+
+def tool_app(locale, item):
+    route = app_route(item)
+    backlink = local_links(locale, route)["up"] + page_path(locale, f"products/{item['slug']}/")
+    kind = item["app"]
+    extra = render_recording(locale) if kind == "video" else ""
+    scripts = ("product-tools.js", "authorized-recorder.js") if kind == "video" else "product-tools.js"
+    body = render_tool(kind, locale, backlink, extra)
+    return detail(locale, route, item["title"][locale], item["description"][locale], body, scripts)
 
 
 def output_pages(locale, preview_wechat):
@@ -314,6 +369,8 @@ def output_pages(locale, preview_wechat):
     for group in ("products", "works"):
         for item in CATALOG[group]:
             yield f"{group}/{item['slug']}/", item_detail(locale, item, group)
+            if item.get("app"):
+                yield app_route(item), tool_app(locale, item)
 
 
 def validate_catalog():
@@ -321,7 +378,7 @@ def validate_catalog():
     slugs = {"text-cleaner"}
     article_urls = set()
     media = (ROOT / "source" / "assets" / "media").resolve()
-    allowed = {"products": {"mini", "web"}, "works": {"stickers", "design"}, "lab": {"lab"}}
+    allowed = {"products": {"mini", "web", "tool"}, "works": {"stickers", "design"}, "lab": {"lab"}}
     for section, entries in CATALOG.items():
         if section == "contact":
             continue
@@ -339,7 +396,7 @@ def validate_catalog():
                 raise ValueError(f"Invalid category: {identifier}")
             if section in {"products", "lab"} and item.get("status") not in {"available", "early", "development", "experiment"}:
                 raise ValueError(f"Invalid status: {identifier}")
-            for field in ("title", "description", "category"):
+            for field in ("title", "description", "category", "first_step"):
                 if field in item and any(not item[field].get(loc, "").strip() for loc in TEXT):
                     raise ValueError(f"Missing translation: {identifier}/{field}")
             url = item.get("url")
@@ -354,10 +411,13 @@ def validate_catalog():
             for field in ("published_on", "reviewed_on", "checked_at"):
                 if item.get(field):
                     date.fromisoformat(item[field])
-            if item.get("image"):
-                file = (ROOT / "source" / "assets" / item["image"]).resolve()
-                if media not in file.parents or not file.is_file():
-                    raise ValueError(f"Missing or invalid media file: {identifier}")
+            if item.get("kind") == "tool" and item.get("app") not in RENDERERS:
+                raise ValueError(f"Unknown product tool: {identifier}")
+            for field in ("image", "screenshot"):
+                if item.get(field):
+                    file = (ROOT / "source" / "assets" / item[field]).resolve()
+                    if media not in file.parents or not file.is_file():
+                        raise ValueError(f"Missing or invalid media file: {identifier}")
 
 
 def write_site(output, preview_wechat):
