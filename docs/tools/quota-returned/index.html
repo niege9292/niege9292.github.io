@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>额度回来了 · AI 额度倒计时 · Niege</title>
-<meta name="description" content="把 ChatGPT、Claude 等平台显示的额度恢复时间放在一起，查看倒计时，或导出日历事件。">
+<title>额度回来了 · AI 用量与重置 · Niege</title>
+<meta name="description" content="集中看多个 AI 工具的重置时间，按日、周、月统计真实 Token 用量。支持导入 Codex、Claude Code 和官方 API 用量数据。">
 <link rel="canonical" href="https://niege9292.github.io/tools/quota-returned/">
 <link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/quota-returned/">
 <link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/quota-returned/">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <script src="../../assets/theme.js"></script>
 <link rel="stylesheet" href="../../assets/site.css">
-<script defer src="../../assets/product-tools.js"></script>
+<script defer src="../../assets/product-tools.js"></script><script defer src="../../assets/token-usage.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -23,10 +23,25 @@
 </div></header>
 <main id="main" class="page wrap">
 <a href="../../">回到首页</a>
-<h1>额度回来了 · AI 额度倒计时</h1><p class="desc">把 ChatGPT、Claude 等平台显示的额度恢复时间放在一起，查看倒计时，或导出日历事件。</p>
+<h1>额度回来了 · AI 用量与重置</h1><p class="desc">集中看多个 AI 工具的重置时间，按日、周、月统计真实 Token 用量。支持导入 Codex、Claude Code 和官方 API 用量数据。</p>
 <p><a href="../../products/quota-returned/">返回产品详情</a></p>
-<div class="product-tool" data-kind="quota" data-nav="返回产品详情" data-platform="平台或模型" data-platform-hint="例如 ChatGPT · GPT-5" data-reset="平台显示的恢复时间" data-save="保存倒计时" data-edit-save="保存修改" data-cancel="取消编辑" data-items="我的倒计时" data-empty="添加第一条记录，方便安排下一次使用。" data-note="请从平台界面查看恢复时间，再手动填入。记录保存在当前浏览器，平台变动时请以实际显示为准。日历文件可导入日历应用。" data-edit="编辑" data-remove="移除" data-calendar="导出日历" data-ready="已到记录的恢复时间" data-remaining="剩余 {hours} 小时 {minutes} 分钟" data-storage-error="浏览器未能保存记录，刷新后本次变更会丢失。" data-invalid="请输入有效的平台名称和恢复时间。">
-<p>请从平台界面查看恢复时间，再手动填入。记录保存在当前浏览器，平台变动时请以实际显示为准。日历文件可导入日历应用。</p><form id="product-form" class="work-panel">
+<div class="product-tool" data-kind="quota" data-nav="返回产品详情" data-platform="平台或模型" data-platform-hint="例如 ChatGPT · GPT-5" data-reset="平台显示的恢复时间" data-save="保存倒计时" data-edit-save="保存修改" data-cancel="取消编辑" data-items="我的倒计时" data-empty="添加第一条记录，方便安排下一次使用。" data-note="请从平台界面查看恢复时间，再手动填入。记录保存在当前浏览器，平台变动时请以实际显示为准。日历文件可导入日历应用。" data-edit="编辑" data-remove="移除" data-calendar="导出日历" data-ready="已到记录的恢复时间" data-remaining="剩余 {hours} 小时 {minutes} 分钟" data-storage-error="浏览器未能保存记录，刷新后本次变更会丢失。" data-invalid="请输入有效的平台名称和恢复时间。"><section class="work-panel usage-dashboard" id="usage-dashboard" data-reading="正在汇总文件…" data-loaded="已导入 {n} 条日期及平台记录。" data-skipped="{n} 个文件未识别或超出本次导入上限。" data-no-data="选中的文件没有识别到用量。请检查格式。" data-storage="浏览器无法持久保存数据，本次仍可查看。" data-reset-label="{percent}% 已用，预计 {time} 重置">
+<h2>Token 用量</h2>
+<p>可导入 Codex / Claude Code 的 JSONL 日志、官方用量 API 的 JSON 响应或标准 CSV。文件只在此浏览器处理，只保存计数与日期。</p>
+<div class="usage-import"><label class="button primary compact">导入用量文件<input id="usage-files" type="file" accept=".jsonl,.json,.csv" multiple></label>
+<label class="button compact">选取日志文件夹<input id="usage-folder" type="file" webkitdirectory multiple></label></div>
+<details class="source-help"><summary>支持的文件</summary>
+<p>桌面端可选取本机 Codex sessions 或 Claude Code projects 的日志文件夹，也可选择单个文件。标准 CSV 首行是 date,platform,input_tokens,output_tokens，日期用 YYYY-MM-DD。</p><p>再次导入会替换同一数据来源的统计。</p></details>
+<p id="usage-status" role="status"></p>
+<label for="usage-date">统计日期 <input id="usage-date" type="date"></label>
+<dl class="usage-metrics"><div><dt>当天</dt><dd id="usage-day">—</dd></div><div><dt>本周（周一开始）</dt><dd id="usage-week">—</dd></div><div><dt>本月</dt><dd id="usage-month">—</dd></div></dl>
+<p id="usage-empty">导入用量后，这里会显示日、周、月的真实 Token 统计。</p>
+<div class="usage-table" id="usage-detail" hidden><table><thead><tr><th scope="col">来源</th><th scope="col">输入 Token</th><th scope="col">输出 Token</th><th scope="col">本月 总计</th></tr></thead><tbody id="usage-sources"></tbody></table></div>
+<section id="usage-quotas" hidden><h3>日志中的额度重置</h3><p class="muted">来自导入日志的最近一次配额快照，以上游为准。</p><ul id="usage-quota-list" class="quota-list"></ul></section>
+<p class="muted">ChatGPT 和 Claude 网页端的用量与订阅额度需从各自账户查看，本页无法直接读取。用量和配额是两套数据。</p>
+<div class="actions"><a href="https://chatgpt.com/codex/settings/usage" rel="noreferrer">查看 Codex 官方额度</a>
+<a href="https://claude.ai/settings/usage" rel="noreferrer">查看 Claude 官方额度</a></div>
+</section><p>请从平台界面查看恢复时间，再手动填入。记录保存在当前浏览器，平台变动时请以实际显示为准。日历文件可导入日历应用。</p><form id="product-form" class="work-panel">
 <div class="field-pair"><label for="quota-platform">平台或模型<input id="quota-platform" required maxlength="80" placeholder="例如 ChatGPT · GPT-5"></label>
 <label for="quota-reset">平台显示的恢复时间<input id="quota-reset" type="datetime-local" required></label></div>
 <div class="actions"><button class="button primary" type="submit" id="quota-save">保存倒计时</button>

@@ -181,58 +181,38 @@
       "slug": "quota-returned",
       "kind": "tool",
       "title": {
-        "zh": "额度回来了 · AI 额度倒计时",
-        "en": "Quota Reset · AI Countdown"
+        "zh": "额度回来了 · AI 用量与重置",
+        "en": "Quota Reset · AI Token Usage"
       },
       "description": {
-        "zh": "把 ChatGPT、Claude 等平台显示的额度恢复时间放在一起，查看倒计时，或导出日历事件。",
-        "en": "Track reset times shown by ChatGPT, Claude, and other platforms in one place, with countdowns and calendar export."
+        "zh": "集中看多个 AI 工具的重置时间，按日、周、月统计真实 Token 用量。支持导入 Codex、Claude Code 和官方 API 用量数据。",
+        "en": "Track reset times across AI tools and see real daily, weekly, and monthly token counts from Codex, Claude Code, and official API usage reports."
       },
       "status": "available",
       "app": "quota",
       "first_step": {
-        "zh": "从平台界面查到恢复时间，手动填入平台名称与日期时间。工具在浏览器保存记录。",
-        "en": "Enter the reset time shown in your platform. The tool stores your records in this browser."
+        "zh": "选一次日志文件夹或用量报告，就能汇总统计。Codex 日志里的额度快照会自动提取，其他平台的恢复时间可补在同一页。",
+        "en": "Choose a log folder or usage report to see the totals. Codex limit snapshots are picked up from the logs and other reset times can be recorded on the same page."
       },
       "image": "media/tools/quota-returned.jpg"
-    },
-    {
-      "id": "LAB02",
-      "slug": "video-file-saver",
-      "kind": "tool",
-      "title": {
-        "zh": "拾光 · 视频号录屏保存",
-        "en": "Shiguang · Screen Recording"
-      },
-      "description": {
-        "zh": "在桌面浏览器选择要录制的标签页或窗口，把你有权留存的视频内容保存为本地文件。也可以保存获授权的视频文件直链。",
-        "en": "Select a tab or window in a desktop browser to record video you have permission to keep. Authorized direct video file links are also supported."
-      },
-      "status": "available",
-      "app": "video",
-      "first_step": {
-        "zh": "先正常打开你有权保存的内容，再在工具中选择对应屏幕或窗口。结束录制后预览并下载。",
-        "en": "Open the content you are entitled to keep, then select its screen or window in the tool. Stop to preview and save the recording."
-      },
-      "image": "media/tools/video-file-saver.jpg"
     },
     {
       "id": "LAB03",
       "slug": "wechat-article-archive",
       "kind": "tool",
       "title": {
-        "zh": "公众号文章归档助手",
-        "en": "WeChat Article Archiver"
+        "zh": "链接转正文 · 给 AI 读",
+        "en": "Link Reader for AI"
       },
       "description": {
-        "zh": "把已打开的文章正文或本地 HTML 整理成纯文本、Markdown 或 HTML，方便交给 AI 阅读或留作笔记。",
-        "en": "Turn an article you have opened, or a local HTML file, into plain text, Markdown, or HTML for your notes or an AI reading workflow."
+        "zh": "AI 打不开链接时，粘贴公开网页链接，提取正文和出处，一键复制给 ChatGPT 或 Claude。也提供桌面书签，复制已正常打开的网页正文。",
+        "en": "When AI cannot open a link, paste the public URL to extract its text and source and copy them to ChatGPT or Claude. A desktop bookmark also copies the text of pages you already have open."
       },
       "status": "available",
       "app": "archive",
       "first_step": {
-        "zh": "在微信或浏览器正常打开正文，再复制内容或导入已保存的文件。可以先用示例试一下。",
-        "en": "Open the article normally, then paste its content or import a saved file. Try the built-in example to see how it works."
+        "zh": "先粘贴链接并点击「读取正文」，再点「复制给 AI」。有访问限制的页面，正常打开后可使用页面提供的书签复制正文。",
+        "en": "Paste a link, select Read page, then Copy for AI. For a page you can open normally but the reader cannot reach, use the provided bookmark to copy its text."
       },
       "image": "media/tools/wechat-article-archive.jpg"
     }
@@ -456,6 +436,20 @@
     }
   ],
   "lab": [
+    {
+      "id": "LAB02",
+      "slug": "wechat-channels-download",
+      "kind": "lab",
+      "status": "development",
+      "title": {
+        "zh": "微信视频号视频下载",
+        "en": "WeChat Channels Video Download"
+      },
+      "description": {
+        "zh": "目标是用分享链接下载有权保存的原视频文件。下载入口待验证。",
+        "en": "The goal is to download an original video file from its share link when you have permission. The download path is still being verified."
+      }
+    },
     {
       "id": "EXP01",
       "slug": "story-development",

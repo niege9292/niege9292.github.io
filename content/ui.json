@@ -105,7 +105,9 @@
       "5 年互联网，曾在字节、轻芒、BOSS 直聘工作。",
       "5 年金融，曾在中信银行工作。"
     ],
-    "bio_focus": "平时关注 AI 产品与工作流，也关注美股、比特币和出海业务。日常高频使用 ChatGPT 和 Claude。"
+    "bio_focus": "平时关注 AI 产品与工作流，也关注美股、比特币和出海业务。日常高频使用 ChatGPT 和 Claude。",
+    "video_status_title": "微信视频号视频下载",
+    "video_status_note": "目标是从视频号分享链接保存有权下载的原视频文件。这个下载入口仍待验证。"
   },
   "en": {
     "lang": "en",
@@ -213,6 +215,8 @@
       "Five years in internet companies, including ByteDance, Qingmang, and BOSS Zhipin.",
       "Five years in finance, including China CITIC Bank."
     ],
-    "bio_focus": "I follow AI products and workflows, U.S. equities, Bitcoin, and businesses expanding internationally. ChatGPT and Claude are part of my daily work."
+    "bio_focus": "I follow AI products and workflows, U.S. equities, Bitcoin, and businesses expanding internationally. ChatGPT and Claude are part of my daily work.",
+    "video_status_title": "WeChat Channels Video Download",
+    "video_status_note": "The goal is to download the original file from a WeChat Channels share link when authorized. The download path is still being verified."
   }
 }

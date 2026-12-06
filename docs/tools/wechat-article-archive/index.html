@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>公众号文章归档助手 · Niege</title>
-<meta name="description" content="把已打开的文章正文或本地 HTML 整理成纯文本、Markdown 或 HTML，方便交给 AI 阅读或留作笔记。">
+<title>链接转正文 · 给 AI 读 · Niege</title>
+<meta name="description" content="AI 打不开链接时，粘贴公开网页链接，提取正文和出处，一键复制给 ChatGPT 或 Claude。也提供桌面书签，复制已正常打开的网页正文。">
 <link rel="canonical" href="https://niege9292.github.io/tools/wechat-article-archive/">
 <link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/wechat-article-archive/">
 <link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/wechat-article-archive/">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <script src="../../assets/theme.js"></script>
 <link rel="stylesheet" href="../../assets/site.css">
-<script defer src="../../assets/product-tools.js"></script>
+<script defer src="../../assets/product-tools.js"></script><script defer src="../../assets/link-reader.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -23,10 +23,24 @@
 </div></header>
 <main id="main" class="page wrap">
 <a href="../../">回到首页</a>
-<h1>公众号文章归档助手</h1><p class="desc">把已打开的文章正文或本地 HTML 整理成纯文本、Markdown 或 HTML，方便交给 AI 阅读或留作笔记。</p>
+<h1>链接转正文 · 给 AI 读</h1><p class="desc">AI 打不开链接时，粘贴公开网页链接，提取正文和出处，一键复制给 ChatGPT 或 Claude。也提供桌面书签，复制已正常打开的网页正文。</p>
 <p><a href="../../products/wechat-article-archive/">返回产品详情</a></p>
-<div class="product-tool" data-kind="archive" data-nav="返回产品详情" data-source="粘贴正文或 HTML" data-file="或导入本地 HTML / TXT" data-picture-files="随 HTML 归档的本地配图（选填）" data-prepare="整理正文" data-example="试用示例" data-result="整理结果" data-markdown="下载 Markdown" data-html="下载 HTML" data-copy="复制纯文本" data-note="先在浏览器正常打开文章，再粘贴你有权归档的内容，或导入已保存的文件。处理在本地完成。" data-constraint="公众号分享链接需要先在微信或浏览器正常打开。图片链接会列在文末。可选取最多 10 MB 的本地配图，内嵌到 HTML 文件里。" data-size="文件过大，限 5 MB。" data-empty="请先输入正文或选择文件。" data-invalid="没有找到可整理的正文。" data-copied="已复制。" data-selected="已选中文字，可手动复制。" data-failed="无法读取此文件。" data-images="原图链接" data-local-images="本地配图" data-image-error="请选择总大小不超过 10 MB 的 PNG、JPG、WebP 或 GIF 图片。">
-<p>先在浏览器正常打开文章，再粘贴你有权归档的内容，或导入已保存的文件。处理在本地完成。</p><form id="product-form" class="work-panel">
+<div class="product-tool" data-kind="archive" data-nav="返回产品详情" data-manual="从已有的正文或本地文件导出" data-source="粘贴正文或 HTML" data-file="或导入本地 HTML / TXT" data-picture-files="随 HTML 归档的本地配图（选填）" data-prepare="整理正文" data-example="试用示例" data-result="整理结果" data-markdown="下载 Markdown" data-html="下载 HTML" data-copy="复制纯文本" data-note="先在浏览器正常打开文章，再粘贴你有权归档的内容，或导入已保存的文件。处理在本地完成。" data-constraint="公众号分享链接需要先在微信或浏览器正常打开。图片链接会列在文末。可选取最多 10 MB 的本地配图，内嵌到 HTML 文件里。" data-size="文件过大，限 5 MB。" data-empty="请先输入正文或选择文件。" data-invalid="没有找到可整理的正文。" data-copied="已复制。" data-selected="已选中文字，可手动复制。" data-failed="无法读取此文件。" data-images="原图链接" data-local-images="本地配图" data-image-error="请选择总大小不超过 10 MB 的 PNG、JPG、WebP 或 GIF 图片。"><section class="work-panel link-reader" id="link-reader" data-loading="正在读取网页正文…" data-invalid="请输入公开的 HTTPS 网页链接。请移除登录凭证、签名参数或内网地址。" data-blocked="没有取得可用的正文。可以正常打开原网页，再用下面的书签一键复制正文。" data-third="这次使用了 Jina Reader。" data-direct="已由浏览器直接提取正文。" data-copied="正文和来源已复制。" data-selected="已选中正文，可按复制键。">
+<form id="link-reader-form">
+<label for="link-reader-url">公开网页链接<input id="link-reader-url" type="url" placeholder="https://example.com/" inputmode="url" required></label>
+<div class="actions"><button class="button primary" type="submit" id="link-reader-submit">读取正文</button>
+<button class="button" type="button" id="link-reader-example">用示例链接试一次</button></div>
+</form>
+<p class="muted">只提交公开链接。浏览器无法直接读取时，会把网址交给第三方 Jina Reader 读取。请勿提交私人分享或登录链接。</p>
+<p id="link-reader-status" class="status" role="status"></p>
+<div id="link-reader-result" hidden>
+<label for="link-reader-text">正文与来源<textarea id="link-reader-text" rows="13" readonly></textarea></label>
+<div class="actions"><button class="button primary" id="link-reader-copy" type="button">复制给 AI</button>
+<button class="button" id="link-reader-download" type="button">下载 Markdown</button></div>
+</div></section>
+<section class="work-panel reader-bookmark"><h2>正常打开网页后，一键复制正文</h2><p>把这个按钮拖到桌面浏览器的书签栏。以后打开网页，点一次书签，即可复制当前页的正文与出处。</p>
+<a class="button" id="link-reader-bookmark" draggable="true">复制网页正文</a>
+<p class="muted">书签在当前网页本地工作，适用于你已正常打开的页面。微信内置浏览器可能不支持书签脚本。</p></section><details class="work-panel"><summary>从已有的正文或本地文件导出</summary><p>先在浏览器正常打开文章，再粘贴你有权归档的内容，或导入已保存的文件。处理在本地完成。</p><form id="product-form" class="work-panel">
 <label for="archive-input">粘贴正文或 HTML<textarea id="archive-input" rows="6"></textarea></label>
 <label for="archive-file">或导入本地 HTML / TXT<input id="archive-file" type="file" accept=".html,.htm,.txt,text/html,text/plain"></label>
 <label for="archive-images">随 HTML 归档的本地配图（选填）<input id="archive-images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple></label>
@@ -37,7 +51,7 @@
 <div class="actions"><button class="button" type="button" id="archive-copy">复制纯文本</button>
 <button class="button primary" type="button" id="archive-markdown">下载 Markdown</button>
 <button class="button" type="button" id="archive-html">下载 HTML</button></div></section>
-<p class="status" id="product-status" role="status"></p><p class="muted">公众号分享链接需要先在微信或浏览器正常打开。图片链接会列在文末。可选取最多 10 MB 的本地配图，内嵌到 HTML 文件里。</p></div>
+<p class="status" id="product-status" role="status"></p><p class="muted">公众号分享链接需要先在微信或浏览器正常打开。图片链接会列在文末。可选取最多 10 MB 的本地配图，内嵌到 HTML 文件里。</p></details></div>
 </main>
 <footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
 </body>

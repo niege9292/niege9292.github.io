@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WeChat Article Archiver · Niege</title>
-<meta name="description" content="Turn an article you have opened, or a local HTML file, into plain text, Markdown, or HTML for your notes or an AI reading workflow.">
+<title>Link Reader for AI · Niege</title>
+<meta name="description" content="When AI cannot open a link, paste the public URL to extract its text and source and copy them to ChatGPT or Claude. A desktop bookmark also copies the text of pages you already have open.">
 <link rel="canonical" href="https://niege9292.github.io/en/tools/wechat-article-archive/">
 <link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/wechat-article-archive/">
 <link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/wechat-article-archive/">
 <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
 <script src="../../../assets/theme.js"></script>
 <link rel="stylesheet" href="../../../assets/site.css">
-<script defer src="../../../assets/product-tools.js"></script>
+<script defer src="../../../assets/product-tools.js"></script><script defer src="../../../assets/link-reader.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,10 +23,24 @@
 </div></header>
 <main id="main" class="page wrap">
 <a href="../../../en/">Back to home</a>
-<h1>WeChat Article Archiver</h1><p class="desc">Turn an article you have opened, or a local HTML file, into plain text, Markdown, or HTML for your notes or an AI reading workflow.</p>
+<h1>Link Reader for AI</h1><p class="desc">When AI cannot open a link, paste the public URL to extract its text and source and copy them to ChatGPT or Claude. A desktop bookmark also copies the text of pages you already have open.</p>
 <p><a href="../../../en/products/wechat-article-archive/">Product details</a></p>
-<div class="product-tool" data-kind="archive" data-nav="Product details" data-source="Paste article text or HTML" data-file="Or import a local HTML or TXT file" data-picture-files="Local images to include in the HTML (optional)" data-prepare="Prepare archive" data-example="Try an example" data-result="Cleaned text" data-markdown="Download Markdown" data-html="Download HTML" data-copy="Copy plain text" data-note="Open the article normally first, then paste content you are entitled to archive or import a file you saved. Processing happens locally." data-constraint="Open WeChat share links in WeChat or your browser first. Image URLs appear at the end. Up to 10 MB of selected local images can be embedded in the exported HTML." data-size="File exceeds the 5 MB limit." data-empty="Paste article content or choose a file." data-invalid="No article text was found." data-copied="Copied." data-selected="Text selected for manual copying." data-failed="Could not read that file." data-images="Original image links" data-local-images="Local images" data-image-error="Choose PNG, JPEG, WebP, or GIF images totaling up to 10 MB.">
-<p>Open the article normally first, then paste content you are entitled to archive or import a file you saved. Processing happens locally.</p><form id="product-form" class="work-panel">
+<div class="product-tool" data-kind="archive" data-nav="Product details" data-manual="Export from text or a local file" data-source="Paste article text or HTML" data-file="Or import a local HTML or TXT file" data-picture-files="Local images to include in the HTML (optional)" data-prepare="Prepare archive" data-example="Try an example" data-result="Cleaned text" data-markdown="Download Markdown" data-html="Download HTML" data-copy="Copy plain text" data-note="Open the article normally first, then paste content you are entitled to archive or import a file you saved. Processing happens locally." data-constraint="Open WeChat share links in WeChat or your browser first. Image URLs appear at the end. Up to 10 MB of selected local images can be embedded in the exported HTML." data-size="File exceeds the 5 MB limit." data-empty="Paste article content or choose a file." data-invalid="No article text was found." data-copied="Copied." data-selected="Text selected for manual copying." data-failed="Could not read that file." data-images="Original image links" data-local-images="Local images" data-image-error="Choose PNG, JPEG, WebP, or GIF images totaling up to 10 MB."><section class="work-panel link-reader" id="link-reader" data-loading="Reading the page…" data-invalid="Enter a public HTTPS webpage URL. Remove credentials, signed parameters, or internal addresses." data-blocked="No usable text was returned. Open the original page normally, then use the bookmark below to copy the visible text." data-third="Read through Jina Reader." data-direct="Extracted directly in your browser." data-copied="Text and source copied." data-selected="Text selected for manual copying.">
+<form id="link-reader-form">
+<label for="link-reader-url">Public webpage URL<input id="link-reader-url" type="url" placeholder="https://example.com/" inputmode="url" required></label>
+<div class="actions"><button class="button primary" type="submit" id="link-reader-submit">Read page</button>
+<button class="button" type="button" id="link-reader-example">Try a sample URL</button></div>
+</form>
+<p class="muted">Submit only public links. If your browser cannot read a page directly, its URL is sent to the third-party Jina Reader. Keep private or sign-in links out of this tool.</p>
+<p id="link-reader-status" class="status" role="status"></p>
+<div id="link-reader-result" hidden>
+<label for="link-reader-text">Text and source<textarea id="link-reader-text" rows="13" readonly></textarea></label>
+<div class="actions"><button class="button primary" id="link-reader-copy" type="button">Copy for AI</button>
+<button class="button" id="link-reader-download" type="button">Download Markdown</button></div>
+</div></section>
+<section class="work-panel reader-bookmark"><h2>Copy text from a page you already have open</h2><p>Drag this button to your desktop browser’s bookmarks bar. On a page you want to read, click the bookmark once to copy visible text and its source.</p>
+<a class="button" id="link-reader-bookmark" draggable="true">Copy webpage text</a>
+<p class="muted">The bookmark runs locally on the page you opened normally. WeChat’s in-app browser may not support bookmark scripts.</p></section><details class="work-panel"><summary>Export from text or a local file</summary><p>Open the article normally first, then paste content you are entitled to archive or import a file you saved. Processing happens locally.</p><form id="product-form" class="work-panel">
 <label for="archive-input">Paste article text or HTML<textarea id="archive-input" rows="6"></textarea></label>
 <label for="archive-file">Or import a local HTML or TXT file<input id="archive-file" type="file" accept=".html,.htm,.txt,text/html,text/plain"></label>
 <label for="archive-images">Local images to include in the HTML (optional)<input id="archive-images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple></label>
@@ -37,7 +51,7 @@
 <div class="actions"><button class="button" type="button" id="archive-copy">Copy plain text</button>
 <button class="button primary" type="button" id="archive-markdown">Download Markdown</button>
 <button class="button" type="button" id="archive-html">Download HTML</button></div></section>
-<p class="status" id="product-status" role="status"></p><p class="muted">Open WeChat share links in WeChat or your browser first. Image URLs appear at the end. Up to 10 MB of selected local images can be embedded in the exported HTML.</p></div>
+<p class="status" id="product-status" role="status"></p><p class="muted">Open WeChat share links in WeChat or your browser first. Image URLs appear at the end. Up to 10 MB of selected local images can be embedded in the exported HTML.</p></details></div>
 </main>
 <footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
 </body>

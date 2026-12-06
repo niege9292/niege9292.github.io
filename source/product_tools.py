@@ -24,7 +24,7 @@ TOOLS = {
     },
     "archive": {
         "zh": {
-            "nav": "返回产品详情", "source": "粘贴正文或 HTML", "file": "或导入本地 HTML / TXT",
+            "nav": "返回产品详情", "manual": "从已有的正文或本地文件导出", "source": "粘贴正文或 HTML", "file": "或导入本地 HTML / TXT",
             "picture_files": "随 HTML 归档的本地配图（选填）", "prepare": "整理正文", "example": "试用示例", "result": "整理结果",
             "markdown": "下载 Markdown", "html": "下载 HTML", "copy": "复制纯文本",
             "note": "先在浏览器正常打开文章，再粘贴你有权归档的内容，或导入已保存的文件。处理在本地完成。",
@@ -34,7 +34,7 @@ TOOLS = {
             "failed": "无法读取此文件。", "images": "原图链接", "local_images": "本地配图", "image_error": "请选择总大小不超过 10 MB 的 PNG、JPG、WebP 或 GIF 图片。",
         },
         "en": {
-            "nav": "Product details", "source": "Paste article text or HTML", "file": "Or import a local HTML or TXT file",
+            "nav": "Product details", "manual": "Export from text or a local file", "source": "Paste article text or HTML", "file": "Or import a local HTML or TXT file",
             "picture_files": "Local images to include in the HTML (optional)", "prepare": "Prepare archive", "example": "Try an example", "result": "Cleaned text",
             "markdown": "Download Markdown", "html": "Download HTML", "copy": "Copy plain text",
             "note": "Open the article normally first, then paste content you are entitled to archive or import a file you saved. Processing happens locally.",
@@ -44,28 +44,7 @@ TOOLS = {
             "failed": "Could not read that file.", "images": "Original image links", "local_images": "Local images", "image_error": "Choose PNG, JPEG, WebP, or GIF images totaling up to 10 MB.",
         },
     },
-    "video": {
-        "zh": {
-            "nav": "返回产品详情", "direct_mode": "已有授权视频直链", "input": "可直接访问的视频文件链接", "filename": "保存名称（选填）",
-            "rights": "我有权保存这个文件", "save": "下载视频文件", "browser": "在浏览器打开视频",
-            "note": "桌面浏览器可录制你有权保存的内容。如果已有可访问的 MP4 或 WebM 直链，也可以直接保存文件。",
-            "constraint": "站内下载支持允许跨域读取、大小不超过 100 MB 的视频。若源站限制，仍可通过浏览器打开源文件。",
-            "invalid": "请输入 HTTPS 的 MP4 或 WebM 文件直链。", "waiting": "正在读取视频…",
-            "large": "文件超过 100 MB，请使用浏览器打开源文件。", "not_video": "源地址返回的内容不是 MP4 或 WebM 视频。",
-            "failed": "浏览器无法读取此文件。可以打开源文件，或换一个可直接访问的链接。",
-            "saved": "已交给浏览器保存。",
-        },
-        "en": {
-            "nav": "Product details", "direct_mode": "I have an authorized direct video link", "input": "Direct video file URL", "filename": "Save as (optional)",
-            "rights": "I have permission to save this file", "save": "Download video file", "browser": "Open video in browser",
-            "note": "Record content you are authorized to keep in a desktop browser, or save an MP4 or WebM file from an authorized direct link.",
-            "constraint": "In-page downloads support files up to 100 MB from servers that allow cross-origin requests. You can also open the original file in your browser.",
-            "invalid": "Enter a direct HTTPS link to an MP4 or WebM file.", "waiting": "Reading video…",
-            "large": "The file is over 100 MB. Open the original in your browser instead.", "not_video": "The URL did not return MP4 or WebM video.",
-            "failed": "Your browser could not read this file. Open the original or choose a different direct link.",
-            "saved": "The file was handed to your browser to save.",
-        },
-    },
+
 }
 
 
@@ -93,25 +72,15 @@ def archive(m):
 <button class="button" type="button" id="archive-html">{m['html']}</button></div></section>"""
 
 
-def video(m):
-    return f"""<details class="work-panel"><summary>{m['direct_mode']}</summary>
-<form id="product-form">
-<label for="video-url">{m['input']}<input id="video-url" type="url" placeholder="https://example.com/video.mp4" required></label>
-<label for="video-filename">{m['filename']}<input id="video-filename" maxlength="120"></label>
-<label class="consent"><input id="video-rights" type="checkbox" required>{m['rights']}</label>
-<div class="actions"><button class="button primary" id="video-save" type="submit">{m['save']}</button>
-<a class="button" id="video-original" target="_blank" rel="noopener noreferrer" hidden>{m['browser']}</a></div>
-</form></details>"""
-
-
-RENDERERS = {"quota": quota, "archive": archive, "video": video}
+RENDERERS = {"quota": quota, "archive": archive}
 
 
 def render_tool(kind, locale, backlink, extra=""):
     messages = {key: escape(value, quote=True) for key, value in TOOLS[kind][locale].items()}
     attributes = " ".join(f'data-{key.replace("_", "-")}="{value}"' for key, value in messages.items())
-    limit = f'<p class="muted">{messages["constraint"]}</p>' if "constraint" in messages else ""
+    fields = f"""<p>{messages['note']}</p>{RENDERERS[kind](messages)}
+<p class="status" id="product-status" role="status"></p>"""
+    if kind == "archive":
+        fields = f'<details class="work-panel"><summary>{messages["manual"]}</summary>{fields}<p class="muted">{messages["constraint"]}</p></details>'
     return f"""<p><a href="{escape(backlink, quote=True)}">{messages['nav']}</a></p>
-<div class="product-tool" data-kind="{kind}" {attributes}>
-<p>{messages['note']}</p>{extra}{RENDERERS[kind](messages)}
-<p class="status" id="product-status" role="status"></p>{limit}</div>"""
+<div class="product-tool" data-kind="{kind}" {attributes}>{extra}{fields}</div>"""

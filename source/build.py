@@ -11,7 +11,8 @@ from tempfile import TemporaryDirectory
 import os
 
 from product_tools import RENDERERS, render_tool
-from recording_view import render_recording
+from link_view import render_url_reader
+from usage_view import render_usage
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs"
@@ -354,10 +355,17 @@ def tool_app(locale, item):
     route = app_route(item)
     backlink = local_links(locale, route)["up"] + page_path(locale, f"products/{item['slug']}/")
     kind = item["app"]
-    extra = render_recording(locale) if kind == "video" else ""
-    scripts = ("product-tools.js", "authorized-recorder.js") if kind == "video" else "product-tools.js"
+    extra = render_usage(locale) if kind == "quota" else render_url_reader(locale)
+    script = "token-usage.js" if kind == "quota" else "link-reader.js"
     body = render_tool(kind, locale, backlink, extra)
-    return detail(locale, route, item["title"][locale], item["description"][locale], body, scripts)
+    return detail(locale, route, item["title"][locale], item["description"][locale], body, ("product-tools.js", script))
+
+
+def video_status(locale, route):
+    ui = TEXT[locale]
+    lab_link = local_links(locale, route)["up"] + page_path(locale, "lab/")
+    body = f'<p><a class="button" href="{lab_link}">{ui["lab"]}</a></p>'
+    return detail(locale, route, ui["video_status_title"], ui["video_status_note"], body)
 
 
 def output_pages(locale, preview_wechat):
@@ -366,6 +374,8 @@ def output_pages(locale, preview_wechat):
         ("works/", works(locale)), ("lab/", lab(locale)), ("collaboration/", collaboration(locale, preview_wechat)),
         ("about/", about(locale)), (TOOLS, utility(locale)), (PRODUCT, product(locale)), (ARTICLE, article(locale)),
     )
+    for route in ("products/video-file-saver/", "tools/video-file-saver/"):
+        yield route, video_status(locale, route)
     for group in ("products", "works"):
         for item in CATALOG[group]:
             yield f"{group}/{item['slug']}/", item_detail(locale, item, group)
