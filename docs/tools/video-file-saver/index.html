@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>拾帧工坊 · 视频下载助手 · Niege</title>
-<meta name="description" content="用桌面助手解析视频页链接。App 没有可复制的链接时，可通过同一 Wi-Fi 发现手机播放的媒体。">
+<title>视频下载器 · Niege</title>
+<meta name="description" content="粘贴 B 站公开视频链接直接下载。手机 App 没有分享链接时，可用桌面助手发现播放中的视频。">
 <link rel="canonical" href="https://niege9292.github.io/tools/video-file-saver/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="拾帧工坊 · 视频下载助手 · Niege">
-<meta property="og:description" content="用桌面助手解析视频页链接。App 没有可复制的链接时，可通过同一 Wi-Fi 发现手机播放的媒体。">
+<meta property="og:title" content="视频下载器 · Niege">
+<meta property="og:description" content="粘贴 B 站公开视频链接直接下载。手机 App 没有分享链接时，可用桌面助手发现播放中的视频。">
 <meta property="og:url" content="https://niege9292.github.io/tools/video-file-saver/">
 <link rel="alternate" hreflang="x-default" href="https://niege9292.github.io/tools/video-file-saver/">
 <link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/video-file-saver/">
@@ -29,32 +29,30 @@
 </div></header>
 <main id="main" class="wrap tool-workspace">
 <header class="workspace-intro"><a href="../../products/#browser-tools">在线工具</a>
-<h1>拾帧工坊 · 视频下载助手</h1><p>用桌面助手解析视频页链接。App 没有可复制的链接时，可通过同一 Wi-Fi 发现手机播放的媒体。</p></header>
+<h1>视频下载器</h1><p>粘贴 B 站公开视频链接直接下载。手机 App 没有分享链接时，可用桌面助手发现播放中的视频。</p></header>
 <div class="video-workspace">
 <section class="work-panel video-panel">
-<h2>安装桌面助手</h2>
-<p>适用于可运行 Python 的 Windows、macOS 和 Linux。解压后按 README 安装，启动成功会自动打开电脑上的工作台。</p>
-<p class="muted">链接下载需要 yt-dlp，手机发现还需要 mitmproxy。分离音画合并时需要 FFmpeg。</p>
-<div class="actions"><a class="button primary" href="../../assets/shizhen-desktop.zip" download>下载测试版</a></div>
+<h2>有分享链接</h2>
+<p>复制 B 站公开视频页或分享文字，点击「下载视频」。来源限制网页下载时，可以将原链接带到桌面助手继续。</p>
+<div class="actions"><a class="button primary" href="https://shizhen-studio.congenialledge4.chatgpt.site/" rel="noreferrer">打开视频下载器</a></div>
 </section>
 <section class="work-panel video-guide">
-<h2>有链接</h2>
-<p>粘贴视频播放页链接、文件直链或包含网址的分享文字。支持范围以 yt-dlp 和来源站点实际可访问情况为准。</p>
 <h2>App 里没有链接</h2>
-<p>电脑和手机连接同一 Wi-Fi。在手机配置桌面助手提供的代理后，播放视频并查看电脑列出的候选媒体。域名未知时可先发现域名，HTTPS 播放需信任本次会话证书。</p>
-<p class="muted">手机发现依赖 App 使用系统代理并接受会话证书。需要专用客户端解密或 DRM 的视频超出当前功能。</p>
+<p>手机和电脑连接同一 Wi-Fi。在手机设置助手提供的代理，然后打开 App 播放视频。找到的视频会显示在电脑上，可以尝试下载。</p>
+<p><a class="button" href="../../assets/shizhen-desktop.zip" download>下载桌面助手</a></p>
+<details><summary>安装和接入</summary><p>解压后按 README 启动。助手用 Python 运行，桌面 B 站 MP4 下载使用系统的 curl。手机发现与下载另需 mitmproxy 和 yt-dlp。HTTPS 视频需要手机信任本次会话证书，能否发现视 App 的设置而定。</p></details>
 </section>
 </div>
 <section class="work-panel video-guide">
-<h2>参考工具</h2>
-<p>res-downloader 采用电脑代理和站点插件。Seal 与 YTDLnis 面向 Android 的链接分享下载。</p>
+<h2>相关工具</h2>
+<p>res-downloader 使用电脑代理和站点插件。Seal 与 YTDLnis 可处理 Android 分享出来的视频链接。</p>
 <p><a href="https://res.putyy.com/">res-downloader</a> · <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> ·
 <a href="https://github.com/JunkFood02/Seal">Seal</a> · <a href="https://github.com/deniscerri/ytdlnis">YTDLnis</a></p>
 </section></main>
 <footer class="footer"><div class="wrap footer-inner">
 <div><strong>八步赶蝉 · Niege</strong><p><a href="../../about/">关于我</a><a href="../../collaboration/">联系与合作</a><a href="https://github.com/niege9292">GitHub</a></p></div>
 <div class="footer-nav">
-<nav aria-label="常用工具" class="footer-tools"><a href="../../tools/quota-returned/">额度回来了 · Codex 额度重置提醒</a><a href="../../tools/url-to-qr/">URL 链接转二维码</a><a href="../../tools/image-compressor/">在线图片压缩</a><a href="../../tools/seal-generator/">在线印章生成器</a><a href="../../tools/video-file-saver/">拾帧工坊 · 视频下载助手</a></nav>
+<nav aria-label="常用工具" class="footer-tools"><a href="../../tools/quota-returned/">额度回来了 · Codex 额度重置提醒</a><a href="../../tools/url-to-qr/">URL 链接转二维码</a><a href="../../tools/image-compressor/">在线图片压缩</a><a href="../../tools/seal-generator/">在线印章生成器</a><a href="../../tools/video-file-saver/">视频下载器</a></nav>
 <nav aria-label="主题" class="footer-topics"><a href="../../tools/quota-returned/#codex">ChatGPT</a><a href="../../tools/quota-returned/#claude">Claude</a><a href="../../products/">产品</a><a href="../../works/#design">设计</a><a href="../../products/#mini">微信小程序</a><a href="../../articles/#wechat-follow">微信</a><a href="../../products/inkloom/">AI 写作</a><a href="../../works/#stickers">微信表情包</a><a href="../../articles/">文章</a><a href="https://www.cochrane.org/zh-hans/evidence" title="Cochrane">循证医学</a><a href="https://github.com/niege9292?tab=repositories">开源工具</a></nav>
 </div></div></footer>
 </body>

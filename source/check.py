@@ -20,6 +20,10 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == "source" and values.get("srcset"):
+            for candidate in values["srcset"].split(","):
+                if candidate.strip():
+                    self.refs.append((candidate.split()[0], True))
         if tag == "html":
             self.lang = values.get("lang")
         if "id" in values:

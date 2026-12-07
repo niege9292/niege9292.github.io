@@ -242,12 +242,13 @@ def home_mini(locale, item, base):
     title = label(item, "title", locale)
     target = base + page_path(locale, "products/" + item["slug"] + "/")
     asset = base + "assets/" + escape(item["image"])
+    scan_image = base + "assets/" + escape(item["scan_preview"])
     preview = base + "assets/" + escape(item["screenshot"])
     return f"""<article class="home-mini-card" data-product="{item['slug']}">
     <a class="mini-preview" href="{target}" aria-label="{title}"><img src="{preview}" alt="" loading="lazy"></a>
     <div><h3><a href="{target}">{title}</a></h3><p>{label(item, 'description', locale)}</p>
     <details><summary>{ui['get_mini']}</summary>
-    <a class="mini-qr" href="{asset}"><img src="{asset}" alt="{title} · {ui['scan_home']}" loading="lazy" width="152" height="152"></a>
+    <a class="mini-qr" href="{asset}"><picture><source type="image/webp" srcset="{scan_image}"><img src="{asset}" alt="{title} · {ui['scan_home']}" loading="eager" width="459" height="459"></picture></a>
     <p>{ui['mini_home_tip']}</p></details></div></article>"""
 
 
@@ -360,7 +361,12 @@ def collaboration(locale, preview_wechat):
 
 def about(locale):
     ui = TEXT[locale]
-    body = f"""{biography(locale)}<div class="brief">{contact_line(locale)}
+    base = local_links(locale, "about/")["up"]
+    demos = (("tools/image-compressor/", "试试图片压缩", "Try image compression"),
+             ("tools/url-to-qr/", "试试链接转二维码", "Try the QR generator"))
+    actions = "".join(f'<a href="{base + page_path(locale, route)}">{en if locale == "en" else zh}</a>'
+                      for route, zh, en in demos)
+    body = f"""{biography(locale)}<p class="actions">{actions}</p><div class="brief">{contact_line(locale)}
 <a href="{GITHUB}">GitHub / niege9292</a></div>
 <section class="group" id="updates"><h2>{ui["updates"]}</h2><article class="entry">
 {DATE}<h3>{ui["update_title"]}</h3><p>{ui["update_desc"]}</p></article></section>"""
@@ -529,7 +535,7 @@ def validate_catalog():
                 raise ValueError(f"Unknown product tool: {identifier}")
             if "home_order" in item and (section != "products" or type(item["home_order"]) is not int):
                 raise ValueError(f"Invalid home order: {identifier}")
-            for field in ("image", "image_en", "screenshot"):
+            for field in ("image", "image_en", "screenshot", "scan_preview"):
                 if item.get(field):
                     file = (ROOT / "source" / "assets" / item[field]).resolve()
                     if media not in file.parents or not file.is_file():

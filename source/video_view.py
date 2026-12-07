@@ -1,31 +1,31 @@
-"""Bilingual landing page for the local Shizhen download assistant."""
+"""Bilingual entry points for web downloads and phone media discovery."""
+
+VIDEO_SITE = "https://shizhen-studio.congenialledge4.chatgpt.site/"
 
 LABELS = {
     "zh": {
-        "setup": "安装桌面助手",
-        "download": "下载测试版",
-        "setup_note": "适用于可运行 Python 的 Windows、macOS 和 Linux。解压后按 README 安装，启动成功会自动打开电脑上的工作台。",
-        "dependencies": "链接下载需要 yt-dlp，手机发现还需要 mitmproxy。分离音画合并时需要 FFmpeg。",
-        "links": "有链接",
-        "link_note": "粘贴视频播放页链接、文件直链或包含网址的分享文字。支持范围以 yt-dlp 和来源站点实际可访问情况为准。",
+        "links": "有分享链接",
+        "launch": "打开视频下载器",
+        "link_note": "复制 B 站公开视频页或分享文字，点击「下载视频」。来源限制网页下载时，可以将原链接带到桌面助手继续。",
         "mobile": "App 里没有链接",
-        "mobile_note": "电脑和手机连接同一 Wi-Fi。在手机配置桌面助手提供的代理后，播放视频并查看电脑列出的候选媒体。域名未知时可先发现域名，HTTPS 播放需信任本次会话证书。",
-        "limits": "手机发现依赖 App 使用系统代理并接受会话证书。需要专用客户端解密或 DRM 的视频超出当前功能。",
-        "source": "参考工具",
-        "reference": "res-downloader 采用电脑代理和站点插件。Seal 与 YTDLnis 面向 Android 的链接分享下载。",
+        "download": "下载桌面助手",
+        "mobile_note": "手机和电脑连接同一 Wi-Fi。在手机设置助手提供的代理，然后打开 App 播放视频。找到的视频会显示在电脑上，可以尝试下载。",
+        "setup": "安装和接入",
+        "setup_note": "解压后按 README 启动。助手用 Python 运行，桌面 B 站 MP4 下载使用系统的 curl。手机发现与下载另需 mitmproxy 和 yt-dlp。HTTPS 视频需要手机信任本次会话证书，能否发现视 App 的设置而定。",
+        "refs": "相关工具",
+        "reference": "res-downloader 使用电脑代理和站点插件。Seal 与 YTDLnis 可处理 Android 分享出来的视频链接。",
     },
     "en": {
-        "setup": "Install the desktop assistant",
-        "download": "Download the beta",
-        "setup_note": "For computers running Python on Windows, macOS or Linux. Extract the archive and follow the README. Launching the assistant opens its local workspace.",
-        "dependencies": "Link downloads require yt-dlp. Phone discovery also needs mitmproxy. FFmpeg combines separate audio and video.",
         "links": "Download from a link",
-        "link_note": "Paste a video page, direct media URL or a share message with a link. Availability depends on yt-dlp support and the source site.",
-        "mobile": "Discover media on a phone",
-        "mobile_note": "Put the computer and phone on the same Wi-Fi. Configure the proxy shown in the assistant, play the video and check the detected media list. You can look up connection domains first. HTTPS media requires trusting the session certificate.",
-        "limits": "Discovery requires the app to use the Wi-Fi proxy and accept the session certificate. App-specific decryption and DRM are outside the current scope.",
-        "source": "Related tools",
-        "reference": "res-downloader uses a desktop proxy and site plugins. Seal and YTDLnis download from links shared on Android.",
+        "launch": "Open the video downloader",
+        "link_note": "Paste a public Bilibili URL or share message and click Download. If the source restricts web downloads, pass the link to the desktop assistant. The downloader interface is in Chinese.",
+        "mobile": "When the app has no link",
+        "download": "Download the desktop assistant",
+        "mobile_note": "Connect the phone and computer to the same Wi-Fi. Configure the proxy shown in the assistant, then play the video in the app. Detected videos appear on the computer.",
+        "setup": "Install and connect",
+        "setup_note": "Extract the archive and follow the README. The assistant runs on Python and uses your system’s curl for Bilibili MP4 downloads. Phone media discovery and downloading need mitmproxy and yt-dlp. HTTPS media discovery depends on the app’s proxy and certificate settings.",
+        "refs": "Related tools",
+        "reference": "res-downloader uses a desktop proxy and site plugins. Seal and YTDLnis handle shared video links on Android.",
     },
 }
 
@@ -35,21 +35,19 @@ def video_view(locale):
     assets = "../../../assets/" if locale == "en" else "../../assets/"
     return f"""<div class="video-workspace">
 <section class="work-panel video-panel">
-<h2>{text['setup']}</h2>
-<p>{text['setup_note']}</p>
-<p class="muted">{text['dependencies']}</p>
-<div class="actions"><a class="button primary" href="{assets}shizhen-desktop.zip" download>{text['download']}</a></div>
-</section>
-<section class="work-panel video-guide">
 <h2>{text['links']}</h2>
 <p>{text['link_note']}</p>
+<div class="actions"><a class="button primary" href="{VIDEO_SITE}" rel="noreferrer">{text['launch']}</a></div>
+</section>
+<section class="work-panel video-guide">
 <h2>{text['mobile']}</h2>
 <p>{text['mobile_note']}</p>
-<p class="muted">{text['limits']}</p>
+<p><a class="button" href="{assets}shizhen-desktop.zip" download>{text['download']}</a></p>
+<details><summary>{text['setup']}</summary><p>{text['setup_note']}</p></details>
 </section>
 </div>
 <section class="work-panel video-guide">
-<h2>{text['source']}</h2>
+<h2>{text['refs']}</h2>
 <p>{text['reference']}</p>
 <p><a href="https://res.putyy.com/">res-downloader</a> · <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> ·
 <a href="https://github.com/JunkFood02/Seal">Seal</a> · <a href="https://github.com/deniscerri/ytdlnis">YTDLnis</a></p>

@@ -18,6 +18,7 @@
       },
       "status": "available",
       "image": "media/mini/ai-avatar-score.png",
+      "scan_preview": "media/mini/ai-avatar-score-scan.webp",
       "screenshot": "media/mini/ai-avatar-score-screen.jpg",
       "url": null,
       "checked_at": null,
@@ -41,6 +42,7 @@
       },
       "status": "available",
       "image": "media/mini/baby-stories.png",
+      "scan_preview": "media/mini/baby-stories-scan.webp",
       "screenshot": "media/mini/baby-stories-screen.jpg",
       "url": null,
       "checked_at": null,
@@ -64,6 +66,7 @@
       },
       "status": "available",
       "image": "media/mini/link-to-card.png",
+      "scan_preview": "media/mini/link-to-card-scan.webp",
       "screenshot": "media/mini/link-to-card-screen.jpg",
       "url": null,
       "checked_at": null,
@@ -87,6 +90,7 @@
       },
       "status": "available",
       "image": "media/mini/photo-compress.png",
+      "scan_preview": "media/mini/photo-compress-scan.webp",
       "screenshot": "media/mini/photo-compress-screen.jpg",
       "url": null,
       "checked_at": null,
@@ -105,11 +109,12 @@
         "en": "A timed WeChat mini game. Swipe around the bamboo cicada to spin it, keep your streak going, and aim for a higher speed and score."
       },
       "first_step": {
-        "zh": "开始后用手指绕着竹知了持续滑动，观察转速和当前得分。",
-        "en": "Start the game, circle the cicada with your finger, and watch your speed and score."
+        "zh": "开着声音玩。用手指绕着竹知了滑动，看看能转多快。音效里有个发布会彩蛋。",
+        "en": "Play with the sound on. Circle the cicada to see how fast it spins. There’s a launch-event joke in the audio."
       },
       "status": "available",
       "image": "media/mini/bamboo-cicada.png",
+      "scan_preview": "media/mini/bamboo-cicada-scan.webp",
       "screenshot": "media/mini/bamboo-cicada-screen.jpg",
       "url": null,
       "checked_at": null,
@@ -309,25 +314,25 @@
       "kind": "tool",
       "status": "available",
       "title": {
-        "zh": "拾帧工坊 · 视频下载助手",
-        "en": "Shizhen Studio · Video Downloader"
+        "zh": "视频下载器",
+        "en": "Video Downloader"
       },
       "description": {
-        "zh": "用桌面助手解析视频页链接。App 没有可复制的链接时，可通过同一 Wi-Fi 发现手机播放的媒体。",
-        "en": "Use the desktop assistant to download from a video page. When a phone app has no share link, discover media as it plays on the same Wi-Fi network."
+        "zh": "粘贴 B 站公开视频链接直接下载。手机 App 没有分享链接时，可用桌面助手发现播放中的视频。",
+        "en": "Paste a public Bilibili link to download the video. When a phone app has no share link, use the desktop assistant to discover the media as it plays."
       },
       "first_step": {
-        "zh": "下载安装桌面助手后，粘贴播放页链接。用手机发现时，按工作台指引配置同一 Wi-Fi 下的代理。",
-        "en": "Download the desktop assistant and paste a video-page link. To discover phone media, follow the workstation’s Wi-Fi proxy setup."
+        "zh": "复制 B 站播放页链接或分享文字，在网页点击「下载视频」。手机无法复制链接时，再按桌面助手的指引设置 Wi-Fi 代理。",
+        "en": "Copy a Bilibili video URL or share message and click Download. If the phone app has no share link, follow the desktop assistant’s Wi-Fi proxy instructions."
       },
       "workflow": {
-        "zh": "通常先试分享链接。只有 App 内播放时，再用桌面助手发现媒体。独立站也提供文件直链预览。",
-        "en": "Try a share link first. For playback confined to an app, try media discovery in the desktop assistant. The standalone site also previews direct media links."
+        "zh": "视频页链接优先在网页下载。只在 App 里播放的内容，可在同一 Wi-Fi 下尝试手机发现。",
+        "en": "Use web downloads for a video-page link. For playback confined to an app, try media discovery over the same Wi-Fi."
       },
       "related": {
         "title": {
-          "zh": "打开拾帧工坊独立站",
-          "en": "Open Shizhen Studio"
+          "zh": "打开视频下载器",
+          "en": "Open the video downloader"
         },
         "url": "https://shizhen-studio.congenialledge4.chatgpt.site/"
       },
