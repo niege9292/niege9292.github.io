@@ -44,8 +44,8 @@ def quota_resources(en):
          tr("公告通常覆盖指定平台或套餐。你的日常限额可能按会话或其他使用窗口恢复，具体时间以产品内显示为准。可以把确认过的时间添加到下方的个人额度提醒。",
             "An announcement applies to specified products or plans. Your regular limits may reset on a rolling window. Use the reset time shown in your account and add it to your personal reminders below.")),
         (tr("模型速度怎么读？", "How should I read the benchmarks?"),
-         tr("首字时间是开始收到回复的等待时间，tok/s 是输出速度。这里显示第三方测量结果，适合横向了解，实际体验还取决于地区、任务和模型设置。",
-            "First-token latency measures the wait before output starts. Tokens per second measures throughput. These third-party samples are useful for comparison, and real results vary by location, task, and settings.")),
+         tr("首字时间是发出请求到收到首字的等待时间。表中的 tok/s 用最终答案的 Token 数除以整次耗时，包含等待和思考；实际表现与任务和网络有关。",
+            "First-token latency is the wait before output starts. The table divides answer tokens by end-to-end time, including queueing and reasoning. Results vary by task and network.")),
         (tr("如何查看每天使用了多少 Token？", "How do I measure my token use each day?"),
          tr("展开下方「我的 Token 用量」，导入受支持的 Codex 或 Claude Code 日志、官方 API 用量导出，或 CSV，然后选择统计日期。",
             "Under My token usage, import supported Codex or Claude Code logs, an API usage export, or a CSV, and select the reporting date.")),
@@ -68,7 +68,7 @@ def quota_resources(en):
     <a href="{origin}/changelog/" rel="noreferrer">{tr("完整更新记录","Full release history")}</a></section>
     <section id="quota-guide" class="quota-resource">
     <h2>{topics[2][1]}</h2><dl>{faq}</dl>
-    <div class="actions"><a href="{origin}/guide/" rel="noreferrer">{tr("更多指南 · AI 哨兵","More guides from AI Reset Alert")}</a>
+    <div class="actions"><a href="https://airesetalert.com/guide/" rel="noreferrer">{tr("更多指南 · AI 哨兵","More guides from AI Reset Alert (Chinese)")}</a>
     <a href="https://status.openai.com/" rel="noreferrer">OpenAI Status</a><a href="https://status.claude.com/" rel="noreferrer">Claude Status</a></div></section>
     <section id="quota-alerts" class="quota-resource">
     <h2>{topics[3][1]}</h2>
