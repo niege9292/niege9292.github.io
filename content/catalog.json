@@ -301,6 +301,37 @@
       "image": "media/tools/seal-generator.jpg",
       "image_en": "media/tools/seal-generator-en.jpg",
       "home_order": 40
+    },
+    {
+      "id": "WEB11",
+      "slug": "video-file-saver",
+      "app": "video",
+      "kind": "tool",
+      "status": "available",
+      "title": {
+        "zh": "拾帧工坊 · 无链接视频",
+        "en": "Shizhen Studio · Local Video Saver"
+      },
+      "description": {
+        "zh": "没有视频链接时，从相册或文件导入 App 导出的视频或系统录屏，预览、改名并保存副本。",
+        "en": "Import an app export or screen recording from your device to preview, rename and save a copy without a URL."
+      },
+      "first_step": {
+        "zh": "先用 App 的保存或导出功能取得视频，再选择设备上的文件。App 允许且你有权录制时，也可导入系统录屏。",
+        "en": "Export the video from the app and choose the file on your device. You can also import a system recording when both the app and the rights holder allow it."
+      },
+      "workflow": {
+        "zh": "适合整理已经保存到设备的视频。有公开文件直链时，也可使用拾帧工坊的直链预览和保存。",
+        "en": "Use this tool for videos already on your device. For public media URLs, Shizhen Studio also provides a direct-link preview and saver."
+      },
+      "related": {
+        "title": {
+          "zh": "打开拾帧工坊独立站",
+          "en": "Open Shizhen Studio"
+        },
+        "url": "https://shizhen-studio.congenialledge4.chatgpt.site/"
+      },
+      "home_order": 25
     }
   ],
   "works": [

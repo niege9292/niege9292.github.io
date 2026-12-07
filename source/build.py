@@ -17,6 +17,7 @@ from compress_view import compress_view
 from seal_view import seal_view
 from reset_view import reset_view
 from usage_view import render_usage
+from video_view import video_view
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs"
@@ -453,6 +454,7 @@ APPS = {
     "qr": (qr_app, ("vendor/qrcode-generator-1.4.4.js", "qr-tool.js"), "qr-tool.css"),
     "compress": (compress_view, ("compress-tool.js",), "compress-tool.css"),
     "seal": (seal_view, ("seal-tool.js",), "seal-tool.css"),
+    "video": (video_view, ("local-video.js",), "video-tool.css"),
 }
 
 
@@ -471,21 +473,12 @@ def tool_app(locale, item):
     return shell(locale, route, item["title"][locale] + " · Niege", description, body, scripts, (style,))
 
 
-def video_status(locale, route):
-    ui = TEXT[locale]
-    lab_link = local_links(locale, route)["up"] + page_path(locale, "lab/")
-    body = f'<p><a class="button" href="{lab_link}">{ui["lab"]}</a></p>'
-    return detail(locale, route, ui["video_status_title"], ui["video_status_note"], body)
-
-
 def output_pages(locale, preview_wechat):
     yield from (
         (HOME, home(locale)), ("products/", products(locale)), ("articles/", archive(locale)),
         ("works/", works(locale)), ("lab/", lab(locale)), ("collaboration/", collaboration(locale, preview_wechat)),
         ("about/", about(locale)),
     )
-    for route in ("products/video-file-saver/", "tools/video-file-saver/"):
-        yield route, video_status(locale, route)
     for group in ("products", "works"):
         for item in CATALOG[group]:
             yield f"{group}/{item['slug']}/", item_detail(locale, item, group)
