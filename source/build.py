@@ -45,6 +45,25 @@ def local_links(locale, route):
     }
 
 
+def footer_topics(locale, base):
+    ui = TEXT[locale]
+    routes = (
+        ("ChatGPT", "tools/quota-returned/#codex"),
+        ("Claude", "tools/quota-returned/#claude"),
+        (ui["topic_products"], "products/"),
+        (ui["topic_design"], "works/#design"),
+        (ui["mini"], "products/#mini"),
+        (ui["topic_wechat"], "articles/#wechat-follow"),
+        (ui["topic_ai_writing"], "products/inkloom/"),
+        (ui["stickers"], "works/#stickers"),
+        (ui["articles"], "articles/"),
+    )
+    evidence = "https://www.cochrane.org/zh-hans/evidence" if locale == "zh" else "https://www.cochrane.org/evidence"
+    links = "".join(f'<a href="{base + page_path(locale, target)}">{escape(topic)}</a>' for topic, target in routes)
+    return (links + f'<a href="{evidence}" title="Cochrane">{ui["topic_ebm"]}</a>'
+            f'<a href="{GITHUB}?tab=repositories">{ui["topic_source"]}</a>')
+
+
 def shell(locale, route, title, description, content, script="", styles=()):
     t = TEXT[locale]
     href = local_links(locale, route)
@@ -91,7 +110,10 @@ def shell(locale, route, title, description, content, script="", styles=()):
 {content}
 <footer class="footer"><div class="wrap footer-inner">
 <div><strong>八步赶蝉 · Niege</strong><p><a href="{base + page_path(locale, 'about/')}">{t['about']}</a><a href="{base + page_path(locale, 'collaboration/')}">{t['collab']}</a><a href="{GITHUB}">GitHub</a></p></div>
-<nav aria-label="{t['footer_tools']}">{footer_links}</nav></div></footer>
+<div class="footer-nav">
+<nav aria-label="{t['footer_tools']}" class="footer-tools">{footer_links}</nav>
+<nav aria-label="{t['footer_topics']}" class="footer-topics">{footer_topics(locale, base)}</nav>
+</div></div></footer>
 </body>
 </html>
 """
@@ -182,7 +204,8 @@ def articles_list(locale, articles, show_category=True):
 
 def biography(locale):
     ui = TEXT[locale]
-    return f'<div class="bio-copy"><p>{escape(ui["bio_intro"])}</p><p>{escape(ui["bio_focus"])}</p></div>'
+    paragraphs = "".join(f'<p>{escape(ui[field])}</p>' for field in ("bio_intro", "bio_history", "bio_focus"))
+    return f'<div class="bio-copy">{paragraphs}</div>'
 
 
 def contact_line(locale, value=None):
@@ -198,7 +221,7 @@ def follow(locale, route):
     ui = TEXT[locale]
     base = local_links(locale, route)["up"]
     media = escape(CATALOG["contact"]["follow_image"])
-    return f"""<aside class="wechat-follow"><a href="{base}assets/{media}" aria-label="{ui['follow']}">
+    return f"""<aside class="wechat-follow" id="wechat-follow"><a href="{base}assets/{media}" aria-label="{ui['follow']}">
 <img src="{base}assets/{media}" alt="{ui['follow']}" loading="lazy" width="120" height="120"></a>
 <div><strong>{ui['follow']}</strong><p>{ui['wechat_search']}</p></div></aside>"""
 
@@ -298,7 +321,10 @@ def archive(locale):
 def works(locale):
     ui = TEXT[locale]
     body = "".join(
-        card_group(locale, "works/", ui[kind], [item for item in CATALOG["works"] if item["kind"] == kind], "creative-grid" if kind == "design" else "")
+        f'<div id="{kind}">' + card_group(
+            locale, "works/", ui[kind], [item for item in CATALOG["works"] if item["kind"] == kind],
+            "creative-grid" if kind == "design" else "",
+        ) + "</div>"
         for kind in ("design", "stickers")
     )
     return heading(locale, "works/", ui["works"], ui["works_intro"], body)
@@ -337,7 +363,7 @@ def about(locale):
 <a href="{GITHUB}">GitHub / niege9292</a></div>
 <section class="group" id="updates"><h2>{ui["updates"]}</h2><article class="entry">
 {DATE}<h3>{ui["update_title"]}</h3><p>{ui["update_desc"]}</p></article></section>"""
-    return heading(locale, "about/", ui["about"], ui["intro"], body, "contact.js")
+    return heading(locale, "about/", ui["about"], ui["about_lead"], body, "contact.js")
 
 
 def creator_entry(base, item):

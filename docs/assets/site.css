@@ -324,3 +324,12 @@ p{margin-bottom:1rem}
  .home-design-thumbs img {width:42px;height:55px}
  .home-design-thumbs img:nth-child(n+3) {display:none}
 }
+
+.footer .footer-inner {display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem 2rem}
+.footer-inner .footer-nav {min-width:0}
+.footer-inner .footer-topics {margin-top:.75rem;gap:.4rem}
+.footer-topics a {display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.13rem .62rem;text-decoration:none}
+.footer-topics a:hover {border-color:var(--accent);text-decoration:underline}
+.bio-copy {max-width:64ch}
+#design + #stickers {margin-top:2.1rem}
+@media(max-width:650px) {.footer .footer-inner {grid-template-columns:1fr}}
