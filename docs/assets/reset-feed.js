@@ -69,6 +69,8 @@
     if (!Number.isFinite(at) || !src) return null;
     const words = en ? (e.i18n?.en || {}) : e;
     return {id:e.id, platform:platforms[e.tool], at, src, type:types[e.type],
+      summary:String(words.summary || "").slice(0,160),
+      started:Date.parse(e.announcedAt),
       context:String(words.occasion || "").slice(0,100), scope:String(words.scope || t("详见公告","See announcement")).slice(0,160),
       detail:"https://airesetalert.com/reset/" + e.id + "/"};
   }
@@ -119,6 +121,19 @@
     const links = feature.querySelectorAll("a");
     links[0].href = top.src;
     links[1].href = top.detail;
+    const detail = feature.querySelector(".reset-detail-copy");
+    const description = top.summary || seedNotes.get(top.src) || top.context;
+    if (description) detail.textContent = description;
+    const milestones = feature.querySelector(".reset-milestones");
+    milestones.replaceChildren();
+    const parts = [[top.at, t("记录时间","Recorded at")]];
+    if (Number.isFinite(top.started) && top.started < top.at) parts.unshift([top.started,t("首次公布","First announced")]);
+    for (const [at, label] of parts) {
+      const li = node("li",label + " · ");
+      li.append(time({at}));
+      milestones.append(li);
+    }
+    milestones.hidden = false;
     panel.querySelector("h2 small").textContent = items.length;
     showHistory(panel,items,platform);
     if (watching && seen.has(platform) && top.at > seen.get(platform)) {

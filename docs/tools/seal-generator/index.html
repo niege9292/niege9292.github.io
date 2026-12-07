@@ -3,9 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>印章生成器 · Niege</title>
+<title>在线印章生成器 · Niege</title>
 <meta name="description" content="为作品、藏书或工作室做一枚印章。修改题字、章形和印色，下载透明 PNG 或矢量 SVG。">
 <link rel="canonical" href="https://niege9292.github.io/tools/seal-generator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="在线印章生成器 · Niege">
+<meta property="og:description" content="为作品、藏书或工作室做一枚印章。修改题字、章形和印色，下载透明 PNG 或矢量 SVG。">
+<meta property="og:url" content="https://niege9292.github.io/tools/seal-generator/">
+<link rel="alternate" hreflang="x-default" href="https://niege9292.github.io/tools/seal-generator/">
 <link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/seal-generator/">
 <link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/seal-generator/">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
@@ -17,13 +23,13 @@
 <a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="nav wrap">
 <a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
-<nav class="navlinks" aria-label="主导航"><a href="../../products/">产品</a><a href="../../articles/">文章</a><a href="../../works/">创作</a><a href="../../lab/">实验室</a><a href="../../collaboration/">合作</a><a href="../../about/">关于我</a></nav>
+<nav class="navlinks" aria-label="主导航"><a href="../../products/">产品与工具</a><a href="../../articles/">文章</a><a href="../../works/">创作作品</a><a href="../../lab/">实验室</a><a href="../../collaboration/">面试与合作</a><a href="../../about/">关于我</a></nav>
 <div class="controls"><a hreflang="en" lang="en" href="../../en/tools/seal-generator/">EN</a>
 <button class="theme" id="theme" type="button" data-light="切换浅色模式" data-dark="切换深色模式" aria-label="切换深色模式">☾</button></div>
 </div></header>
 <main id="main" class="wrap tool-workspace">
-<header class="workspace-intro"><a href="../../products/#browser-tools">浏览器工具</a>
-<h1>印章生成器</h1><p>为作品、藏书或工作室做一枚印章。修改题字、章形和印色，下载透明 PNG 或矢量 SVG。</p></header>
+<header class="workspace-intro"><a href="../../products/#browser-tools">在线工具</a>
+<h1>在线印章生成器</h1><p>为作品、藏书或工作室做一枚印章。修改题字、章形和印色，下载透明 PNG 或矢量 SVG。</p></header>
 <noscript><p>请启用 JavaScript 以在浏览器中使用此工具。</p></noscript><section id="seal-editor" data-lang="zh" aria-label="印章编辑器">
 <div class="stamp-templates" role="group" aria-label="印章模板"><button type="button" data-stamp-template="studio" aria-pressed="true"><span class="stamp-swatch" aria-hidden="true"></span><span>工作室圆章</span></button><button type="button" data-stamp-template="library" aria-pressed="false"><span class="stamp-swatch" aria-hidden="true"></span><span>藏书椭圆章</span></button><button type="button" data-stamp-template="artist" aria-pressed="false"><span class="stamp-swatch" aria-hidden="true"></span><span>作者方章</span></button></div>
 <div class="stamp-workspace">
@@ -58,11 +64,25 @@
  <div class="stamp-pair"><div><label for="stamp-texture">墨迹</label><select id="stamp-texture"><option value="solid">匀墨</option><option value="grain">印泥颗粒</option></select></div>
  <label class="stamp-check"><input type="checkbox" id="stamp-inner" checked>双层边框</label></div>
  </details>
+ <details class="stamp-details"><summary>排版与边框</summary>
+ <label for="stamp-border">外框样式</label>
+ <select id="stamp-border"><option value="solid">实线</option><option value="dash">虚线</option><option value="none">无外框</option></select>
+ <label for="stamp-lettering">主文字大小（%） <output id="stamp-lettering-value" for="stamp-lettering">100</output></label><input id="stamp-lettering" type="range" min="65" max="135" step="1" value="100">
+ <label for="stamp-markScale">中心图案大小（%） <output id="stamp-markScale-value" for="stamp-markScale">100</output></label><input id="stamp-markScale" type="range" min="50" max="150" step="1" value="100">
+ <label for="stamp-rotation">旋转（°） <output id="stamp-rotation-value" for="stamp-rotation">0</output></label><input id="stamp-rotation" type="range" min="-15" max="15" step="1" value="0">
+ </details>
+ <details class="stamp-details" open><summary>做旧与模糊</summary>
+ <label for="stamp-wear">缺墨／做旧强度 <output id="stamp-wear-value" for="stamp-wear">0</output></label><input id="stamp-wear" type="range" min="0" max="100" step="1" value="0">
+ <label for="stamp-blur">边缘模糊 <output id="stamp-blur-value" for="stamp-blur">0</output></label><input id="stamp-blur" type="range" min="0" max="3" step="0.1" value="0">
+ <label for="stamp-opacity">印色浓度（%） <output id="stamp-opacity-value" for="stamp-opacity">100</output></label><input id="stamp-opacity" type="range" min="20" max="100" step="1" value="100">
+ </details>
  <details class="stamp-details"><summary>保存或载入设计</summary>
  <p>用模板文件保留可编辑的文字和样式。</p>
  <div class="stamp-exports"><button type="button" class="button" id="stamp-save">保存模板</button>
  <label class="button stamp-load">载入模板<input type="file" id="stamp-load" accept=".json,application/json"></label></div></details>
 </div></div></section></main>
-<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+<footer class="footer"><div class="wrap footer-inner">
+<div><strong>八步赶蝉 · Niege</strong><p><a href="../../about/">关于我</a><a href="../../collaboration/">面试与合作</a><a href="https://github.com/niege9292">GitHub</a></p></div>
+<nav aria-label="常用工具"><a href="../../tools/quota-returned/">额度回来了 · Codex 额度重置提醒</a><a href="../../tools/url-to-qr/">URL 链接转二维码</a><a href="../../tools/image-compressor/">在线图片压缩</a><a href="../../tools/seal-generator/">在线印章生成器</a></nav></div></footer>
 </body>
 </html>

@@ -18,7 +18,10 @@
       foot: tr("个人作品", "ARTIST EDITION"), ink: "#30333b", shape: "square", motif: "leaf", type: "sans",
     },
   };
-  const defaults = { mm: 40, weight: 5, texture: "solid", inner: true };
+  const numericSettings = {
+    mm:40, weight:5, lettering:100, markScale:100, rotation:0, wear:0, blur:0, opacity:100,
+  };
+  const defaults = { ...numericSettings, texture:"solid", inner:true, border:"solid" };
   const keys = Object.keys({ ...templates.studio, ...defaults });
   const fonts = {
     serif: 'Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif',
@@ -57,7 +60,7 @@
     const rx = 110, ry = oval ? 76 : 110;
     const id = prefix + "-arc";
     defs.append(node("path", { id, d: "M40 " + (height / 2) + " A" + rx + " " + ry + " 0 0 1 260 " + (height / 2) }));
-    const text = node("text", typography(state.name, fonts[state.type], oval ? 23 : 27, oval ? 247 : 293, 700));
+    const text = node("text", typography(state.name, fonts[state.type], (oval ? 23 : 27) * state.lettering / 100, oval ? 247 : 293, 700));
     const path = node("textPath", { startOffset: "50%" }, state.name);
     path.setAttributeNS(nsLink, "xlink:href", "#" + id);
     text.append(path);
@@ -83,14 +86,14 @@
     }
   }
 
-  function grainMask(defs, group, height, id) {
+  function grainMask(defs, group, height, id, intensity) {
     const mask = node("mask", { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 300, height });
     mask.append(node("rect", { width: 300, height, fill: "white" }));
     let seed = 41;
     const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     let holes = "";
-    for (let i = 0; i < 1150; i++) {
-      const x = (random() * 300).toFixed(1), y = (random() * height).toFixed(1), w = (random() * 1.8 + .3).toFixed(1);
+    for (let i = 0; i < Math.round(24 * intensity); i++) {
+      const x = (random() * 300).toFixed(1), y = (random() * height).toFixed(1), w = (random() * (1 + intensity / 45) + .3).toFixed(1);
       holes += "M" + x + " " + y + "l" + w + " -.3v1.2l-" + w + " .3z";
     }
     mask.append(node("path", { d: holes, fill: "black" }));
@@ -107,32 +110,49 @@
   function drawStamp(state, prefix) {
     const { height, mmH } = dimensions(state);
     const svg = node("svg", { viewBox: "0 0 300 " + height, width: state.mm + "mm", height: mmH + "mm" });
-    const defs = node("defs"), ink = node("g", { fill: state.ink });
-    svg.append(defs, ink);
-    border(ink, state, height, 9, state.weight);
+    const defs = node("defs");
+    const finish = node("g", { opacity:state.opacity / 100 });
+    const angle = Math.abs(state.rotation) * Math.PI / 180;
+    const fit = state.shape === "round" ? 1 : 1 / (Math.cos(angle) + 300 / height * Math.sin(angle));
+    const ink = node("g", {fill:state.ink,
+      transform:"translate(150 " + height / 2 + ") rotate(" + state.rotation + ") scale(" + fit + ") translate(-150 -" + height / 2 + ")"});
+
+    svg.append(defs,finish);
+    finish.append(ink);
+    if (state.border !== "none") {
+      border(ink, state, height, 9, state.weight);
+      if (state.border === "dash") ink.lastElementChild.setAttribute("stroke-dasharray","10 5");
+    }
     if (state.inner) border(ink, state, height, 18, 1.35);
     const font = fonts[state.type];
     if (state.shape === "square") {
-      textLine(ink, state.name, font, 86, 41, 235, 700);
-      motif(ink, state.motif, 150, 143, 1.34);
+      textLine(ink, state.name, font, 86, 41 * state.lettering / 100, 235, 700);
+      motif(ink, state.motif, 150, 143, 1.34 * state.markScale / 100);
       textLine(ink, state.caption, font, 211, 25, 225, 700);
       textLine(ink, state.foot, font, 246, 15, 219, 500);
     } else {
       upperArc(ink, defs, state, prefix, height);
       const center = height / 2;
-      motif(ink, state.motif, 150, center - 3, state.shape === "oval" ? 1.02 : 1.42);
+      motif(ink, state.motif, 150, center - 3, (state.shape === "oval" ? 1.02 : 1.42) * state.markScale / 100);
       textLine(ink, state.caption, font, center + height * .18, 22, 185, 700);
       textLine(ink, state.foot, font, center + height * .31, 14, 132, 500);
     }
-    if (state.texture === "grain") grainMask(defs, ink, height, prefix + "-grain");
+    const wear = Math.max(state.wear,state.texture === "grain" ? 48 : 0);
+    if (wear) grainMask(defs, ink, height, prefix + "-grain", wear);
+    if (state.blur) {
+      const id = prefix + "-blur";
+      const filter = node("filter", {id,x:"-10%",y:"-10%",width:"120%",height:"120%"});
+      filter.append(node("feGaussianBlur",{stdDeviation:state.blur}));
+      defs.append(filter);
+      finish.setAttribute("filter","url(#" + id + ")");
+    }
     return svg;
   }
 
   function controlsState() {
     const state = {};
     keys.forEach(key => { state[key] = field(key).value; });
-    state.mm = Number(field("mm").value);
-    state.weight = Number(state.weight);
+    for (const name of Object.keys(numericSettings)) state[name] = Number(state[name]);
     state.inner = field("inner").checked;
     return state;
   }
@@ -152,6 +172,10 @@
 
   function render() {
     const state = readControls();
+    for (const key of Object.keys(numericSettings)) {
+      const value = field(key + "-value");
+      if (value) value.textContent = field(key).value;
+    }
     for (const key of ["png", "svg", "save"]) field(key).disabled = !state;
     for (const btn of editor.querySelectorAll("[data-stamp-template]"))
       btn.setAttribute("aria-pressed", String(btn.dataset.stampTemplate === selected));
@@ -254,12 +278,17 @@
       if (typeof state[key] !== "string" || state[key].length > field(key).maxLength ||
         /[\u0000-\u001f]/u.test(state[key])) return false;
     }
-    for (const key of ["shape", "motif", "type", "texture"]) {
+    for (const key of ["shape", "motif", "type", "texture", "border"]) {
       if (!Array.from(field(key).options).some(opt => opt.value === state[key])) return false;
     }
     return /^#[0-9a-f]{6}$/i.test(state.ink) && typeof state.inner === "boolean" &&
-      Number.isInteger(state.mm) && state.mm >= 15 && state.mm <= 100 &&
-      Number.isInteger(state.weight) && state.weight >= 2 && state.weight <= 10;
+      Object.keys(numericSettings).every(key => {
+        const input = field(key);
+        const value = state[key];
+        const steps = (value - Number(input.min)) / Number(input.step || 1);
+        return Number.isFinite(value) && value >= Number(input.min) && value <= Number(input.max)
+          && Math.abs(steps - Math.round(steps)) < 1e-7;
+      });
   }
 
   field("load").addEventListener("change", async e => {
@@ -268,8 +297,10 @@
     try {
       if (file.size > 65536) throw new Error();
       const { format, design } = JSON.parse(await file.text());
-      if (format !== "niege-stamp-v1" || !validDesign(design)) throw new Error();
-      setControls(design);
+      if (format !== "niege-stamp-v1" || !design || typeof design !== "object") throw new Error();
+      const restored = {...defaults, ...design};
+      if (!validDesign(restored)) throw new Error();
+      setControls(restored);
       selected = "";
       Object.keys(pristineText).forEach(key => { pristineText[key] = false; });
       render();

@@ -108,15 +108,16 @@
       "image": "media/mini/bamboo-cicada.png",
       "screenshot": "media/mini/bamboo-cicada-screen.jpg",
       "url": null,
-      "checked_at": null
+      "checked_at": null,
+      "featured": true
     },
     {
       "id": "WEB01",
       "slug": "inkloom",
       "kind": "web",
       "title": {
-        "zh": "墨构 · 网文作者工具箱",
-        "en": "Inkloom · Web Fiction Toolkit"
+        "zh": "墨构 · 网文设定与伏笔管理",
+        "en": "Inkloom · Novel Planning and Continuity"
       },
       "description": {
         "zh": "给网文作者梳理长篇设定。整理人物关系、剧情时间线和伏笔，写到后面也能回查前文。",
@@ -126,10 +127,22 @@
       "image": "media/web/inkloom.jpg",
       "url": "https://inkloom-writer.congenialledge4.chatgpt.site",
       "access_check": "homepage",
-      "checked_at": "2026-12-06",
+      "checked_at": "2026-12-07",
       "first_step": {
-        "zh": "点击「新建作品」，或先打开内置示例《雾港来信》。添加人物与关键事件后，再补关系、伏笔和世界观。无需登录，记录保存在当前设备。",
-        "en": "Start a new project or open the built-in sample. Add characters and timeline events first, then add relationships, plot clues, and worldbuilding. Projects stay on this device, with no sign-in required."
+        "zh": "打开《雾港来信》，先看人物关系图和伏笔状态，再新建自己的作品。写作记录保存在当前浏览器，长期项目建议定期导出备份。投稿前可在「一致性检查」下载自检清单。",
+        "en": "Open Letters from Fog Harbor to inspect the relationship graph and plot clues, then start your own project. Your work stays in this browser. Export a backup for long-running projects. Download the pre-submission checklist from Consistency Checks."
+      },
+      "featured": true,
+      "workflow": {
+        "zh": "把网文平台的选题和大纲变成可维护的设定。适合已经开始写、需要检查角色关系和伏笔的人。需要平台写作辅助或投稿时，可以进入番茄作家专区。",
+        "en": "Use this after outlining to maintain cast relationships, timelines, and recurring clues. Use Fanqie for its writing assistance and publishing workflow."
+      },
+      "related": {
+        "url": "https://fanqienovel.com/writer/zone/",
+        "title": {
+          "zh": "番茄作家专区",
+          "en": "Fanqie Writer Center"
+        }
       }
     },
     {
@@ -137,8 +150,8 @@
       "slug": "time-into-story",
       "kind": "web",
       "title": {
-        "zh": "时光入戏",
-        "en": "Time Into Story"
+        "zh": "时光入戏 · 中国历史短剧灵感库",
+        "en": "Time Into Story · Chinese Historical Drama Research"
       },
       "description": {
         "zh": "给短剧与小说创作者找中国历史穿越的切入点。先找选题，再查时代背景，为选角、冲突和剧情走向做准备。",
@@ -148,10 +161,21 @@
       "image": "media/web/time-into-story.jpg",
       "url": "https://shiguang-zhinan-chronicle.congenialledge4.chatgpt.site",
       "access_check": "homepage",
-      "checked_at": "2026-12-06",
+      "checked_at": "2026-12-07",
       "first_step": {
-        "zh": "点击「开始探索历史」，选择一个朝代，沿时间轴看人物与事件，再按需要查地图和服饰。",
-        "en": "Choose Start Exploring History, pick a dynasty, and browse people and events on its timeline. Use the maps and clothing references when needed."
+        "zh": "先在时间轴筛选朝代，再读一个人物或事件，记录可核实的时间、地点与身份。地图与服饰图片可从资料入口查看出处。下载选题卡，把背景和线索带入分集大纲。",
+        "en": "Filter the timeline by dynasty, then pick a person or event and note the verifiable time, location, and role. Open the source for maps and clothing references. Download the pitch card to take the setting and story hook into an episode outline."
+      },
+      "workflow": {
+        "zh": "适合短剧的前期选题和史实查证。把研究笔记带进自己的分集大纲，完成可投稿的剧本后，可走短剧创作者中心的选题与投稿流程。",
+        "en": "Use it for historical research before drafting. Take your notes into your episode outline, then use Short Drama Creator Center for IP selection or submission once the draft is ready."
+      },
+      "related": {
+        "url": "https://www.shortdramas.com/",
+        "title": {
+          "zh": "短剧创作者中心",
+          "en": "Short Drama Creator Center"
+        }
       }
     },
     {
@@ -170,10 +194,14 @@
       "image": "media/web/suishou-studio.jpg",
       "url": "https://suishou-studio.congenialledge4.chatgpt.site",
       "access_check": "homepage",
-      "checked_at": "2026-12-06",
+      "checked_at": "2026-12-07",
       "first_step": {
-        "zh": "从「拍一组照片」开始，选内置 AI 模特与场景。需要生成图片时前往即梦，完成后回站挑片、配文、整理发布包。",
-        "en": "Start with a shoot, then choose a built-in AI model and scene. Generate the images in Jimeng and return to the studio to select, caption, and package them."
+        "zh": "点击「试用样片与配文」，用内置相册直接体验配文。要做自己的作品，选主角和场景后生成拍摄单，再到即梦生图并回站导入。",
+        "en": "Select Try sample and captions to start with the built-in Shenzhen weekend shoot. For your own project, choose a subject and scene, prepare a shot list, generate in Jimeng, and import the results."
+      },
+      "workflow": {
+        "zh": "以可复用的拍摄单、角色参考和发布包为核心。官网访客可先体验现成样片，即梦账号和生成额度由使用者自行管理。",
+        "en": "The core workflow is a reusable shot list, character reference, and release package. Try the finished sample first. Your Jimeng account and generation allowance are managed separately."
       }
     },
     {
@@ -181,8 +209,8 @@
       "slug": "quota-returned",
       "kind": "tool",
       "title": {
-        "zh": "额度回来了",
-        "en": "AI Quota Watch"
+        "zh": "额度回来了 · Codex 额度重置提醒",
+        "en": "AI Quota Watch · Codex Reset Alerts"
       },
       "description": {
         "zh": "查看 Codex、Claude Code 和 Gemini 的公开额度重置与补偿公告，也可查自己的 Token 用量。",
@@ -195,7 +223,8 @@
         "en": "Pick a platform to see its latest announcement and history. Enable alerts while the page is open or import logs for daily, weekly and monthly token totals."
       },
       "image": "media/tools/quota-returned.jpg",
-      "image_en": "media/tools/quota-returned-en.jpg"
+      "image_en": "media/tools/quota-returned-en.jpg",
+      "featured": true
     },
     {
       "id": "WEB08",
@@ -204,8 +233,8 @@
       "kind": "tool",
       "status": "available",
       "title": {
-        "zh": "链接转二维码",
-        "en": "Link to QR Code"
+        "zh": "URL 链接转二维码",
+        "en": "URL to QR Code Generator"
       },
       "description": {
         "zh": "粘贴网址就能生成可扫描的二维码。加上自己的标志、选择颜色，再下载用于分享或印刷。",
@@ -225,8 +254,8 @@
       "kind": "tool",
       "status": "available",
       "title": {
-        "zh": "图片压缩",
-        "en": "Image Compressor"
+        "zh": "在线图片压缩",
+        "en": "Online Image Compressor"
       },
       "description": {
         "zh": "把照片压到指定 KB，或等比例缩小尺寸。保存前可以对照原图查看画质和文件大小。",
@@ -236,8 +265,7 @@
         "zh": "拖入图片，填写文件大小上限，查看实际结果后下载。",
         "en": "Drop in a photo, enter a target file size and download the result."
       },
-      "image": "media/tools/image-compressor.jpg",
-      "image_en": "media/tools/image-compressor-en.jpg"
+      "image": "media/tools/compression-sample.jpg"
     },
     {
       "id": "WEB10",
@@ -246,8 +274,8 @@
       "kind": "tool",
       "status": "available",
       "title": {
-        "zh": "印章生成器",
-        "en": "Stamp Studio"
+        "zh": "在线印章生成器",
+        "en": "Online Stamp Maker"
       },
       "description": {
         "zh": "为作品、藏书或工作室做一枚印章。修改题字、章形和印色，下载透明 PNG 或矢量 SVG。",
@@ -306,9 +334,50 @@
       },
       "image": "media/stickers/token-fever.jpg",
       "credit": "zhukang"
+    },
+    {
+      "id": "DES01",
+      "slug": "made-by-trying",
+      "kind": "design",
+      "title": {
+        "zh": "Made by Trying · 展览宣传海报",
+        "en": "Made by Trying · Exhibition Poster"
+      },
+      "description": {
+        "zh": "为虚构的独立创作者展览制作的海报概念，用折纸和朱红色表现从试做到成形的过程。AI 辅助创作。",
+        "en": "An AI-assisted concept poster for a fictional independent maker exhibition. Folded paper and vermilion capture a work taking shape through trial."
+      },
+      "image": "media/design/made-by-trying.jpg"
+    },
+    {
+      "id": "DES02",
+      "slug": "open-lab",
+      "kind": "design",
+      "title": {
+        "zh": "Open Lab · 活动主视觉",
+        "en": "Open Lab · Event Key Visual"
+      },
+      "description": {
+        "zh": "为虚构的技术交流活动制作的主视觉概念。从开放结构出发，用蓝色网格和橙色核心建立视觉识别。AI 辅助创作。",
+        "en": "An AI-assisted concept for a fictional tech meetup. An open wireframe, cobalt grid and orange core give the event a visual identity."
+      },
+      "image": "media/design/open-lab.jpg"
     }
   ],
   "articles": [
+    {
+      "id": "A03",
+      "category": {
+        "zh": "行业观察",
+        "en": "Industry observations"
+      },
+      "title_original": "Anthropic招股书：一家5岁的公司，正在冲击全球前10",
+      "url": "https://mp.weixin.qq.com/s/joBz5RTPzVMecRyQ3El92w",
+      "featured": false,
+      "published_on": "2026-10-27",
+      "reviewed_on": null,
+      "historical": true
+    },
     {
       "id": "A01",
       "category": {
@@ -318,7 +387,7 @@
       "title_original": "普通人怎么用好AI？从聊天到做产品的36条实用方法",
       "url": "https://mp.weixin.qq.com/s/_X6m-VNysGMUHoU9E2bL4A",
       "featured": true,
-      "published_on": null,
+      "published_on": "2026-10-12",
       "reviewed_on": null,
       "historical": true
     },
@@ -331,20 +400,7 @@
       "title_original": "孙宇晨4小时访谈：AI、赚钱，以及普通人的机会",
       "url": "https://mp.weixin.qq.com/s/vqBKrOEhQOfzWwni8C0JUQ",
       "featured": false,
-      "published_on": null,
-      "reviewed_on": null,
-      "historical": true
-    },
-    {
-      "id": "A03",
-      "category": {
-        "zh": "行业观察",
-        "en": "Industry observations"
-      },
-      "title_original": "Anthropic招股书：一家5岁的公司，正在冲击全球前10",
-      "url": "https://mp.weixin.qq.com/s/joBz5RTPzVMecRyQ3El92w",
-      "featured": false,
-      "published_on": null,
+      "published_on": "2026-10-10",
       "reviewed_on": null,
       "historical": true
     },
@@ -357,7 +413,7 @@
       "title_original": "当一个人开始拥有一个剧组的生产能力",
       "url": "https://mp.weixin.qq.com/s/sC7vMl667FndJRZkn94Hdw",
       "featured": true,
-      "published_on": null,
+      "published_on": "2026-09-11",
       "reviewed_on": null,
       "historical": true
     },
@@ -370,7 +426,7 @@
       "title_original": "个人开发者0成本做AI小程序",
       "url": "https://mp.weixin.qq.com/s/IURPv06JAuKDcLiWHDLXFw",
       "featured": true,
-      "published_on": null,
+      "published_on": "2026-02-13",
       "reviewed_on": null,
       "historical": true
     },
@@ -383,7 +439,7 @@
       "title_original": "普通人如何用一个周末开发 3 个小程序",
       "url": "https://mp.weixin.qq.com/s/amNgodMEQUFiQXnyYxH7ew",
       "featured": true,
-      "published_on": null,
+      "published_on": "2026-01-11",
       "reviewed_on": null,
       "historical": true
     },
@@ -396,7 +452,7 @@
       "title_original": "76 条医学常识",
       "url": "https://mp.weixin.qq.com/s/A_8DLnW3huUwMS1PS7zV7A",
       "featured": false,
-      "published_on": null,
+      "published_on": "2025-11-12",
       "reviewed_on": null,
       "historical": true
     },
@@ -409,7 +465,7 @@
       "title_original": "人类对 AI 的 15 个误解",
       "url": "https://mp.weixin.qq.com/s/NCfmx4_bSBkr0gzk890tQA",
       "featured": false,
-      "published_on": null,
+      "published_on": "2025-11-11",
       "reviewed_on": null,
       "historical": true
     },
@@ -422,7 +478,7 @@
       "title_original": "用好 Chrome 开发者工具",
       "url": "https://mp.weixin.qq.com/s/XA2l5bR4VZ3ApTBZm5ynhA",
       "featured": true,
-      "published_on": null,
+      "published_on": "2025-08-11",
       "reviewed_on": null,
       "historical": true
     },
@@ -435,7 +491,7 @@
       "title_original": "DeepSeek 50 个实用指令",
       "url": "https://mp.weixin.qq.com/s/ocQtLk74ReoT9_KO6Z9hEw",
       "featured": false,
-      "published_on": null,
+      "published_on": "2025-04-23",
       "reviewed_on": null,
       "historical": true
     },
@@ -448,7 +504,7 @@
       "title_original": "使用微信的 100 个小技巧",
       "url": "https://mp.weixin.qq.com/s/pDIeIBG5aXfL6lZOb9jd9g",
       "featured": false,
-      "published_on": null,
+      "published_on": "2025-03-10",
       "reviewed_on": null,
       "historical": true
     },
@@ -461,7 +517,7 @@
       "title_original": "怎么用 Web Scraper 爬取网页内容？",
       "url": "https://mp.weixin.qq.com/s/d2cQl7DclXP1vr8NYFHFGw",
       "featured": false,
-      "published_on": null,
+      "published_on": "2020-06-14",
       "reviewed_on": null,
       "historical": true
     },
@@ -570,6 +626,7 @@
     }
   ],
   "contact": {
-    "wechat_id": null
+    "wechat_id": "m644003222",
+    "follow_image": "media/profile/wechat-official-account.jpg"
   }
 }

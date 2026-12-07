@@ -8,6 +8,10 @@ def seal_view(lang):
     def options(items):
         return "".join(f'<option value="{key}">{tr(zh, en)}</option>' for key, zh, en in items)
 
+    def slider(key, zh, en, low, high, value, step=1):
+        return (f'<label for="stamp-{key}">{tr(zh,en)} <output id="stamp-{key}-value" for="stamp-{key}">{value}</output></label>'
+                f'<input id="stamp-{key}" type="range" min="{low}" max="{high}" step="{step}" value="{value}">')
+
     shapes = options([("round", "圆章", "Round"), ("oval", "椭圆章", "Oval"), ("square", "方章", "Square")])
     motifs = options([("star", "五角星", "Star"), ("book", "翻开的书", "Open book"), ("leaf", "叶片", "Leaf"),
                       ("diamond", "菱形", "Diamond"), ("none", "留白", "None")])
@@ -54,6 +58,18 @@ def seal_view(lang):
  <label for="stamp-weight">{tr('边框粗细','Border weight')}</label><input id="stamp-weight" type="range" min="2" max="10" value="5">
  <div class="stamp-pair"><div><label for="stamp-texture">{tr('墨迹','Finish')}</label><select id="stamp-texture">{textures}</select></div>
  <label class="stamp-check"><input type="checkbox" id="stamp-inner" checked>{tr('双层边框','Double border')}</label></div>
+ </details>
+ <details class="stamp-details"><summary>{tr('排版与边框','Layout & borders')}</summary>
+ <label for="stamp-border">{tr('外框样式','Outer border')}</label>
+ <select id="stamp-border">{options([('solid','实线','Solid'),('dash','虚线','Dashed'),('none','无外框','None')])}</select>
+ {slider('lettering','主文字大小（%）','Main text size (%)',65,135,100)}
+ {slider('markScale','中心图案大小（%）','Center mark size (%)',50,150,100)}
+ {slider('rotation','旋转（°）','Rotation (°)',-15,15,0)}
+ </details>
+ <details class="stamp-details" open><summary>{tr('做旧与模糊','Distress & blur')}</summary>
+ {slider('wear','缺墨／做旧强度','Worn ink intensity',0,100,0)}
+ {slider('blur','边缘模糊','Edge blur',0,3,0,0.1)}
+ {slider('opacity','印色浓度（%）','Ink opacity (%)',20,100,100)}
  </details>
  <details class="stamp-details"><summary>{tr('保存或载入设计','Save or load a design')}</summary>
  <p>{tr('用模板文件保留可编辑的文字和样式。','Save an editable copy of the text and styling as a template file.')}</p>

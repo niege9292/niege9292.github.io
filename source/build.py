@@ -5,6 +5,7 @@ from html import escape
 import json
 import re
 from urllib.parse import urlsplit
+from xml.etree.ElementTree import Element, SubElement, tostring
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
@@ -22,7 +23,7 @@ OUTPUT = ROOT / "docs"
 SITE_URL = os.environ.get("NIEGE_SITE_URL", "https://niege9292.github.io").rstrip("/")
 GITHUB = "https://github.com/niege9292"
 DATE = '<time datetime="2026-12-04">2026-12-04</time>'
-HOME, TOOLS, ARTICLE, PRODUCT = "", "tools/", "notes/text-cleaner/", "products/text-cleaner/"
+HOME = ""
 
 TEXT = json.loads((ROOT / "content" / "ui.json").read_text(encoding="utf-8"))
 CATALOG = json.loads((ROOT / "content" / "catalog.json").read_text(encoding="utf-8"))
@@ -40,9 +41,6 @@ def local_links(locale, route):
     return {
         "up": up,
         "home": up + page_path(locale, HOME) or "./",
-        "tools": up + page_path(locale, TOOLS),
-        "article": up + page_path(locale, ARTICLE),
-        "product": up + page_path(locale, PRODUCT),
         "switch": up + page_path("en" if locale == "zh" else "zh", route) or "./",
     }
 
@@ -56,6 +54,8 @@ def shell(locale, route, title, description, content, script="", styles=()):
         f'<a href="{base + page_path(locale, target)}"{nav_current(route, target)}>{t[label]}</a>'
         for target, label in NAV
     )
+    tools = (item for item in CATALOG["products"] if item.get("app"))
+    footer_links = "".join(f'<a href="{base + page_path(locale, app_route(item))}">{label(item, "title", locale)}</a>' for item in tools)
     scripts = (script,) if isinstance(script, str) and script else script
     additional = "".join(f'<script defer src="{base}assets/{name}"></script>' for name in scripts)
     stylesheets = "".join(f'<link rel="stylesheet" href="{base}assets/{name}">' for name in styles)
@@ -67,6 +67,12 @@ def shell(locale, route, title, description, content, script="", styles=()):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{escape(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{t['lang'].replace('-', '_')}">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(description)}">
+<meta property="og:url" content="{escape(canonical)}">
+<link rel="alternate" hreflang="x-default" href="{escape(SITE_URL)}/{route}">
 <link rel="alternate" hreflang="zh-CN" href="{escape(SITE_URL)}/{route}">
 <link rel="alternate" hreflang="en" href="{escape(SITE_URL)}/en/{route}">
 <link rel="icon" href="{base}assets/mark.svg" type="image/svg+xml">
@@ -83,7 +89,9 @@ def shell(locale, route, title, description, content, script="", styles=()):
 <button class="theme" id="theme" type="button" data-light="{t['light']}" data-dark="{t['dark']}" aria-label="{t['dark']}">☾</button></div>
 </div></header>
 {content}
-<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="{GITHUB}">GitHub / niege9292</a></div></footer>
+<footer class="footer"><div class="wrap footer-inner">
+<div><strong>八步赶蝉 · Niege</strong><p><a href="{base + page_path(locale, 'about/')}">{t['about']}</a><a href="{base + page_path(locale, 'collaboration/')}">{t['collab']}</a><a href="{GITHUB}">GitHub</a></p></div>
+<nav aria-label="{t['footer_tools']}">{footer_links}</nav></div></footer>
 </body>
 </html>
 """
@@ -100,38 +108,6 @@ def detail(locale, route, heading, description, body, script=""):
     return shell(locale, route, heading + " · Niege", description, content, script)
 
 
-def utility(locale):
-    t = TEXT[locale]
-    links = local_links(locale, TOOLS)
-    body = f"""<noscript><p>{t['noscript']}</p></noscript>
-<section class="text-tool" data-count="{t['count']}" data-copied="{t['copied']}" data-selected="{t['selected']}">
-<label for="input">{t['input']}</label><textarea id="input" spellcheck="false"></textarea>
-<label class="tool-option"><input id="collapse" type="checkbox" checked> {t['collapse']}</label>
-<div class="actions"><button class="button" id="clear" type="button">{t['clear']}</button><a href="{links['product']}">{t['guide']}</a></div>
-<div class="tool-result"><label for="output">{t['output']}</label><textarea id="output" readonly></textarea>
-<div class="actions"><button class="button primary" id="copy" type="button" disabled>{t['copy']}</button><span class="status" id="status" role="status"></span></div></div>
-</section>"""
-    return detail(locale, TOOLS, t["tool"], t["tool_desc"], body, "tool.js")
-
-
-def product(locale):
-    t = TEXT[locale]
-    links = local_links(locale, PRODUCT)
-    steps = "".join(f"<li>{step}</li>" for step in t["guide_steps"])
-    body = f"""<a class="button primary" href="{links['tools']}">{t['open']}</a>
-<section id="guide"><h2>{t['guide']}</h2><ol>{steps}</ol></section>
-<section id="download"><h2>{t['download']}</h2><p>{t['download_desc']}</p></section>"""
-    return detail(locale, PRODUCT, t["tool"], t["tool_desc"], body)
-
-
-def article(locale):
-    t = TEXT[locale]
-    links = local_links(locale, ARTICLE)
-    sections = "".join(f"<h2>{title}</h2><p>{paragraph}</p>" for title, paragraph in t["note_sections"])
-    body = f'<article class="article"><p class="mono muted">{DATE}</p>{sections}<p><a href="{links["tools"]}">{t["try"]}</a></p></article>'
-    return detail(locale, ARTICLE, t["note"], t["note_desc"], body)
-
-
 def nav_current(route, target):
     return ' aria-current="page"' if route == target else ""
 
@@ -141,11 +117,11 @@ def label(item, field, locale):
     return escape(values.get(locale) or values["zh"])
 
 
-def heading(locale, route, title, lead, body):
+def heading(locale, route, title, lead, body, script=""):
     return shell(locale, route, title + " · Niege", lead, f"""<main id="main" class="wrap catalog">
 <header class="page-heading"><h1>{escape(title)}</h1><p class="desc">{escape(lead)}</p></header>
 {body}
-</main>""")
+</main>""", script)
 
 
 def product_image(item, locale):
@@ -160,12 +136,15 @@ def collection_item(locale, route, item):
     href = base + page_path(locale, group + item["slug"] + "/")
     title = label(item, "title", locale)
     description = label(item, "description", locale)
-    status = f'<span class="state {item["status"]}">{ui[item["status"]]}</span>' if "status" in item else ""
+    status = f'<span class="state {item["status"]}">{ui[item["status"]]}</span>' if "status" in item and kind == "web" else ""
     media = item.get("screenshot") if kind == "mini" else product_image(item, locale)
     image = ""
     if media:
         source = base + "assets/" + escape(media)
-        image = f'<img class="card-image {kind}" src="{source}" alt="" loading="lazy" decoding="async">'
+        visual = f'<img class="card-image {kind}" src="{source}" alt="" loading="lazy" decoding="async">'
+        image = f'<a class="card-visual" href="{href}" aria-label="{title}">{visual}</a>'
+    if kind == "design":
+        status = f'<span class="state">{ui["concept_note"]}</span>'
     action = ""
     if kind == "mini":
         action = f'<a class="button compact" href="{href}#wechat">{ui["get_mini"]}</a>'
@@ -175,7 +154,7 @@ def collection_item(locale, route, item):
         action = f'<a class="button primary compact" href="{escape(item["url"])}" rel="noreferrer">{ui["visit"]}</a>'
     if action:
         action = f'<div class="card-actions">{action}</div>'
-    return f'<article class="catalog-item {kind}">{image}<div class="card-body">{status}<h3><a href="{href}">{title}</a></h3><p class="muted">{description}</p>{action}</div></article>'
+    return f'<article class="catalog-item {kind}" data-product="{item["slug"]}">{image}<div class="card-body">{status}<h3><a href="{href}">{title}</a></h3><p class="muted">{description}</p>{action}</div></article>'
 
 
 def card_group(locale, route, title, items, css=""):
@@ -191,53 +170,78 @@ def articles_list(locale, articles, show_category=True):
     for item in articles:
         category = f'<span>{label(item, "category", locale)}</span>' if show_category else ""
         published = item["published_on"]
-        time = f'<time datetime="{escape(published)}">{escape(published)}</time>' if published else ui["date_missing"]
+        time = f'<time datetime="{escape(published)}">{escape(published)}</time>' if published else ""
         reviewed = item["reviewed_on"]
         review = f'<span>{ui["reviewed"]} <time datetime="{escape(reviewed)}">{escape(reviewed)}</time></span>' if reviewed else ""
         title = escape(item["title_original"])
-        rows.append(f"""<li><div class="row-meta">{category}<span>{time}</span>{review}</div>
+        date_markup = f"<span>{time}</span>" if time else ""
+        rows.append(f"""<li><div class="row-meta">{category}{date_markup}{review}</div>
 <a lang="zh-CN" href="{escape(item['url'])}">{title}</a><span class="source-label">{ui['read_original']}</span></li>""")
     return '<ul class="reading-list">' + "".join(rows) + "</ul>"
 
 
 def biography(locale):
     ui = TEXT[locale]
-    areas = "".join(f"<li>{escape(area)}</li>" for area in ui["bio_background"])
-    return f'<p>{escape(ui["bio_intro"])}</p><ul class="bio-background">{areas}</ul><p>{escape(ui["bio_focus"])}</p>'
+    return f'<div class="bio-copy"><p>{escape(ui["bio_intro"])}</p><p>{escape(ui["bio_focus"])}</p></div>'
+
+
+def contact_line(locale, value=None):
+    ui = TEXT[locale]
+    value = value or CATALOG["contact"]["wechat_id"]
+    if not value:
+        return ""
+    return f"""<div class="wechat-line"><span>{ui['wechat_contact']} <strong class="mono">{escape(value)}</strong></span>
+<button type="button" class="button compact" data-copy-wechat="{escape(value)}" data-copied="{ui['copied_wechat']}">{ui['copy_wechat']}</button></div>"""
+
+
+def follow(locale, route):
+    ui = TEXT[locale]
+    base = local_links(locale, route)["up"]
+    media = escape(CATALOG["contact"]["follow_image"])
+    return f"""<aside class="wechat-follow"><a href="{base}assets/{media}" aria-label="{ui['follow']}">
+<img src="{base}assets/{media}" alt="{ui['follow']}" loading="lazy" width="120" height="120"></a>
+<div><strong>{ui['follow']}</strong><p>{ui['wechat_search']}</p></div></aside>"""
 
 
 def home(locale):
     ui = TEXT[locale]
-    path = lambda route: local_links(locale, HOME)["up"] + page_path(locale, route)
-    links = local_links(locale, HOME)
-    websites = [item for item in CATALOG["products"] if item["kind"] == "web"]
-    applications = [item for item in CATALOG["products"] if item["kind"] == "tool"]
+
+    products = CATALOG["products"]
+    projects = [item for item in products if item.get("featured")]
+    projects.sort(key=lambda item: {"tool": 0, "mini": 1, "web": 2}[item["kind"]])
+    minis = [item for item in products if item["kind"] == "mini"]
+    designs = [item for item in CATALOG["works"] if item["kind"] == "design"]
     featured = [item for item in CATALOG["articles"] if item["featured"]]
+    design_cards = "".join(collection_item(locale, HOME, item) for item in designs[:2])
+    mini_links = "".join(
+        f'<a href="products/{item["slug"]}/#wechat">{label(item, "title", locale)}</a>' for item in minis
+    )
+    phrasing = ui["headline"].split("|")
+    headline = "<br>".join(escape(line) for line in phrasing)
     content = f"""<main id="main">
-<div class="hero wrap lab-hero"><div><p class="kicker">{ui['hero']}</p><h1>{ui['headline']}<br>
-{ui['headline_end']}</h1>
-<p class="lead">{ui['intro']}</p><div class="actions"><a class="button primary" href="{path('products/')}">{ui['browse']}</a>
-<a class="button" href="{path('collaboration/')}">{ui['work_together']}</a></div></div>
+<div class="hero wrap portfolio-hero"><div><p class="kicker">{ui['hero']}</p><h1>{headline}</h1>
+<p class="lead">{ui['intro']}</p><div class="actions"><a class="button primary" href="#selected-projects">{ui['browse']}</a>
+<a class="button" href="collaboration/">{ui['work_together']}</a></div></div>
 <figure class="stage" aria-hidden="true"><canvas></canvas><figcaption class="stage-caption mono">八步赶蝉 / NIEGE</figcaption></figure></div>
-<section class="section" id="products"><div class="wrap">
-{card_group(locale, HOME, ui['web'], websites)}
-{card_group(locale, HOME, ui['browser_tools'], applications, 'tool-grid')}
-<p class="actions index-links"><a href="{path('products/')}#mini">{ui['mini']}</a><a href="{path('works/')}">{ui['works']}</a><a href="{path('lab/')}">{ui['lab']}</a></p></div></section>
+<section class="section" id="selected-projects"><div class="wrap">
+<div class="section-head"><h2>{ui['featured_projects']}</h2><a href="products/">{ui['all_products']}</a></div>
+<div class="collection featured-projects">{''.join(collection_item(locale, HOME, item) for item in projects)}</div>
+<div class="home-mini"><div><h3>{ui['mini_home']}</h3><a href="products/#mini">{ui['all_mini']}</a></div><div>{mini_links}</div></div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>{ui['works']}</h2><a href="works/">{ui['all_work']}</a></div>
+<div class="collection creative-grid">{design_cards}</div>
+</div></section>
 <section class="section" id="about"><div class="wrap intro">
-<h2>{ui['about']}</h2><div>{biography(locale)}<p><a href="{path('about/')}">{ui['bio_more']}</a></p></div>
+<div><h2>{ui['about']}</h2><p class="muted">{ui['primary_skills']}</p><a href="about/">{ui['bio_more']}</a></div>
+<div>{biography(locale)}{contact_line(locale)}<p><a href="collaboration/">{ui['work_together']}</a></p></div>
 </div></section>
 <section class="section" id="notes"><div class="wrap">
-<div class="section-head"><h2>{ui['featured']}</h2><a href="{path('articles/')}">{ui['all_articles']}</a></div>
-{articles_list(locale, featured)}</div></section>
-<section class="section" id="tools"><div class="wrap">
-<div class="section-head"><h2>{ui['utility']}</h2><a href="{links['article']}">{ui['site_note']}</a></div>
-<div class="feature"><div><h3>{ui['tool']}</h3><p class="muted">{ui['tool_desc']}</p></div>
-<a class="button primary" href="{links['tools']}">{ui['open']}</a></div></div></section>
-<section class="section contact" id="contact"><div class="wrap intro"><h2>{ui['collab']}</h2>
-<div><p>{ui['service_intro']}</p><a class="button" href="{path('collaboration/')}">{ui['work_together']}</a></div></div></section>
-<div class="wrap home-about actions"><a id="updates" href="{path('about/')}#updates">{ui['updates']}</a></div>
+<div class="section-head"><h2>{ui['featured']}</h2><a href="articles/">{ui['all_articles']}</a></div>
+<div class="reading-spread">{articles_list(locale, featured)}{follow(locale, HOME)}</div></div></section>
 </main>"""
-    return shell(locale, HOME, "八步赶蝉 · Niege", ui["intro"], content, "art.js")
+    title = "Niege · AI Product Portfolio & Personal Blog" if locale == "en" else "八步赶蝉 · Niege 的 AI 产品作品集与个人博客"
+    return shell(locale, HOME, title, ui["intro"], content, ("art.js", "contact.js"))
 
 
 def products(locale):
@@ -261,6 +265,7 @@ def archive(locale):
     for item in CATALOG["articles"]:
         by_category.setdefault(item["category"]["zh"], []).append(item)
     body = f'<p class="muted">{ui["original_language"]}</p>' if locale == "en" else ""
+    body += follow(locale, "articles/")
     body += "".join(
         f'<section class="group"><h2>{label(items[0], "category", locale)}</h2>{articles_list(locale, items, False)}</section>'
         for items in by_category.values()
@@ -271,8 +276,8 @@ def archive(locale):
 def works(locale):
     ui = TEXT[locale]
     body = "".join(
-        card_group(locale, "works/", ui[kind], [item for item in CATALOG["works"] if item["kind"] == kind])
-        for kind in ("stickers", "design")
+        card_group(locale, "works/", ui[kind], [item for item in CATALOG["works"] if item["kind"] == kind], "creative-grid" if kind == "design" else "")
+        for kind in ("design", "stickers")
     )
     return heading(locale, "works/", ui["works"], ui["works_intro"], body)
 
@@ -295,21 +300,22 @@ def collaboration(locale, preview_wechat):
         for service in CATALOG["services"]
     )
     contact = preview_wechat or CATALOG["contact"]["wechat_id"]
-    direct = f'<p><strong>{ui["wechat_contact"]}</strong> <span class="mono">{escape(contact)}</span></p>' if contact else ""
+    direct = contact_line(locale, contact)
     contact_note = f'<p class="muted">{ui["preview_contact"]}</p>' if preview_wechat else ""
-    body = f"""<div class="services">{cards}</div>
-<section class="brief"><h2>{ui['work_together']}</h2><p>{ui['brief']}</p>
-{direct}{contact_note}<p><strong>{ui['wechat_account']}</strong> {ui['wechat_search']}</p></section>"""
-    return heading(locale, "collaboration/", ui["collab"], ui["service_intro"], body)
+    body = f"""<section class="brief contact-brief"><h2>{ui['work_together']}</h2><p>{ui['brief']}</p>
+{direct}{contact_note}</section>
+<div class="services">{cards}</div>
+{follow(locale, "collaboration/")}"""
+    return heading(locale, "collaboration/", ui["collab"], ui["service_intro"], body, "contact.js")
 
 
 def about(locale):
     ui = TEXT[locale]
-    body = f"""{biography(locale)}<div class="brief"><p><strong>{ui["wechat_account"]}</strong> {ui["wechat_search"]}</p>
+    body = f"""{biography(locale)}<div class="brief">{contact_line(locale)}
 <a href="{GITHUB}">GitHub / niege9292</a></div>
 <section class="group" id="updates"><h2>{ui["updates"]}</h2><article class="entry">
 {DATE}<h3>{ui["update_title"]}</h3><p>{ui["update_desc"]}</p></article></section>"""
-    return heading(locale, "about/", ui["about"], ui["intro"], body)
+    return heading(locale, "about/", ui["about"], ui["intro"], body, "contact.js")
 
 
 def item_detail(locale, item, group):
@@ -332,12 +338,19 @@ def item_detail(locale, item, group):
             body += f'<p class="muted">{ui[check_label]} · <time datetime="{checked}">{checked}</time></p>'
     if item.get("first_step"):
         body += f'<section class="first-step"><h2>{ui["first_step"]}</h2><p>{label(item, "first_step", locale)}</p></section>'
+    if item.get("workflow"):
+        heading_text = "How it fits your workflow" if locale == "en" else "适合用在哪一步"
+        body += f'<section class="first-step"><h2>{heading_text}</h2><p>{label(item, "workflow", locale)}</p>'
+        related = item.get("related")
+        if related:
+            body += f'<p><a href="{escape(related["url"])}" rel="noreferrer">{label(related, "title", locale)}</a></p>'
+        body += '</section>'
     if locale == "en" and item["kind"] in {"mini", "stickers"}:
         body += f'<p lang="zh-CN">{label(item, "title", "zh")}</p>'
     screenshot = item.get("screenshot")
     if screenshot:
         src = base + "assets/" + escape(screenshot)
-        body += f'<figure class="product-screenshot"><img src="{src}" alt="{label(item, "title", locale)}"></figure>'
+        body += f'<figure class="product-screenshot"><a href="{src}"><img src="{src}" alt="{label(item, "title", locale)}"></a></figure>'
     image = product_image(item, locale)
     if image:
         src = base + "assets/" + escape(image)
@@ -361,6 +374,10 @@ def app_route(item):
     return f"tools/{item['slug']}/"
 
 
+def qr_app(locale):
+    return qr_view(locale, SITE_URL)
+
+
 def quota_app(locale):
     en = locale == "en"
     usage = "My token usage" if en else "我的 Token 用量"
@@ -371,8 +388,8 @@ def quota_app(locale):
 
 
 APPS = {
-    "quota": (quota_app, ("product-tools.js", "token-usage.js", "reset-feed.js"), "reset-tool.css"),
-    "qr": (qr_view, ("vendor/qrcode-generator-1.4.4.js", "qr-tool.js"), "qr-tool.css"),
+    "quota": (quota_app, ("product-tools.js", "token-usage.js", "reset-feed.js", "quota-resources.js"), "reset-tool.css"),
+    "qr": (qr_app, ("vendor/qrcode-generator-1.4.4.js", "qr-tool.js"), "qr-tool.css"),
     "compress": (compress_view, ("compress-tool.js",), "compress-tool.css"),
     "seal": (seal_view, ("seal-tool.js",), "seal-tool.css"),
 }
@@ -404,7 +421,7 @@ def output_pages(locale, preview_wechat):
     yield from (
         (HOME, home(locale)), ("products/", products(locale)), ("articles/", archive(locale)),
         ("works/", works(locale)), ("lab/", lab(locale)), ("collaboration/", collaboration(locale, preview_wechat)),
-        ("about/", about(locale)), (TOOLS, utility(locale)), (PRODUCT, product(locale)), (ARTICLE, article(locale)),
+        ("about/", about(locale)),
     )
     for route in ("products/video-file-saver/", "tools/video-file-saver/"):
         yield route, video_status(locale, route)
@@ -417,7 +434,7 @@ def output_pages(locale, preview_wechat):
 
 def validate_catalog():
     ids = set()
-    slugs = {"text-cleaner"}
+    slugs = set()
     article_urls = set()
     media = (ROOT / "source" / "assets" / "media").resolve()
     allowed = {"products": {"mini", "web", "tool"}, "works": {"stickers", "design"}, "lab": {"lab"}}
@@ -438,7 +455,7 @@ def validate_catalog():
                 raise ValueError(f"Invalid category: {identifier}")
             if section in {"products", "lab"} and item.get("status") not in {"available", "early", "development", "experiment"}:
                 raise ValueError(f"Invalid status: {identifier}")
-            for field in ("title", "description", "category", "first_step"):
+            for field in ("title", "description", "category", "first_step", "workflow"):
                 if field in item and any(not item[field].get(loc, "").strip() for loc in TEXT):
                     raise ValueError(f"Missing translation: {identifier}/{field}")
             url = item.get("url")
@@ -471,11 +488,16 @@ def write_site(output, preview_wechat):
         stage = Path(temp)
         copytree(ROOT / "source" / "assets", stage / "assets")
         (stage / ".nojekyll").touch()
+        sitemap = Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
         for locale in TEXT:
             for route, html in output_pages(locale, preview_wechat):
-                destination = stage / page_path(locale, route) / "index.html"
+                relative = page_path(locale, route)
+                destination = stage / relative / "index.html"
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_text(html, encoding="utf-8")
+                SubElement(SubElement(sitemap, "url"), "loc").text = SITE_URL + "/" + relative
+        (stage / "sitemap.xml").write_bytes(tostring(sitemap, encoding="utf-8", xml_declaration=True))
+        (stage / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
         files = {path.relative_to(stage).as_posix() for path in stage.rglob("*") if path.is_file()}
         stale = [output / path for path in set(old) - files]
         if any(output not in candidate.resolve().parents or candidate == manifest for candidate in stale):

@@ -7,6 +7,8 @@
   const svgNS = "http://www.w3.org/2000/svg";
   const source = $("source");
   const download = $("export");
+  const copy = $("copy");
+  copy.hidden = !(navigator.clipboard && window.ClipboardItem);
   const inputMode = () => editor.querySelector('[name="qr-mode"]:checked').value;
   const utf8 = new TextEncoder();
   let current = null;
@@ -51,13 +53,13 @@
   }
 
   function getMatrix(payload) {
-    const level = logo ? "H" : "M";
+    const level = logo ? "H" : $("correction").value;
     if (cached.payload === payload && cached.level === level) return cached.qr;
     const bytes = utf8.encode(payload);
     if (!window.qrcode) throw new Error(t("编码器未加载，请刷新页面重试。","The encoder did not load. Reload this page to retry."));
     const qr = window.qrcode(0, level);
     try {
-      if (bytes.length > (logo ? 1273 : 2331)) throw new Error();
+      if (bytes.length > {M:2331,Q:1663,H:1273}[level]) throw new Error();
       qr.addData(String.fromCharCode(...bytes), "Byte");
       qr.make();
     } catch {
@@ -75,8 +77,7 @@
     }
     const qr = getMatrix(payload);
     const n = qr.getModuleCount();
-    const frame = $("frame").value;
-    const margin = frame === "none" ? 4 : 7;
+    const margin = 4;
     const side = n + 2 * margin;
     const pixels = Number($("size").value);
     if (pixels < 3 * side) throw new Error(t("请增大导出尺寸，让每个码点有足够像素。","Increase the export size to give each module enough pixels."));
@@ -94,13 +95,6 @@
       }
     }
     svg.append(svgNode("path", {d:path, fill:ink, "shape-rendering":"crispEdges"}));
-    if (frame === "line") {
-      svg.append(svgNode("rect",{x:1.5, y:1.5, width:side-3,height:side-3,rx:1,fill:"none",stroke:ink,"stroke-width":0.7}));
-    } else if (frame === "corners") {
-      const hi = side - 2;
-      const d = "M2 8V2h6 M" + (hi-6) + " 2h6v6 M" + hi + " " + (hi-6) + "v6h-6 M8 " + hi + "H2v-6";
-      svg.append(svgNode("path", {d,fill:"none",stroke:ink,"stroke-width":1}));
-    }
     if (logo) {
       const box = Math.max(3, Math.floor(n * .16) | 1);
       const start = (side - box) / 2;
@@ -131,13 +125,17 @@
     }
     $("placeholder").hidden = !!current;
     status(message);
+    $("correction").disabled = !!logo;
+    if (logo) $("correction").value = "H";
     download.disabled = !current || exporting;
+    copy.disabled = !current;
     download.textContent = t("下载 ", "Download ") + $("format").value;
   }
 
   function scheduleUpdate() {
     current = null;
     download.disabled = true;
+    copy.disabled = true;
     clearTimeout(scheduled);
     scheduled = setTimeout(update, 90);
   }
@@ -207,7 +205,7 @@
     });
   }
   source.addEventListener("input",scheduleUpdate);
-  for (const key of ["paper","ink","size","frame","format"]) $(key).addEventListener("input",update);
+  for (const key of ["paper","ink","size","correction","format"]) $(key).addEventListener("input",update);
 
   // One printable page containing the rendered JPEG, with byte-accurate cross references.
   // Embedding the image also keeps a custom center logo identical to the preview.
@@ -258,6 +256,18 @@
       URL.revokeObjectURL(url);
     }
   }
+
+  copy.addEventListener("click", async () => {
+    update();
+    if (!current) return;
+    try {
+      const image = encodeFile(current, "PNG", Number($("size").value));
+      await navigator.clipboard.write([new ClipboardItem({"image/png":image})]);
+      status(t("已复制二维码图片。", "QR image copied."));
+    } catch {
+      status(t("浏览器未允许复制图片，可以下载 PNG。", "Clipboard unavailable. Download the PNG instead."));
+    }
+  });
 
   download.addEventListener("click", async () => {
     if (exporting) return;

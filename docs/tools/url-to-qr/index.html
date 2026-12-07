@@ -3,9 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>链接转二维码 · Niege</title>
+<title>URL 链接转二维码 · Niege</title>
 <meta name="description" content="粘贴网址就能生成可扫描的二维码。加上自己的标志、选择颜色，再下载用于分享或印刷。">
 <link rel="canonical" href="https://niege9292.github.io/tools/url-to-qr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="URL 链接转二维码 · Niege">
+<meta property="og:description" content="粘贴网址就能生成可扫描的二维码。加上自己的标志、选择颜色，再下载用于分享或印刷。">
+<meta property="og:url" content="https://niege9292.github.io/tools/url-to-qr/">
+<link rel="alternate" hreflang="x-default" href="https://niege9292.github.io/tools/url-to-qr/">
 <link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/url-to-qr/">
 <link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/url-to-qr/">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
@@ -17,13 +23,13 @@
 <a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="nav wrap">
 <a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
-<nav class="navlinks" aria-label="主导航"><a href="../../products/">产品</a><a href="../../articles/">文章</a><a href="../../works/">创作</a><a href="../../lab/">实验室</a><a href="../../collaboration/">合作</a><a href="../../about/">关于我</a></nav>
+<nav class="navlinks" aria-label="主导航"><a href="../../products/">产品与工具</a><a href="../../articles/">文章</a><a href="../../works/">创作作品</a><a href="../../lab/">实验室</a><a href="../../collaboration/">面试与合作</a><a href="../../about/">关于我</a></nav>
 <div class="controls"><a hreflang="en" lang="en" href="../../en/tools/url-to-qr/">EN</a>
 <button class="theme" id="theme" type="button" data-light="切换浅色模式" data-dark="切换深色模式" aria-label="切换深色模式">☾</button></div>
 </div></header>
 <main id="main" class="wrap tool-workspace">
-<header class="workspace-intro"><a href="../../products/#browser-tools">浏览器工具</a>
-<h1>链接转二维码</h1><p>粘贴网址就能生成可扫描的二维码。加上自己的标志、选择颜色，再下载用于分享或印刷。</p></header>
+<header class="workspace-intro"><a href="../../products/#browser-tools">在线工具</a>
+<h1>URL 链接转二维码</h1><p>粘贴网址就能生成可扫描的二维码。加上自己的标志、选择颜色，再下载用于分享或印刷。</p></header>
 <noscript><p>请启用 JavaScript 以在浏览器中使用此工具。</p></noscript><section id="qr-studio" data-lang="zh" aria-label="二维码编辑器">
 <div class="qr-controls">
 <fieldset class="qr-entry"><legend>二维码内容</legend>
@@ -43,7 +49,7 @@
 <small>PNG / JPEG / WebP · 4 MB</small>
 <button id="qr-clear-logo" class="qr-link" type="button" hidden>移除标志</button>
 <div class="qr-pair">
-<label class="qr-field">边框<select id="qr-frame"><option value="none">无</option><option value="line">细线</option><option value="corners">四角</option></select></label>
+<label class="qr-field">容错等级<select id="qr-correction"><option value="M">标准（M）</option><option value="Q">较高（Q）</option><option value="H">最高（H）</option></select></label>
 <label class="qr-field">导出大小<select id="qr-size"><option>300</option><option>512</option><option selected>1000</option><option>2000</option><option>3000</option></select></label>
 </div>
 </fieldset></div>
@@ -53,7 +59,10 @@
 <p class="qr-message" id="qr-status" role="status"></p>
 <div class="qr-export"><label class="qr-field">文件格式<select id="qr-format"><option>PNG</option><option>SVG</option><option>JPG</option><option>PDF</option></select></label>
 <button class="button primary" id="qr-export" type="button">下载 PNG</button></div>
-<small>直接编码原内容。印刷前，请用手机扫一次成品。</small></div></section></main>
-<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+<button class="qr-link" id="qr-copy" type="button" hidden>复制二维码图片</button>
+<small>静态二维码永久有效，直接打开原网址。能否访问取决于原网址是否仍可用。导出保留标准的四码点留白，印刷前建议先实扫。</small></div></section></main>
+<footer class="footer"><div class="wrap footer-inner">
+<div><strong>八步赶蝉 · Niege</strong><p><a href="../../about/">关于我</a><a href="../../collaboration/">面试与合作</a><a href="https://github.com/niege9292">GitHub</a></p></div>
+<nav aria-label="常用工具"><a href="../../tools/quota-returned/">额度回来了 · Codex 额度重置提醒</a><a href="../../tools/url-to-qr/">URL 链接转二维码</a><a href="../../tools/image-compressor/">在线图片压缩</a><a href="../../tools/seal-generator/">在线印章生成器</a></nav></div></footer>
 </body>
 </html>

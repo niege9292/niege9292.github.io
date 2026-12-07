@@ -145,7 +145,6 @@ p{margin-bottom:1rem}
 .catalog-item{display:flex;flex-direction:column}
 .catalog-item .card-actions{margin-top:auto;padding-top:1rem}
 .catalog-item.tool{border-top:3px solid var(--accent)}
-.catalog-item.mini .card-image{height:158px;aspect-ratio:auto;object-fit:cover;object-position:center 20%;background:#eee}
 .card-image.tool{aspect-ratio:1.85;object-fit:cover;object-position:top}
 .first-step{margin:1.5rem 0}
 .first-step h2,.work-panel h2{font-size:1.35rem;letter-spacing:-.02em;margin:.15rem 0 .65rem}
@@ -170,7 +169,6 @@ p{margin-bottom:1rem}
 .quota-list li time{color:var(--muted)}
 .product-tool .status{min-height:1.5rem}
 @media(max-width:700px){
-  .catalog-item.mini .card-image{height:138px}
   .work-panel{padding:1rem}
   .work-panel .field-pair,.quota-list li{grid-template-columns:1fr}
 }
@@ -205,3 +203,77 @@ p{margin-bottom:1rem}
 .workspace-intro p {max-width:75ch;color:var(--muted);margin:.8rem 0}
 .catalog-jump {display:flex;gap:1.25rem;flex-wrap:wrap}
 @media(min-width:901px){.collection.tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Portfolio and directory */
+.portfolio-hero {grid-template-columns:1.2fr .8fr;min-height:0;gap:5%;padding-block:clamp(40px,7vw,92px)}
+.portfolio-hero h1 {font-size:clamp(2.65rem,6.25vw,5.35rem);line-height:1.04}
+.portfolio-hero .lead {max-width:52ch}
+.portfolio-hero .stage {height:clamp(245px,31vw,385px)}
+.section-head {margin-bottom:1.35rem}
+.featured-projects {grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-visual {display:block}
+.card-visual:focus-visible {outline-offset:-4px}
+.featured-projects .card-visual {height:230px;overflow:hidden}
+.featured-projects .card-image {height:100%;aspect-ratio:auto;object-fit:cover}
+.catalog-item .state {width:fit-content}
+.catalog-item.mini .card-visual {display:grid;place-items:center;height:270px;padding:11px;background:#e8eddb;border-bottom:1px solid var(--line)}
+.catalog-item.mini .card-image {background:transparent;object-fit:contain;height:100%;width:auto;max-width:100%;min-height:0;border:0;border-radius:8px;box-shadow:0 5px 18px #19230029;object-position:center}
+.catalog-item[data-product=ai-avatar-score] .card-visual {background:#cdd8de}
+.catalog-item[data-product=baby-stories] .card-visual {background:#f6e6cf}
+.catalog-item[data-product=link-to-card] .card-visual {background:#eee0dc}
+.catalog-item[data-product=photo-compress] .card-visual {background:#dfe7f4}
+.catalog-item[data-product=bamboo-cicada] .card-visual {background:#e9eacb}
+.catalog .contact-brief {margin-top:0;margin-bottom:1.3rem}
+@media (min-width:850px) {
+ .catalog .collection.mini-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog .mini-grid .catalog-item {display:grid;grid-template-columns:36% minmax(0,1fr)}
+ .catalog .mini-grid .card-visual {border-bottom:0;border-inline-end:1px solid var(--line)}
+ .catalog .mini-grid .card-body {align-self:stretch;padding:1.3rem}
+}
+.catalog-item.mini .card-body {padding:17px 19px 19px}
+.catalog-item.mini .card-actions {padding-top:.4rem}
+.catalog-item.mini h3,.catalog-item.web h3 {font-size:1.12rem}
+.catalog-item.web .card-image {aspect-ratio:1.7;object-fit:contain;background:#e8eddb}
+.catalog-item .card-body a:not(.button) {color:var(--text)}
+.home-mini {display:grid;grid-template-columns:minmax(12rem,.6fr) minmax(0,1fr);gap:1rem;margin-top:1.3rem;padding:1.1rem 1.3rem;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.home-mini h3 {margin-bottom:.22rem}
+.home-mini > div:last-child {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.home-mini > div:last-child a {display:block;padding:.24rem .62rem;background:var(--bg);border:1px solid var(--line);border-radius:5px;text-decoration:none;font-size:.87rem}
+.home-mini > div:last-child a:hover {text-decoration:underline}
+#browser-tools .collection {grid-template-columns:repeat(2,minmax(0,1fr))}
+#browser-tools .catalog-item {display:grid;grid-template-columns:36% minmax(0,1fr);border-top-width:1px}
+#browser-tools .card-visual {align-self:stretch;min-width:0;background:#e8eddb}
+#browser-tools .card-image {height:100%;object-fit:contain;object-position:center;background:transparent;border:0}
+#browser-tools .card-body {padding:15px}
+#browser-tools h3 {font-size:1.12rem;overflow-wrap:anywhere}
+#browser-tools p {font-size:.93rem}
+#browser-tools .card-body .card-actions {padding-top:.25rem}
+.creative-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.creative-grid .card-visual {display:grid;place-items:center;background:#17213a;height:320px}
+.creative-grid .catalog-item:first-child .card-visual {background:#e8ded1}
+.creative-grid .card-image {border:0;background:transparent;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center}
+.reading-spread {display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,.36fr);gap:1.3rem;align-items:start}
+.wechat-follow {display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;max-width:430px}
+.wechat-follow img {display:block;width:100%;height:auto;max-width:120px}
+.wechat-follow p {font-size:.9rem;margin:0;color:var(--muted)}
+.wechat-follow > a {flex:0 0 105px}
+.reading-spread .wechat-follow {flex-direction:column;align-items:start}
+.wechat-line {display:flex;gap:.65rem 1rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
+.wechat-line strong {margin-left:.35rem;user-select:all}
+.footer-inner nav,.footer-inner p {display:flex;gap:.25rem 1rem;flex-wrap:wrap;margin:.3rem 0 0}
+@media(max-width:760px) {
+ .portfolio-hero{grid-template-columns:1fr}
+ .portfolio-hero .stage{height:240px}
+ .home-mini,.reading-spread{grid-template-columns:1fr}
+ .reading-spread .wechat-follow{flex-direction:row}
+ .featured-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .featured-projects .card-visual{height:180px}
+ .featured-projects .catalog-item.mini .card-visual{height:180px}
+ .creative-grid .card-visual{height:240px}
+}
+@media(max-width:540px) {
+ .featured-projects,.creative-grid,#browser-tools .collection{grid-template-columns:1fr}
+ #browser-tools .catalog-item{grid-template-columns:30% minmax(0,1fr)}
+ .catalog-item.mini .card-visual{height:270px}
+ .creative-grid .card-visual{height:270px}
+}

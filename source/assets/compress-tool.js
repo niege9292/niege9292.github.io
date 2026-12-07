@@ -4,7 +4,7 @@
   if (!app) return;
   const words = JSON.parse(app.dataset.labels);
   const get = name => app.querySelector("#cmp-" + name);
-  const sampleURL = new URL("media/mini/bamboo-cicada-screen.jpg", document.currentScript.src);
+  const sampleURL = new URL("media/tools/compression-sample.jpg", document.currentScript.src);
   const accepted = ["image/png", "image/jpeg", "image/webp", "image/gif"];
   const extensions = { "image/jpeg": "jpg", "image/webp": "webp", "image/png": "png" };
   const number = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 1 });

@@ -19,3 +19,25 @@
 .reset-personal>summary {font-size:1.12rem;font-weight:650;cursor:pointer}
 @media(max-width:650px){.reset-list li{display:flex;flex-wrap:wrap;gap:.1rem 1rem}.reset-list li time{width:100%}.reset-list li a{margin-left:auto}.reset-tabs a{padding:.5rem}.reset-tabs{gap:.25rem}}
 .reset-actions{display:flex;flex-wrap:wrap;gap:.45rem}.reset-more{margin-top:.8rem}.reset-list strong{overflow-wrap:anywhere}.reset-meta .button{padding:.36rem .76rem}
+.quota-nav{display:flex;gap:.65rem 1.25rem;flex-wrap:wrap;padding:.75rem 0 1.1rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.reset-detail{margin-top:1rem;border-top:1px solid var(--line);padding-top:.65rem}
+.reset-detail summary{cursor:pointer;font-weight:650}
+.reset-detail-copy{margin:.55rem 0}
+.reset-milestones{padding-inline-start:1.25em;color:var(--muted)}
+.quota-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 2rem}
+.quota-resource{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:clamp(1rem,2.5vw,1.6rem);scroll-margin-top:1rem}
+.quota-resource h2{font-size:1.45rem;letter-spacing:-.025em}
+.quota-resource select{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:.3rem .5rem}
+.quota-resource p{color:var(--muted);font-size:.92rem}
+.quota-data{overflow-x:auto;margin:.5rem 0}
+.quota-data table{border-collapse:collapse;width:100%;font-size:.88rem;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.quota-data th,.quota-data td{padding:.42rem;border-top:1px solid var(--line)}
+.quota-data th:first-child{text-align:left}
+.quota-releases{padding:0;list-style:none}
+.quota-releases li{display:grid;grid-template-columns:max-content 1fr;gap:.6rem;border-top:1px solid var(--line);padding:.5rem 0;font-size:.89rem}
+.quota-releases a{overflow-wrap:anywhere}
+.quota-releases time{color:var(--muted)}
+.quota-resource dl div+div{margin-top:.75rem}
+.quota-resource dt{font-weight:650}
+.quota-resource dd{margin:0;color:var(--muted);font-size:.92rem}
+@media(max-width:790px){.quota-resources{grid-template-columns:1fr}}

@@ -3,9 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stamp Studio · Niege</title>
+<title>Online Stamp Maker · Niege</title>
 <meta name="description" content="Design a stamp for artwork, a bookplate or your studio. Edit the lettering, shape and ink, then export transparent PNG or SVG.">
 <link rel="canonical" href="https://niege9292.github.io/en/tools/seal-generator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Online Stamp Maker · Niege">
+<meta property="og:description" content="Design a stamp for artwork, a bookplate or your studio. Edit the lettering, shape and ink, then export transparent PNG or SVG.">
+<meta property="og:url" content="https://niege9292.github.io/en/tools/seal-generator/">
+<link rel="alternate" hreflang="x-default" href="https://niege9292.github.io/tools/seal-generator/">
 <link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/seal-generator/">
 <link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/seal-generator/">
 <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
@@ -17,13 +23,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="nav wrap">
 <a class="brand" href="../../../en/"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
-<nav class="navlinks" aria-label="Main navigation"><a href="../../../en/products/">Products</a><a href="../../../en/articles/">Writing</a><a href="../../../en/works/">Creative work</a><a href="../../../en/lab/">Lab</a><a href="../../../en/collaboration/">Collaboration</a><a href="../../../en/about/">About</a></nav>
+<nav class="navlinks" aria-label="Main navigation"><a href="../../../en/products/">Products & Tools</a><a href="../../../en/articles/">Writing</a><a href="../../../en/works/">Creative Work</a><a href="../../../en/lab/">Lab</a><a href="../../../en/collaboration/">Contact</a><a href="../../../en/about/">About</a></nav>
 <div class="controls"><a hreflang="zh-CN" lang="zh-CN" href="../../../tools/seal-generator/">中文</a>
 <button class="theme" id="theme" type="button" data-light="Switch to light mode" data-dark="Switch to dark mode" aria-label="Switch to dark mode">☾</button></div>
 </div></header>
 <main id="main" class="wrap tool-workspace">
-<header class="workspace-intro"><a href="../../../en/products/#browser-tools">Browser tools</a>
-<h1>Stamp Studio</h1><p>Design a stamp for artwork, a bookplate or your studio. Edit the lettering, shape and ink, then export transparent PNG or SVG.</p></header>
+<header class="workspace-intro"><a href="../../../en/products/#browser-tools">Online Tools</a>
+<h1>Online Stamp Maker</h1><p>Design a stamp for artwork, a bookplate or your studio. Edit the lettering, shape and ink, then export transparent PNG or SVG.</p></header>
 <noscript><p>Enable JavaScript to use this tool in your browser.</p></noscript><section id="seal-editor" data-lang="en" aria-label="Stamp editor">
 <div class="stamp-templates" role="group" aria-label="Stamp templates"><button type="button" data-stamp-template="studio" aria-pressed="true"><span class="stamp-swatch" aria-hidden="true"></span><span>Studio round</span></button><button type="button" data-stamp-template="library" aria-pressed="false"><span class="stamp-swatch" aria-hidden="true"></span><span>Bookplate oval</span></button><button type="button" data-stamp-template="artist" aria-pressed="false"><span class="stamp-swatch" aria-hidden="true"></span><span>Artist square</span></button></div>
 <div class="stamp-workspace">
@@ -58,11 +64,25 @@
  <div class="stamp-pair"><div><label for="stamp-texture">Finish</label><select id="stamp-texture"><option value="solid">Solid</option><option value="grain">Grain</option></select></div>
  <label class="stamp-check"><input type="checkbox" id="stamp-inner" checked>Double border</label></div>
  </details>
+ <details class="stamp-details"><summary>Layout & borders</summary>
+ <label for="stamp-border">Outer border</label>
+ <select id="stamp-border"><option value="solid">Solid</option><option value="dash">Dashed</option><option value="none">None</option></select>
+ <label for="stamp-lettering">Main text size (%) <output id="stamp-lettering-value" for="stamp-lettering">100</output></label><input id="stamp-lettering" type="range" min="65" max="135" step="1" value="100">
+ <label for="stamp-markScale">Center mark size (%) <output id="stamp-markScale-value" for="stamp-markScale">100</output></label><input id="stamp-markScale" type="range" min="50" max="150" step="1" value="100">
+ <label for="stamp-rotation">Rotation (°) <output id="stamp-rotation-value" for="stamp-rotation">0</output></label><input id="stamp-rotation" type="range" min="-15" max="15" step="1" value="0">
+ </details>
+ <details class="stamp-details" open><summary>Distress & blur</summary>
+ <label for="stamp-wear">Worn ink intensity <output id="stamp-wear-value" for="stamp-wear">0</output></label><input id="stamp-wear" type="range" min="0" max="100" step="1" value="0">
+ <label for="stamp-blur">Edge blur <output id="stamp-blur-value" for="stamp-blur">0</output></label><input id="stamp-blur" type="range" min="0" max="3" step="0.1" value="0">
+ <label for="stamp-opacity">Ink opacity (%) <output id="stamp-opacity-value" for="stamp-opacity">100</output></label><input id="stamp-opacity" type="range" min="20" max="100" step="1" value="100">
+ </details>
  <details class="stamp-details"><summary>Save or load a design</summary>
  <p>Save an editable copy of the text and styling as a template file.</p>
  <div class="stamp-exports"><button type="button" class="button" id="stamp-save">Save template</button>
  <label class="button stamp-load">Load template<input type="file" id="stamp-load" accept=".json,application/json"></label></div></details>
 </div></div></section></main>
-<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+<footer class="footer"><div class="wrap footer-inner">
+<div><strong>八步赶蝉 · Niege</strong><p><a href="../../../en/about/">About</a><a href="../../../en/collaboration/">Contact</a><a href="https://github.com/niege9292">GitHub</a></p></div>
+<nav aria-label="Popular tools"><a href="../../../en/tools/quota-returned/">AI Quota Watch · Codex Reset Alerts</a><a href="../../../en/tools/url-to-qr/">URL to QR Code Generator</a><a href="../../../en/tools/image-compressor/">Online Image Compressor</a><a href="../../../en/tools/seal-generator/">Online Stamp Maker</a></nav></div></footer>
 </body>
 </html>

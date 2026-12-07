@@ -3,9 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Link to QR Code · Niege</title>
+<title>URL to QR Code Generator · Niege</title>
 <meta name="description" content="Turn a URL into a scannable QR code. Add your logo, choose colors and export for sharing or print.">
 <link rel="canonical" href="https://niege9292.github.io/en/tools/url-to-qr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="URL to QR Code Generator · Niege">
+<meta property="og:description" content="Turn a URL into a scannable QR code. Add your logo, choose colors and export for sharing or print.">
+<meta property="og:url" content="https://niege9292.github.io/en/tools/url-to-qr/">
+<link rel="alternate" hreflang="x-default" href="https://niege9292.github.io/tools/url-to-qr/">
 <link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/url-to-qr/">
 <link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/url-to-qr/">
 <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
@@ -17,13 +23,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="nav wrap">
 <a class="brand" href="../../../en/"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
-<nav class="navlinks" aria-label="Main navigation"><a href="../../../en/products/">Products</a><a href="../../../en/articles/">Writing</a><a href="../../../en/works/">Creative work</a><a href="../../../en/lab/">Lab</a><a href="../../../en/collaboration/">Collaboration</a><a href="../../../en/about/">About</a></nav>
+<nav class="navlinks" aria-label="Main navigation"><a href="../../../en/products/">Products & Tools</a><a href="../../../en/articles/">Writing</a><a href="../../../en/works/">Creative Work</a><a href="../../../en/lab/">Lab</a><a href="../../../en/collaboration/">Contact</a><a href="../../../en/about/">About</a></nav>
 <div class="controls"><a hreflang="zh-CN" lang="zh-CN" href="../../../tools/url-to-qr/">中文</a>
 <button class="theme" id="theme" type="button" data-light="Switch to light mode" data-dark="Switch to dark mode" aria-label="Switch to dark mode">☾</button></div>
 </div></header>
 <main id="main" class="wrap tool-workspace">
-<header class="workspace-intro"><a href="../../../en/products/#browser-tools">Browser tools</a>
-<h1>Link to QR Code</h1><p>Turn a URL into a scannable QR code. Add your logo, choose colors and export for sharing or print.</p></header>
+<header class="workspace-intro"><a href="../../../en/products/#browser-tools">Online Tools</a>
+<h1>URL to QR Code Generator</h1><p>Turn a URL into a scannable QR code. Add your logo, choose colors and export for sharing or print.</p></header>
 <noscript><p>Enable JavaScript to use this tool in your browser.</p></noscript><section id="qr-studio" data-lang="en" aria-label="QR editor">
 <div class="qr-controls">
 <fieldset class="qr-entry"><legend>Code content</legend>
@@ -43,7 +49,7 @@
 <small>PNG / JPEG / WebP · 4 MB</small>
 <button id="qr-clear-logo" class="qr-link" type="button" hidden>Remove logo</button>
 <div class="qr-pair">
-<label class="qr-field">Frame<select id="qr-frame"><option value="none">None</option><option value="line">Fine line</option><option value="corners">Corners</option></select></label>
+<label class="qr-field">Error correction<select id="qr-correction"><option value="M">Standard (M)</option><option value="Q">Higher (Q)</option><option value="H">Highest (H)</option></select></label>
 <label class="qr-field">Export size<select id="qr-size"><option>300</option><option>512</option><option selected>1000</option><option>2000</option><option>3000</option></select></label>
 </div>
 </fieldset></div>
@@ -53,7 +59,10 @@
 <p class="qr-message" id="qr-status" role="status"></p>
 <div class="qr-export"><label class="qr-field">File format<select id="qr-format"><option>PNG</option><option>SVG</option><option>JPG</option><option>PDF</option></select></label>
 <button class="button primary" id="qr-export" type="button">Download PNG</button></div>
-<small>The code stores your content directly. Scan the exported file before printing.</small></div></section></main>
-<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+<button class="qr-link" id="qr-copy" type="button" hidden>Copy QR image</button>
+<small>Static QR codes never expire. A URL code works as long as the destination does. Exports keep a standard four-module quiet zone. Test the code before printing.</small></div></section></main>
+<footer class="footer"><div class="wrap footer-inner">
+<div><strong>八步赶蝉 · Niege</strong><p><a href="../../../en/about/">About</a><a href="../../../en/collaboration/">Contact</a><a href="https://github.com/niege9292">GitHub</a></p></div>
+<nav aria-label="Popular tools"><a href="../../../en/tools/quota-returned/">AI Quota Watch · Codex Reset Alerts</a><a href="../../../en/tools/url-to-qr/">URL to QR Code Generator</a><a href="../../../en/tools/image-compressor/">Online Image Compressor</a><a href="../../../en/tools/seal-generator/">Online Stamp Maker</a></nav></div></footer>
 </body>
 </html>

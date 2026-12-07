@@ -43,3 +43,4 @@
 @media (min-width: 761px) { .stamp-preview-panel { position: sticky; top: 1rem; } }
 @media (max-width: 760px) { .stamp-workspace { grid-template-columns:1fr; } #stamp-proof { aspect-ratio: 1.75; } .stamp-preview-panel { padding:1rem; } }
 @media (max-width: 480px) { .stamp-templates { display:grid; grid-template-columns: repeat(3,1fr); gap: .32rem; } .stamp-templates button { flex-direction:column; padding:.4rem .2rem; gap:.2rem; font-size:.83rem; } }
+.stamp-controls output{float:inline-end;font:600 .86rem var(--mono);color:var(--accent)}
