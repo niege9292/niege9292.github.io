@@ -197,3 +197,11 @@ p{margin-bottom:1rem}
 .link-reader #link-reader-result{margin-top:1rem}
 .reader-bookmark p:last-child{margin:.8rem 0 0}
 @media(max-width:450px){.usage-metrics{gap:.3rem}.usage-metrics div{padding:.55rem}}
+
+.tool-workspace {padding-block:clamp(26px,4vw,56px) 72px;min-height:70vh}
+.workspace-intro {margin:0 0 1.6rem}
+.workspace-intro>a {font-size:.92rem}
+.workspace-intro h1 {font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.043em;line-height:1.1;margin:.8rem 0}
+.workspace-intro p {max-width:75ch;color:var(--muted);margin:.8rem 0}
+.catalog-jump {display:flex;gap:1.25rem;flex-wrap:wrap}
+@media(min-width:901px){.collection.tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

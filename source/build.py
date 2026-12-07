@@ -10,8 +10,11 @@ from shutil import copytree
 from tempfile import TemporaryDirectory
 import os
 
-from product_tools import RENDERERS, render_tool
-from link_view import render_url_reader
+from product_tools import personal_countdowns
+from qr_view import qr_view
+from compress_view import compress_view
+from seal_view import seal_view
+from reset_view import reset_view
 from usage_view import render_usage
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +47,7 @@ def local_links(locale, route):
     }
 
 
-def shell(locale, route, title, description, content, script=""):
+def shell(locale, route, title, description, content, script="", styles=()):
     t = TEXT[locale]
     href = local_links(locale, route)
     base = href["up"]
@@ -55,6 +58,7 @@ def shell(locale, route, title, description, content, script=""):
     )
     scripts = (script,) if isinstance(script, str) and script else script
     additional = "".join(f'<script defer src="{base}assets/{name}"></script>' for name in scripts)
+    stylesheets = "".join(f'<link rel="stylesheet" href="{base}assets/{name}">' for name in styles)
     return f"""<!doctype html>
 <html lang="{t['lang']}">
 <head>
@@ -68,7 +72,7 @@ def shell(locale, route, title, description, content, script=""):
 <link rel="icon" href="{base}assets/mark.svg" type="image/svg+xml">
 <script src="{base}assets/theme.js"></script>
 <link rel="stylesheet" href="{base}assets/site.css">
-{additional}
+{stylesheets}{additional}
 </head>
 <body>
 <a class="skip" href="#main">{t['skip']}</a>
@@ -144,6 +148,10 @@ def heading(locale, route, title, lead, body):
 </main>""")
 
 
+def product_image(item, locale):
+    return item.get("image_en", item.get("image")) if locale == "en" else item.get("image")
+
+
 def collection_item(locale, route, item):
     ui = TEXT[locale]
     base = local_links(locale, route)["up"]
@@ -153,7 +161,7 @@ def collection_item(locale, route, item):
     title = label(item, "title", locale)
     description = label(item, "description", locale)
     status = f'<span class="state {item["status"]}">{ui[item["status"]]}</span>' if "status" in item else ""
-    media = item.get("screenshot") if kind == "mini" else item.get("image")
+    media = item.get("screenshot") if kind == "mini" else product_image(item, locale)
     image = ""
     if media:
         source = base + "assets/" + escape(media)
@@ -213,7 +221,7 @@ def home(locale):
 <figure class="stage" aria-hidden="true"><canvas></canvas><figcaption class="stage-caption mono">八步赶蝉 / NIEGE</figcaption></figure></div>
 <section class="section" id="products"><div class="wrap">
 {card_group(locale, HOME, ui['web'], websites)}
-{card_group(locale, HOME, ui['browser_tools'], applications)}
+{card_group(locale, HOME, ui['browser_tools'], applications, 'tool-grid')}
 <p class="actions index-links"><a href="{path('products/')}#mini">{ui['mini']}</a><a href="{path('works/')}">{ui['works']}</a><a href="{path('lab/')}">{ui['lab']}</a></p></div></section>
 <section class="section" id="about"><div class="wrap intro">
 <h2>{ui['about']}</h2><div>{biography(locale)}<p><a href="{path('about/')}">{ui['bio_more']}</a></p></div>
@@ -239,9 +247,10 @@ def products(locale):
         kind: [item for item in CATALOG["products"] if item["kind"] == kind]
         for kind in ("web", "tool", "mini")
     }
-    body = f'<p class="catalog-jump"><a href="#mini">{ui["mini"]}</a></p>'
-    body += card_group(locale, route, ui["web"], groups["web"])
-    body += card_group(locale, route, ui["browser_tools"], groups["tool"])
+    body = (f'<nav class="catalog-jump"><a href="#browser-tools">{ui["browser_tools"]}</a>'
+            f'<a href="#web-products">{ui["web"]}</a><a href="#mini">{ui["mini"]}</a></nav>')
+    body += '<div id="browser-tools">' + card_group(locale, route, ui["browser_tools"], groups["tool"], "tool-grid") + '</div>'
+    body += '<div id="web-products">' + card_group(locale, route, ui["web"], groups["web"]) + '</div>'
     body += f'<div id="mini">{card_group(locale, route, ui["mini"], groups["mini"], "mini-grid")}</div>'
     return heading(locale, route, ui["products"], ui["product_intro"], body)
 
@@ -329,8 +338,9 @@ def item_detail(locale, item, group):
     if screenshot:
         src = base + "assets/" + escape(screenshot)
         body += f'<figure class="product-screenshot"><img src="{src}" alt="{label(item, "title", locale)}"></figure>'
-    if item.get("image"):
-        src = base + "assets/" + escape(item["image"])
+    image = product_image(item, locale)
+    if image:
+        src = base + "assets/" + escape(image)
         action = f'<a href="{src}">{ui["open_image"]}</a>'
         asset = f'<img class="detail-image {item["kind"]}" src="{src}" alt="{label(item, "title", locale)}">'
         if item["kind"] == "mini":
@@ -351,14 +361,36 @@ def app_route(item):
     return f"tools/{item['slug']}/"
 
 
+def quota_app(locale):
+    en = locale == "en"
+    usage = "My token usage" if en else "我的 Token 用量"
+    countdowns = "My reset reminders" if en else "我的额度提醒"
+    return (reset_view(locale)
+            + f'<details class="reset-personal"><summary>{usage}</summary>{render_usage(locale)}</details>'
+            + f'<details class="reset-personal"><summary>{countdowns}</summary>{personal_countdowns(locale)}</details>')
+
+
+APPS = {
+    "quota": (quota_app, ("product-tools.js", "token-usage.js", "reset-feed.js"), "reset-tool.css"),
+    "qr": (qr_view, ("vendor/qrcode-generator-1.4.4.js", "qr-tool.js"), "qr-tool.css"),
+    "compress": (compress_view, ("compress-tool.js",), "compress-tool.css"),
+    "seal": (seal_view, ("seal-tool.js",), "seal-tool.css"),
+}
+
+
 def tool_app(locale, item):
     route = app_route(item)
-    backlink = local_links(locale, route)["up"] + page_path(locale, f"products/{item['slug']}/")
-    kind = item["app"]
-    extra = render_usage(locale) if kind == "quota" else render_url_reader(locale)
-    script = "token-usage.js" if kind == "quota" else "link-reader.js"
-    body = render_tool(kind, locale, backlink, extra)
-    return detail(locale, route, item["title"][locale], item["description"][locale], body, ("product-tools.js", script))
+    render, scripts, style = APPS[item["app"]]
+    base = local_links(locale, route)["up"]
+    ui = TEXT[locale]
+    title = label(item, "title", locale)
+    description = item["description"][locale]
+    listing = base + page_path(locale, "products/") + "#browser-tools"
+    body = f"""<main id="main" class="wrap tool-workspace">
+<header class="workspace-intro"><a href="{listing}">{ui['browser_tools']}</a>
+<h1>{title}</h1><p>{escape(description)}</p></header>
+<noscript><p>{ui['noscript']}</p></noscript>{render(locale)}</main>"""
+    return shell(locale, route, item["title"][locale] + " · Niege", description, body, scripts, (style,))
 
 
 def video_status(locale, route):
@@ -421,9 +453,9 @@ def validate_catalog():
             for field in ("published_on", "reviewed_on", "checked_at"):
                 if item.get(field):
                     date.fromisoformat(item[field])
-            if item.get("kind") == "tool" and item.get("app") not in RENDERERS:
+            if item.get("kind") == "tool" and item.get("app") not in APPS:
                 raise ValueError(f"Unknown product tool: {identifier}")
-            for field in ("image", "screenshot"):
+            for field in ("image", "image_en", "screenshot"):
                 if item.get(field):
                     file = (ROOT / "source" / "assets" / item[field]).resolve()
                     if media not in file.parents or not file.is_file():

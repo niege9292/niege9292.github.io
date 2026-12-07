@@ -181,40 +181,84 @@
       "slug": "quota-returned",
       "kind": "tool",
       "title": {
-        "zh": "额度回来了 · AI 用量与重置",
-        "en": "Quota Reset · AI Token Usage"
+        "zh": "额度回来了",
+        "en": "AI Quota Watch"
       },
       "description": {
-        "zh": "集中看多个 AI 工具的重置时间，按日、周、月统计真实 Token 用量。支持导入 Codex、Claude Code 和官方 API 用量数据。",
-        "en": "Track reset times across AI tools and see real daily, weekly, and monthly token counts from Codex, Claude Code, and official API usage reports."
+        "zh": "查看 Codex、Claude Code 和 Gemini 的公开额度重置与补偿公告，也可查自己的 Token 用量。",
+        "en": "Follow public quota resets and credits for Codex, Claude Code and Gemini, or review your own token usage."
       },
       "status": "available",
       "app": "quota",
       "first_step": {
-        "zh": "选一次日志文件夹或用量报告，就能汇总统计。Codex 日志里的额度快照会自动提取，其他平台的恢复时间可补在同一页。",
-        "en": "Choose a log folder or usage report to see the totals. Codex limit snapshots are picked up from the logs and other reset times can be recorded on the same page."
+        "zh": "选择平台查看最近公告及历史记录。保持页面打开可接收新动态提醒，或展开个人用量，导入日志查看日、周、月统计。",
+        "en": "Pick a platform to see its latest announcement and history. Enable alerts while the page is open or import logs for daily, weekly and monthly token totals."
       },
-      "image": "media/tools/quota-returned.jpg"
+      "image": "media/tools/quota-returned.jpg",
+      "image_en": "media/tools/quota-returned-en.jpg"
     },
     {
-      "id": "LAB03",
-      "slug": "wechat-article-archive",
+      "id": "WEB08",
+      "slug": "url-to-qr",
+      "app": "qr",
       "kind": "tool",
+      "status": "available",
       "title": {
-        "zh": "链接转正文 · 给 AI 读",
-        "en": "Link Reader for AI"
+        "zh": "链接转二维码",
+        "en": "Link to QR Code"
       },
       "description": {
-        "zh": "AI 打不开链接时，粘贴公开网页链接，提取正文和出处，一键复制给 ChatGPT 或 Claude。也提供桌面书签，复制已正常打开的网页正文。",
-        "en": "When AI cannot open a link, paste the public URL to extract its text and source and copy them to ChatGPT or Claude. A desktop bookmark also copies the text of pages you already have open."
+        "zh": "粘贴网址就能生成可扫描的二维码。加上自己的标志、选择颜色，再下载用于分享或印刷。",
+        "en": "Turn a URL into a scannable QR code. Add your logo, choose colors and export for sharing or print."
       },
-      "status": "available",
-      "app": "archive",
       "first_step": {
-        "zh": "先粘贴链接并点击「读取正文」，再点「复制给 AI」。有访问限制的页面，正常打开后可使用页面提供的书签复制正文。",
-        "en": "Paste a link, select Read page, then Copy for AI. For a page you can open normally but the reader cannot reach, use the provided bookmark to copy its text."
+        "zh": "用你的链接替换示例，确认预览下方的网址，再选择下载格式。",
+        "en": "Replace the example URL, check the destination beneath the preview and choose an export format."
       },
-      "image": "media/tools/wechat-article-archive.jpg"
+      "image": "media/tools/url-to-qr.jpg",
+      "image_en": "media/tools/url-to-qr-en.jpg"
+    },
+    {
+      "id": "WEB09",
+      "slug": "image-compressor",
+      "app": "compress",
+      "kind": "tool",
+      "status": "available",
+      "title": {
+        "zh": "图片压缩",
+        "en": "Image Compressor"
+      },
+      "description": {
+        "zh": "把照片压到指定 KB，或等比例缩小尺寸。保存前可以对照原图查看画质和文件大小。",
+        "en": "Shrink a photo to a size limit or fit it within a pixel box. Compare the result with the original before saving."
+      },
+      "first_step": {
+        "zh": "拖入图片，填写文件大小上限，查看实际结果后下载。",
+        "en": "Drop in a photo, enter a target file size and download the result."
+      },
+      "image": "media/tools/image-compressor.jpg",
+      "image_en": "media/tools/image-compressor-en.jpg"
+    },
+    {
+      "id": "WEB10",
+      "slug": "seal-generator",
+      "app": "seal",
+      "kind": "tool",
+      "status": "available",
+      "title": {
+        "zh": "印章生成器",
+        "en": "Stamp Studio"
+      },
+      "description": {
+        "zh": "为作品、藏书或工作室做一枚印章。修改题字、章形和印色，下载透明 PNG 或矢量 SVG。",
+        "en": "Design a stamp for artwork, a bookplate or your studio. Edit the lettering, shape and ink, then export transparent PNG or SVG."
+      },
+      "first_step": {
+        "zh": "选一个章形模板，换成自己的题字，在印样下方下载。",
+        "en": "Choose a template, replace the inscription and download your stamp beneath the preview."
+      },
+      "image": "media/tools/seal-generator.jpg",
+      "image_en": "media/tools/seal-generator-en.jpg"
     }
   ],
   "works": [

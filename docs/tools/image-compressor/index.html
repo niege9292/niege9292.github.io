@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图片压缩 · Niege</title>
+<meta name="description" content="把照片压到指定 KB，或等比例缩小尺寸。保存前可以对照原图查看画质和文件大小。">
+<link rel="canonical" href="https://niege9292.github.io/tools/image-compressor/">
+<link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/image-compressor/">
+<link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/image-compressor/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/compress-tool.css"><script defer src="../../assets/compress-tool.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="nav wrap">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
+<nav class="navlinks" aria-label="主导航"><a href="../../products/">产品</a><a href="../../articles/">文章</a><a href="../../works/">创作</a><a href="../../lab/">实验室</a><a href="../../collaboration/">合作</a><a href="../../about/">关于我</a></nav>
+<div class="controls"><a hreflang="en" lang="en" href="../../en/tools/image-compressor/">EN</a>
+<button class="theme" id="theme" type="button" data-light="切换浅色模式" data-dark="切换深色模式" aria-label="切换深色模式">☾</button></div>
+</div></header>
+<main id="main" class="wrap tool-workspace">
+<header class="workspace-intro"><a href="../../products/#browser-tools">浏览器工具</a>
+<h1>图片压缩</h1><p>把照片压到指定 KB，或等比例缩小尺寸。保存前可以对照原图查看画质和文件大小。</p></header>
+<noscript><p>请启用 JavaScript 以在浏览器中使用此工具。</p></noscript><div class="compress-app" id="compress-app" data-labels="{&quot;image&quot;: &quot;选择图片&quot;, &quot;drop&quot;: &quot;把图片拖到这里&quot;, &quot;formats&quot;: &quot;JPG、PNG、WebP、GIF · 单张最大 50 MB&quot;, &quot;choose&quot;: &quot;选择图片&quot;, &quot;sample&quot;: &quot;试用示例图&quot;, &quot;settings&quot;: &quot;导出设置&quot;, &quot;format&quot;: &quot;输出格式&quot;, &quot;preset&quot;: &quot;尺寸&quot;, &quot;keep&quot;: &quot;原图尺寸&quot;, &quot;web&quot;: &quot;网页配图 · 最长边 1600 px&quot;, &quot;share&quot;: &quot;社交分享 · 最长边 1080 px&quot;, &quot;avatar&quot;: &quot;小图 · 最长边 480 px&quot;, &quot;custom&quot;: &quot;自定义最大宽高&quot;, &quot;width&quot;: &quot;最大宽度 (px)&quot;, &quot;height&quot;: &quot;最大高度 (px)&quot;, &quot;ratio&quot;: &quot;保持原图比例，按宽高上限缩小。&quot;, &quot;quality&quot;: &quot;画质&quot;, &quot;target&quot;: &quot;文件体积上限 (KB)&quot;, &quot;optional&quot;: &quot;可选，例如 200&quot;, &quot;targetHelp&quot;: &quot;设置体积上限后，工具会先调整画质，必要时再缩小尺寸。&quot;, &quot;preview&quot;: &quot;压缩对比&quot;, &quot;source&quot;: &quot;原图&quot;, &quot;result&quot;: &quot;导出图&quot;, &quot;download&quot;: &quot;下载图片&quot;, &quot;note&quot;: &quot;图片在本机处理。动态图导出为静态图，JPG 使用白色底。&quot;, &quot;working&quot;: &quot;正在处理图片…&quot;, &quot;badType&quot;: &quot;请选择 JPG、PNG、WebP 或 GIF 图片。&quot;, &quot;large&quot;: &quot;图片超过 50 MB，请换一张较小的图片。&quot;, &quot;pixels&quot;: &quot;这张图片太大，请选择不超过 4000 万像素的图片。&quot;, &quot;badImage&quot;: &quot;浏览器无法读取这张图片，请检查文件是否完整。&quot;, &quot;badSize&quot;: &quot;请填写 1 到 12000 之间的整数像素。&quot;, &quot;badTarget&quot;: &quot;文件体积上限须为 1 到 51200 之间的整数。&quot;, &quot;unsupported&quot;: &quot;当前浏览器无法导出此格式，请选择 JPG 或 PNG。&quot;, &quot;saved&quot;: &quot;体积减少 {n}%&quot;, &quot;larger&quot;: &quot;体积增加 {n}% · 可降低画质或尝试 WebP&quot;, &quot;same&quot;: &quot;体积相同&quot;, &quot;failTarget&quot;: &quot;已达到最小尺寸，仍超过指定上限。&quot;, &quot;reset&quot;: &quot;清除图片&quot;, &quot;sampleName&quot;: &quot;竹知了挑战示例.jpg&quot;, &quot;offline&quot;: &quot;示例图暂时无法载入，请选择本机图片。&quot;, &quot;single&quot;: &quot;每次处理一张图片，请选择一个文件。&quot;, &quot;previewFile&quot;: &quot;图片预览&quot;, &quot;ready&quot;: &quot;图片已处理，可下载。&quot;, &quot;auto&quot;: &quot;自动选择 · 优先减小体积&quot;, &quot;asSource&quot;: &quot;原文件已足够小，保留原图。&quot;}">
+<section class="compress-drop" id="cmp-drop" aria-label="选择图片">
+<span class="compress-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM5 17l5-6 4 4 2-3 4 4"/><circle cx="15.5" cy="8.5" r="1.5"/></svg></span>
+<div><h2>把图片拖到这里</h2><p>JPG、PNG、WebP、GIF · 单张最大 50 MB</p></div>
+<div class="compress-actions"><button id="cmp-choose" class="button primary" type="button">选择图片</button>
+<button id="cmp-sample" type="button" class="cmp-text">试用示例图</button></div>
+<input id="cmp-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden></section>
+<div class="compress-layout">
+<section class="compress-controls"><h2>导出设置</h2>
+<label>输出格式<select id="cmp-format"><option value="auto">自动选择 · 优先减小体积</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+<label>尺寸<select id="cmp-preset"><option value="keep">原图尺寸</option><option value="1600">网页配图 · 最长边 1600 px</option><option value="1080">社交分享 · 最长边 1080 px</option><option value="480">小图 · 最长边 480 px</option><option value="custom">自定义最大宽高</option></select></label>
+<div id="cmp-bounds" hidden><div class="compress-pair"><label>最大宽度 (px)<input id="cmp-width" type="number" min="1" max="12000" step="1" value="1600"></label>
+<label>最大高度 (px)<input id="cmp-height" type="number" min="1" max="12000" step="1" value="1600"></label></div><p>保持原图比例，按宽高上限缩小。</p></div>
+<label id="cmp-quality-field"><span class="compress-line">画质<output id="cmp-quality-value" for="cmp-quality">82%</output></span>
+<input id="cmp-quality" type="range" min="10" max="100" step="1" value="82"></label>
+<label>文件体积上限 (KB)<input id="cmp-target" type="number" min="1" max="51200" step="1" placeholder="可选，例如 200" aria-describedby="cmp-target-help"></label>
+<p id="cmp-target-help">设置体积上限后，工具会先调整画质，必要时再缩小尺寸。</p></section>
+<section class="compress-preview"><h2>压缩对比</h2>
+<p id="cmp-status" class="compress-status" role="status"></p>
+<div class="compress-comparison"><figure><div class="compress-frame"><img id="cmp-before" alt="原图" hidden></div><figcaption>原图<strong id="cmp-before-meta">—</strong></figcaption></figure>
+<figure><div class="compress-frame"><img id="cmp-after" alt="导出图" hidden></div><figcaption>导出图<strong id="cmp-after-meta">—</strong></figcaption></figure></div>
+<p id="cmp-saving" aria-live="polite"></p><div class="compress-actions">
+<a id="cmp-download" class="button primary" aria-disabled="true">下载图片</a>
+<button id="cmp-clear" class="cmp-text" hidden type="button">清除图片</button></div>
+<p class="compress-note">图片在本机处理。动态图导出为静态图，JPG 使用白色底。</p></section></div></div></main>
+<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+</body>
+</html>

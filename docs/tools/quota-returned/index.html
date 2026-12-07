@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>额度回来了 · AI 用量与重置 · Niege</title>
-<meta name="description" content="集中看多个 AI 工具的重置时间，按日、周、月统计真实 Token 用量。支持导入 Codex、Claude Code 和官方 API 用量数据。">
+<title>额度回来了 · Niege</title>
+<meta name="description" content="查看 Codex、Claude Code 和 Gemini 的公开额度重置与补偿公告，也可查自己的 Token 用量。">
 <link rel="canonical" href="https://niege9292.github.io/tools/quota-returned/">
 <link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/quota-returned/">
 <link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/quota-returned/">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <script src="../../assets/theme.js"></script>
 <link rel="stylesheet" href="../../assets/site.css">
-<script defer src="../../assets/product-tools.js"></script><script defer src="../../assets/token-usage.js"></script>
+<link rel="stylesheet" href="../../assets/reset-tool.css"><script defer src="../../assets/product-tools.js"></script><script defer src="../../assets/token-usage.js"></script><script defer src="../../assets/reset-feed.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -21,11 +21,32 @@
 <div class="controls"><a hreflang="en" lang="en" href="../../en/tools/quota-returned/">EN</a>
 <button class="theme" id="theme" type="button" data-light="切换浅色模式" data-dark="切换深色模式" aria-label="切换深色模式">☾</button></div>
 </div></header>
-<main id="main" class="page wrap">
-<a href="../../">回到首页</a>
-<h1>额度回来了 · AI 用量与重置</h1><p class="desc">集中看多个 AI 工具的重置时间，按日、周、月统计真实 Token 用量。支持导入 Codex、Claude Code 和官方 API 用量数据。</p>
-<p><a href="../../products/quota-returned/">返回产品详情</a></p>
-<div class="product-tool" data-kind="quota" data-nav="返回产品详情" data-platform="平台或模型" data-platform-hint="例如 ChatGPT · GPT-5" data-reset="平台显示的恢复时间" data-save="保存倒计时" data-edit-save="保存修改" data-cancel="取消编辑" data-items="我的倒计时" data-empty="添加第一条记录，方便安排下一次使用。" data-note="请从平台界面查看恢复时间，再手动填入。记录保存在当前浏览器，平台变动时请以实际显示为准。日历文件可导入日历应用。" data-edit="编辑" data-remove="移除" data-calendar="导出日历" data-ready="已到记录的恢复时间" data-remaining="剩余 {hours} 小时 {minutes} 分钟" data-storage-error="浏览器未能保存记录，刷新后本次变更会丢失。" data-invalid="请输入有效的平台名称和恢复时间。"><section class="work-panel usage-dashboard" id="usage-dashboard" data-reading="正在汇总文件…" data-loaded="已导入 {n} 条日期及平台记录。" data-skipped="{n} 个文件未识别或超出本次导入上限。" data-no-data="选中的文件没有识别到用量。请检查格式。" data-storage="浏览器无法持久保存数据，本次仍可查看。" data-reset-label="{percent}% 已用，预计 {time} 重置">
+<main id="main" class="wrap tool-workspace">
+<header class="workspace-intro"><a href="../../products/#browser-tools">浏览器工具</a>
+<h1>额度回来了</h1><p>查看 Codex、Claude Code 和 Gemini 的公开额度重置与补偿公告，也可查自己的 Token 用量。</p></header>
+<noscript><p>请启用 JavaScript 以在浏览器中使用此工具。</p></noscript><div class="reset-dashboard" id="reset-dashboard">
+<div class="reset-tabs" aria-label="选择平台"><a href="#codex" data-provider="codex">Codex</a><a href="#claude" data-provider="claude">Claude Code</a><a href="#gemini" data-provider="gemini">Gemini · Antigravity</a></div>
+<div class="reset-meta"><span id="reset-checked">北京时间 · 收录至 2026-12-07</span>
+<div class="reset-actions"><button id="reset-refresh" class="button compact" type="button">刷新动态</button><button id="reset-watch" class="button compact" type="button">开启本页提醒</button></div></div><p id="reset-status" role="status"></p><section id="codex" class="reset-provider" aria-label="Codex">
+<div class="reset-feature"><div class="reset-label">最近收录 · Codex</div>
+<h2>额度重置 <span class="reset-age"></span></h2><p class="reset-date"><time datetime="2026-12-03T07:47:17Z">2026-12-03 15:47</time> · 付费用户</p><p class="reset-note">Codex 团队确认，本轮重置已完成。</p>
+<div class="actions"><a class="button primary compact" href="https://x.com/thsottiaux/status/2128395632465576043" rel="noreferrer">阅读原始公告</a>
+<a href="https://airesetalert.com/reset/2127987172976529572-2/" rel="noreferrer">查看事件背景</a></div></div>
+<h2 class="reset-history-title">历史记录 <small>6</small></h2>
+<ul class="reset-list"><li><time datetime="2026-12-03T07:47:17Z">2026-12-03 15:47</time><strong>额度重置</strong><span>付费用户</span><a href="https://x.com/thsottiaux/status/2128395632465576043" rel="noreferrer">公告</a></li><li><time datetime="2026-12-02T04:44:12Z">2026-12-02 12:44</time><strong>额度重置</strong><span>付费用户</span><a href="https://x.com/thsottiaux/status/2127987172976529572" rel="noreferrer">公告</a></li><li><time datetime="2026-11-26T07:26:16Z">2026-11-26 15:26</time><strong>重置卡发放</strong><span>适用套餐见公告</span><a href="https://x.com/thsottiaux/status/2125853628250599730" rel="noreferrer">公告</a></li><li><time datetime="2026-11-24T18:43:21Z">2026-11-25 02:43</time><strong>重置卡发放</strong><span>适用套餐见公告</span><a href="https://x.com/thsottiaux/status/2125299248782778588" rel="noreferrer">公告</a></li><li><time datetime="2026-11-12T21:40:00Z">2026-11-13 05:40</time><strong>重置卡发放</strong><span>付费用户</span><a href="https://x.com/thsottiaux/status/2120999993079451919" rel="noreferrer">公告</a></li><li><time datetime="2026-11-01T23:27:20Z">2026-11-02 07:27</time><strong>重置卡发放</strong><span>付费用户</span><a href="https://x.com/thsottiaux/status/2117035794678546764" rel="noreferrer">公告</a></li></ul></section><section id="claude" class="reset-provider" aria-label="Claude Code">
+<div class="reset-feature"><div class="reset-label">最近收录 · Claude Code</div>
+<h2>重置卡发放 <span class="reset-age"></span></h2><p class="reset-date"><time datetime="2026-11-10T21:59:58Z">2026-11-11 05:59</time> · 适用套餐见公告</p><p class="reset-note">符合条件的订阅用户可在 Claude 的用量设置中查看补偿重置。</p>
+<div class="actions"><a class="button primary compact" href="https://x.com/ClaudeDevs/status/2120275296637321476" rel="noreferrer">阅读原始公告</a>
+<a href="https://airesetalert.com/reset/m-claude-code-2026-11-10-full-reset/" rel="noreferrer">查看事件背景</a></div></div>
+<h2 class="reset-history-title">历史记录 <small>6</small></h2>
+<ul class="reset-list"><li><time datetime="2026-11-10T21:59:58Z">2026-11-11 05:59</time><strong>重置卡发放</strong><span>适用套餐见公告</span><a href="https://x.com/ClaudeDevs/status/2120275296637321476" rel="noreferrer">公告</a></li><li><time datetime="2026-11-09T19:04:00Z">2026-11-10 03:04</time><strong>重置卡发放</strong><span>适用套餐见公告</span><a href="https://x.com/ClaudeDevs/status/2119868704544711108" rel="noreferrer">公告</a></li><li><time datetime="2026-09-22T16:44:00Z">2026-09-23 00:44</time><strong>重置卡发放</strong><span>适用套餐见公告</span><a href="https://x.com/ClaudeDevs/status/2102438803013333469" rel="noreferrer">公告</a></li><li><time datetime="2026-09-01T18:35:00Z">2026-09-02 02:35</time><strong>额度重置</strong><span>所有用户</span><a href="https://x.com/ClaudeDevs/status/2094856679250919746" rel="noreferrer">公告</a></li><li><time datetime="2026-07-16T03:58:00Z">2026-07-16 11:58</time><strong>额度重置</strong><span>所有用户</span><a href="https://x.com/ClaudeDevs/status/2077603834453770467" rel="noreferrer">公告</a></li><li><time datetime="2026-07-09T18:01:00Z">2026-07-10 02:01</time><strong>额度重置</strong><span>所有用户</span><a href="https://x.com/ClaudeDevs/status/2075279141352706215" rel="noreferrer">公告</a></li></ul></section><section id="gemini" class="reset-provider" aria-label="Gemini · Antigravity">
+<div class="reset-feature"><div class="reset-label">最近收录 · Gemini · Antigravity</div>
+<h2>额度重置 <span class="reset-age"></span></h2><p class="reset-date"><time datetime="2026-12-05T22:05:13Z">2026-12-06 06:05</time> · 所有用户</p><p class="reset-note">Antigravity 达到 500 万周活跃用户后，团队宣布为用户重置 Gemini 额度。</p>
+<div class="actions"><a class="button primary compact" href="https://x.com/_mohansolo/status/2129336314948681895" rel="noreferrer">阅读原始公告</a>
+<a href="https://airesetalert.com/reset/2129336314948681895/" rel="noreferrer">查看事件背景</a></div></div>
+<h2 class="reset-history-title">历史记录 <small>6</small></h2>
+<ul class="reset-list"><li><time datetime="2026-12-05T22:05:13Z">2026-12-06 06:05</time><strong>额度重置</strong><span>所有用户</span><a href="https://x.com/_mohansolo/status/2129336314948681895" rel="noreferrer">公告</a></li><li><time datetime="2026-12-01T06:19:52Z">2026-12-01 14:19</time><strong>额度重置</strong><span>所有用户</span><a href="https://x.com/_mohansolo/status/2127648858826223888" rel="noreferrer">公告</a></li><li><time datetime="2026-11-26T07:19:24Z">2026-11-26 15:19</time><strong>额度重置</strong><span>所有用户</span><a href="https://x.com/_mohansolo/status/2125851902009311306" rel="noreferrer">公告</a></li><li><time datetime="2026-11-23T20:16:58Z">2026-11-24 04:16</time><strong>额度重置</strong><span>所有用户</span><a href="https://x.com/_mohansolo/status/2124960419429458207" rel="noreferrer">公告</a></li><li><time datetime="2026-11-21T09:18:53Z">2026-11-21 17:18</time><strong>额度重置</strong><span>所有用户</span><a href="https://x.com/_mohansolo/status/2124070033534161407" rel="noreferrer">公告</a></li><li><time datetime="2026-11-17T23:38:48Z">2026-11-18 07:38</time><strong>额度重置</strong><span>所有用户</span><a href="https://x.com/_mohansolo/status/2122836883877347836" rel="noreferrer">公告</a></li></ul></section>
+<p class="reset-credit">动态索引来自 AI 哨兵。每条记录均链接到公告，个人账户剩余额度请在平台内查看。 <a href="https://airesetalert.com/">来源索引</a></p></div><details class="reset-personal"><summary>我的 Token 用量</summary><section class="work-panel usage-dashboard" id="usage-dashboard" data-reading="正在汇总文件…" data-loaded="已导入 {n} 条日期及平台记录。" data-skipped="{n} 个文件未识别或超出本次导入上限。" data-no-data="选中的文件没有识别到用量。请检查格式。" data-storage="浏览器无法持久保存数据，本次仍可查看。" data-reset-label="{percent}% 已用，预计 {time} 重置">
 <h2>Token 用量</h2>
 <p>可导入 Codex / Claude Code 的 JSONL 日志、官方用量 API 的 JSON 响应或标准 CSV。文件只在此浏览器处理，只保存计数与日期。</p>
 <div class="usage-import"><label class="button primary compact">导入用量文件<input id="usage-files" type="file" accept=".jsonl,.json,.csv" multiple></label>
@@ -41,15 +62,14 @@
 <p class="muted">ChatGPT 和 Claude 网页端的用量与订阅额度需从各自账户查看，本页无法直接读取。用量和配额是两套数据。</p>
 <div class="actions"><a href="https://chatgpt.com/codex/settings/usage" rel="noreferrer">查看 Codex 官方额度</a>
 <a href="https://claude.ai/settings/usage" rel="noreferrer">查看 Claude 官方额度</a></div>
-</section><p>请从平台界面查看恢复时间，再手动填入。记录保存在当前浏览器，平台变动时请以实际显示为准。日历文件可导入日历应用。</p><form id="product-form" class="work-panel">
+</section></details><details class="reset-personal"><summary>我的额度提醒</summary><div class="product-tool" data-kind="quota" data-nav="返回产品详情" data-platform="平台或模型" data-platform-hint="例如 ChatGPT · GPT-5" data-reset="平台显示的恢复时间" data-save="保存倒计时" data-edit-save="保存修改" data-cancel="取消编辑" data-items="我的倒计时" data-empty="添加第一条记录，方便安排下一次使用。" data-note="请从平台界面查看恢复时间，再手动填入。记录保存在当前浏览器，平台变动时请以实际显示为准。日历文件可导入日历应用。" data-edit="编辑" data-remove="移除" data-calendar="导出日历" data-ready="已到记录的恢复时间" data-remaining="剩余 {hours} 小时 {minutes} 分钟" data-storage-error="浏览器未能保存记录，刷新后本次变更会丢失。" data-invalid="请输入有效的平台名称和恢复时间。"><p>请从平台界面查看恢复时间，再手动填入。记录保存在当前浏览器，平台变动时请以实际显示为准。日历文件可导入日历应用。</p>
+<form id="product-form" class="work-panel">
 <div class="field-pair"><label for="quota-platform">平台或模型<input id="quota-platform" required maxlength="80" placeholder="例如 ChatGPT · GPT-5"></label>
 <label for="quota-reset">平台显示的恢复时间<input id="quota-reset" type="datetime-local" required></label></div>
 <div class="actions"><button class="button primary" type="submit" id="quota-save">保存倒计时</button>
 <button class="button" type="button" id="quota-cancel" hidden>取消编辑</button></div>
 </form>
-<section class="work-panel"><h2>我的倒计时</h2><p id="quota-empty">添加第一条记录，方便安排下一次使用。</p><ul id="quota-list" class="quota-list"></ul></section>
-<p class="status" id="product-status" role="status"></p></div>
-</main>
+<section class="work-panel"><h2>我的倒计时</h2><p id="quota-empty">添加第一条记录，方便安排下一次使用。</p><ul id="quota-list" class="quota-list"></ul></section><p class="status" id="product-status" role="status"></p></div></details></main>
 <footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
 </body>
 </html>

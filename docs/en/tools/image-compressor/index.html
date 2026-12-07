@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Compressor · Niege</title>
+<meta name="description" content="Shrink a photo to a size limit or fit it within a pixel box. Compare the result with the original before saving.">
+<link rel="canonical" href="https://niege9292.github.io/en/tools/image-compressor/">
+<link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/image-compressor/">
+<link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/image-compressor/">
+<link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+<script src="../../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/compress-tool.css"><script defer src="../../../assets/compress-tool.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="nav wrap">
+<a class="brand" href="../../../en/"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
+<nav class="navlinks" aria-label="Main navigation"><a href="../../../en/products/">Products</a><a href="../../../en/articles/">Writing</a><a href="../../../en/works/">Creative work</a><a href="../../../en/lab/">Lab</a><a href="../../../en/collaboration/">Collaboration</a><a href="../../../en/about/">About</a></nav>
+<div class="controls"><a hreflang="zh-CN" lang="zh-CN" href="../../../tools/image-compressor/">中文</a>
+<button class="theme" id="theme" type="button" data-light="Switch to light mode" data-dark="Switch to dark mode" aria-label="Switch to dark mode">☾</button></div>
+</div></header>
+<main id="main" class="wrap tool-workspace">
+<header class="workspace-intro"><a href="../../../en/products/#browser-tools">Browser tools</a>
+<h1>Image Compressor</h1><p>Shrink a photo to a size limit or fit it within a pixel box. Compare the result with the original before saving.</p></header>
+<noscript><p>Enable JavaScript to use this tool in your browser.</p></noscript><div class="compress-app" id="compress-app" data-labels="{&quot;image&quot;: &quot;Choose an image&quot;, &quot;drop&quot;: &quot;Drop an image here&quot;, &quot;formats&quot;: &quot;JPG, PNG, WebP or GIF · Up to 50 MB each&quot;, &quot;choose&quot;: &quot;Choose image&quot;, &quot;sample&quot;: &quot;Try a sample&quot;, &quot;settings&quot;: &quot;Export settings&quot;, &quot;format&quot;: &quot;Output format&quot;, &quot;preset&quot;: &quot;Dimensions&quot;, &quot;keep&quot;: &quot;Original size&quot;, &quot;web&quot;: &quot;Web image · up to 1600 px&quot;, &quot;share&quot;: &quot;Social sharing · up to 1080 px&quot;, &quot;avatar&quot;: &quot;Thumbnail · up to 480 px&quot;, &quot;custom&quot;: &quot;Custom bounds&quot;, &quot;width&quot;: &quot;Max width (px)&quot;, &quot;height&quot;: &quot;Max height (px)&quot;, &quot;ratio&quot;: &quot;Fits within these limits and keeps the original proportions.&quot;, &quot;quality&quot;: &quot;Quality&quot;, &quot;target&quot;: &quot;File size limit (KB)&quot;, &quot;optional&quot;: &quot;Optional, e.g. 200&quot;, &quot;targetHelp&quot;: &quot;With a size limit, quality is adjusted first. Dimensions are reduced only if needed.&quot;, &quot;preview&quot;: &quot;Compression preview&quot;, &quot;source&quot;: &quot;Original&quot;, &quot;result&quot;: &quot;Export&quot;, &quot;download&quot;: &quot;Download image&quot;, &quot;note&quot;: &quot;Images stay on this device. Animation exports as a still image. JPG uses a white background.&quot;, &quot;working&quot;: &quot;Processing image…&quot;, &quot;badType&quot;: &quot;Choose a JPG, PNG, WebP or GIF image.&quot;, &quot;large&quot;: &quot;This image exceeds 50 MB. Choose a smaller file.&quot;, &quot;pixels&quot;: &quot;Choose an image of 40 megapixels or less.&quot;, &quot;badImage&quot;: &quot;Your browser could not read this image. Check that the file is complete.&quot;, &quot;badSize&quot;: &quot;Enter whole pixel values between 1 and 12000.&quot;, &quot;badTarget&quot;: &quot;Enter a whole number between 1 and 51200 KB.&quot;, &quot;unsupported&quot;: &quot;Your browser cannot export this format. Select JPG or PNG.&quot;, &quot;saved&quot;: &quot;{n}% smaller&quot;, &quot;larger&quot;: &quot;{n}% larger · Try lower quality or WebP&quot;, &quot;same&quot;: &quot;Same file size&quot;, &quot;failTarget&quot;: &quot;The smallest output still exceeds the requested limit.&quot;, &quot;reset&quot;: &quot;Clear image&quot;, &quot;sampleName&quot;: &quot;bamboo-cicada-sample.jpg&quot;, &quot;offline&quot;: &quot;The sample could not be loaded. Choose a local image.&quot;, &quot;single&quot;: &quot;Choose one image at a time.&quot;, &quot;previewFile&quot;: &quot;Image preview&quot;, &quot;ready&quot;: &quot;Your image is ready to download.&quot;, &quot;auto&quot;: &quot;Automatic · favor smaller files&quot;, &quot;asSource&quot;: &quot;The original is already smaller and has been kept.&quot;}">
+<section class="compress-drop" id="cmp-drop" aria-label="Choose an image">
+<span class="compress-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM5 17l5-6 4 4 2-3 4 4"/><circle cx="15.5" cy="8.5" r="1.5"/></svg></span>
+<div><h2>Drop an image here</h2><p>JPG, PNG, WebP or GIF · Up to 50 MB each</p></div>
+<div class="compress-actions"><button id="cmp-choose" class="button primary" type="button">Choose image</button>
+<button id="cmp-sample" type="button" class="cmp-text">Try a sample</button></div>
+<input id="cmp-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden></section>
+<div class="compress-layout">
+<section class="compress-controls"><h2>Export settings</h2>
+<label>Output format<select id="cmp-format"><option value="auto">Automatic · favor smaller files</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+<label>Dimensions<select id="cmp-preset"><option value="keep">Original size</option><option value="1600">Web image · up to 1600 px</option><option value="1080">Social sharing · up to 1080 px</option><option value="480">Thumbnail · up to 480 px</option><option value="custom">Custom bounds</option></select></label>
+<div id="cmp-bounds" hidden><div class="compress-pair"><label>Max width (px)<input id="cmp-width" type="number" min="1" max="12000" step="1" value="1600"></label>
+<label>Max height (px)<input id="cmp-height" type="number" min="1" max="12000" step="1" value="1600"></label></div><p>Fits within these limits and keeps the original proportions.</p></div>
+<label id="cmp-quality-field"><span class="compress-line">Quality<output id="cmp-quality-value" for="cmp-quality">82%</output></span>
+<input id="cmp-quality" type="range" min="10" max="100" step="1" value="82"></label>
+<label>File size limit (KB)<input id="cmp-target" type="number" min="1" max="51200" step="1" placeholder="Optional, e.g. 200" aria-describedby="cmp-target-help"></label>
+<p id="cmp-target-help">With a size limit, quality is adjusted first. Dimensions are reduced only if needed.</p></section>
+<section class="compress-preview"><h2>Compression preview</h2>
+<p id="cmp-status" class="compress-status" role="status"></p>
+<div class="compress-comparison"><figure><div class="compress-frame"><img id="cmp-before" alt="Original" hidden></div><figcaption>Original<strong id="cmp-before-meta">—</strong></figcaption></figure>
+<figure><div class="compress-frame"><img id="cmp-after" alt="Export" hidden></div><figcaption>Export<strong id="cmp-after-meta">—</strong></figcaption></figure></div>
+<p id="cmp-saving" aria-live="polite"></p><div class="compress-actions">
+<a id="cmp-download" class="button primary" aria-disabled="true">Download image</a>
+<button id="cmp-clear" class="cmp-text" hidden type="button">Clear image</button></div>
+<p class="compress-note">Images stay on this device. Animation exports as a still image. JPG uses a white background.</p></section></div></div></main>
+<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+</body>
+</html>

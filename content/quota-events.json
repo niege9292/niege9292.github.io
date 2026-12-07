@@ -1,0 +1,137 @@
+{
+  "checked_on": "2026-12-07",
+  "providers": {
+    "codex": [
+      {
+        "detail": "https://airesetalert.com/reset/2127987172976529572-2/",
+        "time": "2026-12-03T07:47:17Z",
+        "kind": "reset",
+        "scope": "paid",
+        "source": "https://x.com/thsottiaux/status/2128395632465576043"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/2127647342405054646/",
+        "time": "2026-12-02T04:44:12Z",
+        "kind": "reset",
+        "scope": "paid",
+        "source": "https://x.com/thsottiaux/status/2127987172976529572"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/2125784147889393806/",
+        "time": "2026-11-26T07:26:16Z",
+        "kind": "credit",
+        "scope": "selected",
+        "source": "https://x.com/thsottiaux/status/2125853628250599730"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/2125299248782778588/",
+        "time": "2026-11-24T18:43:21Z",
+        "kind": "credit",
+        "scope": "selected",
+        "source": "https://x.com/thsottiaux/status/2125299248782778588"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/2120410480204525936/",
+        "time": "2026-11-12T21:40:00Z",
+        "kind": "credit",
+        "scope": "paid",
+        "source": "https://x.com/thsottiaux/status/2120999993079451919"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/2117035794678546764/",
+        "time": "2026-11-01T23:27:20Z",
+        "kind": "credit",
+        "scope": "paid",
+        "source": "https://x.com/thsottiaux/status/2117035794678546764"
+      }
+    ],
+    "claude": [
+      {
+        "detail": "https://airesetalert.com/reset/m-claude-code-2026-11-10-full-reset/",
+        "time": "2026-11-10T21:59:58Z",
+        "kind": "credit",
+        "scope": "selected",
+        "source": "https://x.com/ClaudeDevs/status/2120275296637321476"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/m-claude-code-2026-11-09-fable-resets/",
+        "time": "2026-11-09T19:04:00Z",
+        "kind": "credit",
+        "scope": "selected",
+        "source": "https://x.com/ClaudeDevs/status/2119868704544711108"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/m-claude-code-2026-09-22-opus-reset/",
+        "time": "2026-09-22T16:44:00Z",
+        "kind": "credit",
+        "scope": "selected",
+        "source": "https://x.com/ClaudeDevs/status/2102438803013333469"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/m-claude-code-2026-09-01-reset/",
+        "time": "2026-09-01T18:35:00Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/ClaudeDevs/status/2094856679250919746"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/m-claude-code-2026-07-16-reset/",
+        "time": "2026-07-16T03:58:00Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/ClaudeDevs/status/2077603834453770467"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/m-claude-code-2026-07-09-reset/",
+        "time": "2026-07-09T18:01:00Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/ClaudeDevs/status/2075279141352706215"
+      }
+    ],
+    "gemini": [
+      {
+        "detail": "https://airesetalert.com/reset/2129336314948681895/",
+        "time": "2026-12-05T22:05:13Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/_mohansolo/status/2129336314948681895"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/2127648858826223888/",
+        "time": "2026-12-01T06:19:52Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/_mohansolo/status/2127648858826223888"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/2125851902009311306/",
+        "time": "2026-11-26T07:19:24Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/_mohansolo/status/2125851902009311306"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/2124960419429458207/",
+        "time": "2026-11-23T20:16:58Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/_mohansolo/status/2124960419429458207"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/2124070033534161407/",
+        "time": "2026-11-21T09:18:53Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/_mohansolo/status/2124070033534161407"
+      },
+      {
+        "detail": "https://airesetalert.com/reset/2122836883877347836/",
+        "time": "2026-11-17T23:38:48Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/_mohansolo/status/2122836883877347836"
+      }
+    ]
+  }
+}

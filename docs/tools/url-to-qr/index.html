@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>链接转二维码 · Niege</title>
+<meta name="description" content="粘贴网址就能生成可扫描的二维码。加上自己的标志、选择颜色，再下载用于分享或印刷。">
+<link rel="canonical" href="https://niege9292.github.io/tools/url-to-qr/">
+<link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/url-to-qr/">
+<link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/url-to-qr/">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/qr-tool.css"><script defer src="../../assets/vendor/qrcode-generator-1.4.4.js"></script><script defer src="../../assets/qr-tool.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><div class="nav wrap">
+<a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
+<nav class="navlinks" aria-label="主导航"><a href="../../products/">产品</a><a href="../../articles/">文章</a><a href="../../works/">创作</a><a href="../../lab/">实验室</a><a href="../../collaboration/">合作</a><a href="../../about/">关于我</a></nav>
+<div class="controls"><a hreflang="en" lang="en" href="../../en/tools/url-to-qr/">EN</a>
+<button class="theme" id="theme" type="button" data-light="切换浅色模式" data-dark="切换深色模式" aria-label="切换深色模式">☾</button></div>
+</div></header>
+<main id="main" class="wrap tool-workspace">
+<header class="workspace-intro"><a href="../../products/#browser-tools">浏览器工具</a>
+<h1>链接转二维码</h1><p>粘贴网址就能生成可扫描的二维码。加上自己的标志、选择颜色，再下载用于分享或印刷。</p></header>
+<noscript><p>请启用 JavaScript 以在浏览器中使用此工具。</p></noscript><section id="qr-studio" data-lang="zh" aria-label="二维码编辑器">
+<div class="qr-controls">
+<fieldset class="qr-entry"><legend>二维码内容</legend>
+<div class="qr-tabs"><label><input type="radio" name="qr-mode" value="url" checked><span>网址</span></label>
+<label><input type="radio" name="qr-mode" value="text"><span>文本</span></label></div>
+<label class="qr-field" id="qr-source-label" for="qr-source">要打开的网址</label>
+<textarea id="qr-source" rows="2" maxlength="5000" spellcheck="false" autocapitalize="off" inputmode="url">https://niege9292.github.io/</textarea>
+<small>用自己的内容替换示例，右侧预览会随之更新。</small>
+</fieldset>
+<fieldset><legend>外观</legend>
+<div class="qr-pair">
+<label class="qr-field">码点颜色<input id="qr-ink" type="color" value="#17251c"></label>
+<label class="qr-field">背景颜色<input id="qr-paper" type="color" value="#ffffff"></label>
+</div>
+<label class="qr-field" for="qr-logo">中心标志（可选）</label>
+<input id="qr-logo" type="file" accept="image/png,image/jpeg,image/webp">
+<small>PNG / JPEG / WebP · 4 MB</small>
+<button id="qr-clear-logo" class="qr-link" type="button" hidden>移除标志</button>
+<div class="qr-pair">
+<label class="qr-field">边框<select id="qr-frame"><option value="none">无</option><option value="line">细线</option><option value="corners">四角</option></select></label>
+<label class="qr-field">导出大小<select id="qr-size"><option>300</option><option>512</option><option selected>1000</option><option>2000</option><option>3000</option></select></label>
+</div>
+</fieldset></div>
+<div class="qr-result"><div class="qr-result-head"><h2>实时预览</h2><small id="qr-dim"></small></div>
+<div class="qr-stage" id="qr-stage"><div id="qr-drawing"></div><p id="qr-placeholder" hidden>等待有效内容</p></div>
+<p class="qr-use" id="qr-destination" dir="auto"></p>
+<p class="qr-message" id="qr-status" role="status"></p>
+<div class="qr-export"><label class="qr-field">文件格式<select id="qr-format"><option>PNG</option><option>SVG</option><option>JPG</option><option>PDF</option></select></label>
+<button class="button primary" id="qr-export" type="button">下载 PNG</button></div>
+<small>直接编码原内容。印刷前，请用手机扫一次成品。</small></div></section></main>
+<footer class="footer"><div class="wrap"><span>八步赶蝉 · Niege</span><a href="https://github.com/niege9292">GitHub / niege9292</a></div></footer>
+</body>
+</html>
