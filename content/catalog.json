@@ -318,12 +318,12 @@
         "en": "Video Downloader"
       },
       "description": {
-        "zh": "粘贴 B 站公开视频链接直接下载。手机 App 没有分享链接时，可用桌面助手发现播放中的视频。",
-        "en": "Paste a public Bilibili link to download the video. When a phone app has no share link, use the desktop assistant to discover the media as it plays."
+        "zh": "粘贴网页网址或分享链接，识别并下载公开可读取的视频。手机 App 没有链接时，可用桌面助手发现视频。",
+        "en": "Paste a page URL or share link to find and download publicly accessible video. For phone apps without a share link, use the desktop assistant to discover video."
       },
       "first_step": {
-        "zh": "复制 B 站播放页链接或分享文字，在网页点击「下载视频」。手机无法复制链接时，再按桌面助手的指引设置 Wi-Fi 代理。",
-        "en": "Copy a Bilibili video URL or share message and click Download. If the phone app has no share link, follow the desktop assistant’s Wi-Fi proxy instructions."
+        "zh": "粘贴网址或包含网址的分享文字，点击「下载视频」。手机 App 没有链接时，可按桌面助手的指引设置 Wi-Fi 代理。",
+        "en": "Paste a URL or share message and click Download. If the phone app has no share link, follow the desktop assistant’s Wi-Fi proxy instructions."
       },
       "workflow": {
         "zh": "视频页链接优先在网页下载。只在 App 里播放的内容，可在同一 Wi-Fi 下尝试手机发现。",

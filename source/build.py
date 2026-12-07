@@ -205,7 +205,7 @@ def articles_list(locale, articles, show_category=True):
 
 def biography(locale):
     ui = TEXT[locale]
-    paragraphs = "".join(f'<p>{escape(ui[field])}</p>' for field in ("bio_intro", "bio_history", "bio_focus"))
+    paragraphs = "".join(f'<p>{escape(ui[field])}</p>' for field in ("bio_intro", "bio_history"))
     return f'<div class="bio-copy">{paragraphs}</div>'
 
 

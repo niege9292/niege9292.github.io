@@ -6,7 +6,7 @@ LABELS = {
     "zh": {
         "links": "有分享链接",
         "launch": "打开视频下载器",
-        "link_note": "复制 B 站公开视频页或分享文字，点击「下载视频」。来源限制网页下载时，可以将原链接带到桌面助手继续。",
+        "link_note": "粘贴网页网址、分享文字或视频文件链接，点击「下载视频」。网站可读取视频时，浏览器会开始保存。",
         "mobile": "App 里没有链接",
         "download": "下载桌面助手",
         "mobile_note": "手机和电脑连接同一 Wi-Fi。在手机设置助手提供的代理，然后打开 App 播放视频。找到的视频会显示在电脑上，可以尝试下载。",
@@ -18,7 +18,7 @@ LABELS = {
     "en": {
         "links": "Download from a link",
         "launch": "Open the video downloader",
-        "link_note": "Paste a public Bilibili URL or share message and click Download. If the source restricts web downloads, pass the link to the desktop assistant. The downloader interface is in Chinese.",
+        "link_note": "Paste a page URL, share message, or video file link and click Download. Your browser starts saving the video when the site can read it. The downloader interface is in Chinese.",
         "mobile": "When the app has no link",
         "download": "Download the desktop assistant",
         "mobile_note": "Connect the phone and computer to the same Wi-Fi. Configure the proxy shown in the assistant, then play the video in the app. Detected videos appear on the computer.",
