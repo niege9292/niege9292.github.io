@@ -454,7 +454,7 @@ APPS = {
     "qr": (qr_app, ("vendor/qrcode-generator-1.4.4.js", "qr-tool.js"), "qr-tool.css"),
     "compress": (compress_view, ("compress-tool.js",), "compress-tool.css"),
     "seal": (seal_view, ("seal-tool.js",), "seal-tool.css"),
-    "video": (video_view, ("local-video.js",), "video-tool.css"),
+    "video": (video_view, (), "video-tool.css"),
 }
 
 
@@ -466,10 +466,11 @@ def tool_app(locale, item):
     title = label(item, "title", locale)
     description = item["description"][locale]
     listing = base + page_path(locale, "products/") + "#browser-tools"
+    notice = f"<noscript><p>{ui['noscript']}</p></noscript>" if scripts else ""
     body = f"""<main id="main" class="wrap tool-workspace">
 <header class="workspace-intro"><a href="{listing}">{ui['browser_tools']}</a>
 <h1>{title}</h1><p>{escape(description)}</p></header>
-<noscript><p>{ui['noscript']}</p></noscript>{render(locale)}</main>"""
+{notice}{render(locale)}</main>"""
     return shell(locale, route, item["title"][locale] + " · Niege", description, body, scripts, (style,))
 
 

@@ -1,69 +1,56 @@
-"""Browser interface for previewing and saving a locally selected video."""
+"""Bilingual landing page for the local Shizhen download assistant."""
 
 LABELS = {
     "zh": {
-        "choose": "选择视频文件",
-        "local": "视频在当前设备处理。保存副本保留视频原有格式和画质。",
-        "preview": "本地视频预览",
-        "name": "新文件名（不含扩展名）",
-        "save": "保存副本",
-        "share": "系统分享",
-        "clear": "移除视频",
-        "help": "怎么从 App 取出视频？",
-        "export_title": "先找 App 的保存或导出入口",
-        "export": "在分享菜单里找「保存视频」「保存到相册」或「存储到文件」。保存后回到本页，从相册或文件中选取。",
-        "record_title": "没有导出选项时，检查能否录屏",
-        "record": "你有权录制且 App 允许时，可用系统录屏，再导入录像。录屏保留的是播放画面。App 如果限制录制，请向发布者索取原文件。",
-        "iphone": "iPhone 录屏说明",
-        "android": "Android 录屏说明",
+        "setup": "安装桌面助手",
+        "download": "下载测试版",
+        "setup_note": "适用于可运行 Python 的 Windows、macOS 和 Linux。解压后按 README 安装，启动成功会自动打开电脑上的工作台。",
+        "dependencies": "链接下载需要 yt-dlp，手机发现还需要 mitmproxy。分离音画合并时需要 FFmpeg。",
+        "links": "有链接",
+        "link_note": "粘贴视频播放页链接、文件直链或包含网址的分享文字。支持范围以 yt-dlp 和来源站点实际可访问情况为准。",
+        "mobile": "App 里没有链接",
+        "mobile_note": "电脑和手机连接同一 Wi-Fi。在手机配置桌面助手提供的代理后，播放视频并查看电脑列出的候选媒体。域名未知时可先发现域名，HTTPS 播放需信任本次会话证书。",
+        "limits": "手机发现依赖 App 使用系统代理并接受会话证书。需要专用客户端解密或 DRM 的视频超出当前功能。",
+        "source": "参考工具",
+        "reference": "res-downloader 采用电脑代理和站点插件。Seal 与 YTDLnis 面向 Android 的链接分享下载。",
     },
     "en": {
-        "choose": "Choose a video file",
-        "local": "The file stays on your device. Saving a copy keeps its format and quality.",
-        "preview": "Local video preview",
-        "name": "New filename (without extension)",
-        "save": "Save a copy",
-        "share": "Share via device",
-        "clear": "Remove video",
-        "help": "How do I get a video out of an app?",
-        "export_title": "Look for an export option",
-        "export": "In the app’s share menu, look for Save Video, Save to Photos or Save to Files. Then return here and choose the file from your device.",
-        "record_title": "Check whether recording is allowed",
-        "record": "If you have permission and the app allows it, use your phone’s screen recorder and import the recording. The recording captures playback. If the app restricts recording, ask the publisher for the original file.",
-        "iphone": "iPhone screen recording",
-        "android": "Android screen recording",
+        "setup": "Install the desktop assistant",
+        "download": "Download the beta",
+        "setup_note": "For computers running Python on Windows, macOS or Linux. Extract the archive and follow the README. Launching the assistant opens its local workspace.",
+        "dependencies": "Link downloads require yt-dlp. Phone discovery also needs mitmproxy. FFmpeg combines separate audio and video.",
+        "links": "Download from a link",
+        "link_note": "Paste a video page, direct media URL or a share message with a link. Availability depends on yt-dlp support and the source site.",
+        "mobile": "Discover media on a phone",
+        "mobile_note": "Put the computer and phone on the same Wi-Fi. Configure the proxy shown in the assistant, play the video and check the detected media list. You can look up connection domains first. HTTPS media requires trusting the session certificate.",
+        "limits": "Discovery requires the app to use the Wi-Fi proxy and accept the session certificate. App-specific decryption and DRM are outside the current scope.",
+        "source": "Related tools",
+        "reference": "res-downloader uses a desktop proxy and site plugins. Seal and YTDLnis download from links shared on Android.",
     },
 }
 
 
 def video_view(locale):
     text = LABELS[locale]
-    android_locale = "zh-Hans" if locale == "zh" else "en"
+    assets = "../../../assets/" if locale == "en" else "../../assets/"
     return f"""<div class="video-workspace">
-<section class="work-panel video-panel" data-local-video>
-<label for="local-file">{text['choose']}</label>
-<input id="local-file" type="file" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv,.3gp" data-video-input aria-describedby="video-privacy">
-<p id="video-privacy" class="muted">{text['local']}</p>
-<p class="video-status" role="status" data-video-status></p>
-<div class="video-result" data-video-result hidden>
-<video controls playsinline preload="metadata" aria-label="{text['preview']}"></video>
-<p class="muted video-file-info" data-video-info></p>
-<label for="local-name">{text['name']}</label>
-<input id="local-name" type="text" maxlength="110" data-video-name>
-<div class="actions">
-<button class="button primary" type="button" data-video-save>{text['save']}</button>
-<button class="button" type="button" data-video-share hidden>{text['share']}</button>
-<button class="button" type="button" data-video-clear>{text['clear']}</button>
-</div>
-</div>
+<section class="work-panel video-panel">
+<h2>{text['setup']}</h2>
+<p>{text['setup_note']}</p>
+<p class="muted">{text['dependencies']}</p>
+<div class="actions"><a class="button primary" href="{assets}shizhen-desktop.zip" download>{text['download']}</a></div>
 </section>
-<aside class="work-panel video-guide">
-<h2>{text['help']}</h2>
-<h3>{text['export_title']}</h3>
-<p>{text['export']}</p>
-<h3>{text['record_title']}</h3>
-<p>{text['record']}</p>
-<p><a href="https://support.apple.com/en-us/102653">{text['iphone']}</a> ·
-<a href="https://support.google.com/android/answer/9075928?hl={android_locale}">{text['android']}</a></p>
-</aside>
-</div>"""
+<section class="work-panel video-guide">
+<h2>{text['links']}</h2>
+<p>{text['link_note']}</p>
+<h2>{text['mobile']}</h2>
+<p>{text['mobile_note']}</p>
+<p class="muted">{text['limits']}</p>
+</section>
+</div>
+<section class="work-panel video-guide">
+<h2>{text['source']}</h2>
+<p>{text['reference']}</p>
+<p><a href="https://res.putyy.com/">res-downloader</a> · <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> ·
+<a href="https://github.com/JunkFood02/Seal">Seal</a> · <a href="https://github.com/deniscerri/ytdlnis">YTDLnis</a></p>
+</section>"""
