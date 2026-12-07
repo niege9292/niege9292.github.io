@@ -151,7 +151,7 @@ def collection_item(locale, route, item):
     elif item.get("app"):
         action = f'<a class="button primary compact" href="{base + page_path(locale, app_route(item))}">{ui["try_product"]}</a>'
     elif kind == "web" and item.get("url"):
-        action = f'<a class="button primary compact" href="{escape(item["url"])}" rel="noreferrer">{ui["visit"]}</a>'
+        action = f'<a class="button primary compact" href="{creator_entry(base, item)}" rel="noreferrer">{ui["visit"]}</a>'
     if action:
         action = f'<div class="card-actions">{action}</div>'
     return f'<article class="catalog-item {kind}" data-product="{item["slug"]}">{image}<div class="card-body">{status}<h3><a href="{href}">{title}</a></h3><p class="muted">{description}</p>{action}</div></article>'
@@ -203,45 +203,67 @@ def follow(locale, route):
 <div><strong>{ui['follow']}</strong><p>{ui['wechat_search']}</p></div></aside>"""
 
 
+def home_product(locale, item, base):
+    title = label(item, "title", locale)
+    description = label(item, "description", locale)
+    if item["kind"] == "tool":
+        target = base + page_path(locale, app_route(item))
+    else:
+        target = base + page_path(locale, "products/" + item["slug"] + "/")
+    return f'<li><a href="{target}"><strong>{title}</strong><span>{description}</span></a></li>'
+
+
+def home_mini(locale, item, base):
+    ui = TEXT[locale]
+    title = label(item, "title", locale)
+    target = base + page_path(locale, "products/" + item["slug"] + "/")
+    asset = base + "assets/" + escape(item["image"])
+    preview = base + "assets/" + escape(item["screenshot"])
+    return f"""<article class="home-mini-card" data-product="{item['slug']}">
+    <a class="mini-preview" href="{target}" aria-label="{title}"><img src="{preview}" alt="" loading="lazy"></a>
+    <div><h3><a href="{target}">{title}</a></h3><p>{label(item, 'description', locale)}</p>
+    <details><summary>{ui['get_mini']}</summary>
+    <a class="mini-qr" href="{asset}"><img src="{asset}" alt="{title} · {ui['scan_home']}" loading="lazy" width="152" height="152"></a>
+    <p>{ui['mini_home_tip']}</p></details></div></article>"""
+
+
 def home(locale):
     ui = TEXT[locale]
-
-    products = CATALOG["products"]
-    projects = [item for item in products if item.get("featured")]
-    projects.sort(key=lambda item: {"tool": 0, "mini": 1, "web": 2}[item["kind"]])
-    minis = [item for item in products if item["kind"] == "mini"]
-    designs = [item for item in CATALOG["works"] if item["kind"] == "design"]
+    base = local_links(locale, HOME)["up"]
+    # Home paths are relative to the current locale; media links use the site root.
+    groups = {
+        kind: sorted((item for item in CATALOG["products"] if item["kind"] == kind and "home_order" in item),
+                     key=lambda item: item["home_order"])
+        for kind in ("tool", "mini", "web")
+    }
     featured = [item for item in CATALOG["articles"] if item["featured"]]
-    design_cards = "".join(collection_item(locale, HOME, item) for item in designs[:2])
-    mini_links = "".join(
-        f'<a href="products/{item["slug"]}/#wechat">{label(item, "title", locale)}</a>' for item in minis
-    )
-    phrasing = ui["headline"].split("|")
-    headline = "<br>".join(escape(line) for line in phrasing)
-    content = f"""<main id="main">
-<div class="hero wrap portfolio-hero"><div><p class="kicker">{ui['hero']}</p><h1>{headline}</h1>
-<p class="lead">{ui['intro']}</p><div class="actions"><a class="button primary" href="#selected-projects">{ui['browse']}</a>
-<a class="button" href="collaboration/">{ui['work_together']}</a></div></div>
-<figure class="stage" aria-hidden="true"><canvas></canvas><figcaption class="stage-caption mono">八步赶蝉 / NIEGE</figcaption></figure></div>
+    designs = [item for item in CATALOG["works"] if item["kind"] == "design"]
+    tool_links = "".join(home_product(locale, item, base) for item in groups["tool"])
+    creator_links = "".join(home_product(locale, item, base) for item in groups["web"])
+    mini_cards = "".join(home_mini(locale, item, base) for item in groups["mini"])
+    samples = "".join(f'<img src="{base}assets/{escape(item["image"])}" alt="" loading="lazy">' for item in designs[:3])
+    content = f"""<main id="main" class="homepage">
+<header class="wrap personal-home"><div><h1>{ui['headline']}</h1><p>{ui['intro']}</p>
+<div class="actions"><a class="button primary" href="#selected-projects">{ui['browse']}</a>
+<a class="button" href="collaboration/">{ui['work_together']}</a><a href="about/">{ui['bio_more']}</a></div></div>
+{contact_line(locale)}</header>
 <section class="section" id="selected-projects"><div class="wrap">
 <div class="section-head"><h2>{ui['featured_projects']}</h2><a href="products/">{ui['all_products']}</a></div>
-<div class="collection featured-projects">{''.join(collection_item(locale, HOME, item) for item in projects)}</div>
-<div class="home-mini"><div><h3>{ui['mini_home']}</h3><a href="products/#mini">{ui['all_mini']}</a></div><div>{mini_links}</div></div>
-</div></section>
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>{ui['works']}</h2><a href="works/">{ui['all_work']}</a></div>
-<div class="collection creative-grid">{design_cards}</div>
-</div></section>
-<section class="section" id="about"><div class="wrap intro">
-<div><h2>{ui['about']}</h2><p class="muted">{ui['primary_skills']}</p><a href="about/">{ui['bio_more']}</a></div>
-<div>{biography(locale)}{contact_line(locale)}<p><a href="collaboration/">{ui['work_together']}</a></p></div>
+<ul class="home-product-list">{tool_links}</ul>
+<div class="home-mini-section" id="mini">
+<div class="section-head"><h3>{ui['mini_home']}</h3><a href="products/#mini">{ui['all_mini']}</a></div>
+<div class="home-mini-list">{mini_cards}</div></div>
+<div class="home-creators"><h3>{ui['web']}</h3><ul class="home-product-list">{creator_links}</ul></div>
 </div></section>
 <section class="section" id="notes"><div class="wrap">
 <div class="section-head"><h2>{ui['featured']}</h2><a href="articles/">{ui['all_articles']}</a></div>
 <div class="reading-spread">{articles_list(locale, featured)}{follow(locale, HOME)}</div></div></section>
+<section class="section home-design-section"><div class="wrap">
+<a class="home-design" href="works/"><div><h2>{ui['works']}</h2><p>{ui['design_intro']}</p><span>{ui['all_work']}</span></div>
+<div class="home-design-thumbs" aria-hidden="true">{samples}</div></a></div></section>
 </main>"""
-    title = "Niege · AI Product Portfolio & Personal Blog" if locale == "en" else "八步赶蝉 · Niege 的 AI 产品作品集与个人博客"
-    return shell(locale, HOME, title, ui["intro"], content, ("art.js", "contact.js"))
+    title = "Niege · Personal Site" if locale == "en" else "八步赶蝉 · Niege 的个人主页"
+    return shell(locale, HOME, title, ui["intro"], content, "contact.js")
 
 
 def products(locale):
@@ -318,6 +340,10 @@ def about(locale):
     return heading(locale, "about/", ui["about"], ui["intro"], body, "contact.js")
 
 
+def creator_entry(base, item):
+    return base + "apps/" + item["slug"] + "/" if item.get("local_app") else escape(item["url"])
+
+
 def item_detail(locale, item, group):
     ui = TEXT[locale]
     route = f"{group}/{item['slug']}/"
@@ -331,11 +357,20 @@ def item_detail(locale, item, group):
         launch = base + page_path(locale, app_route(item))
         body += f'<p><a class="button primary" href="{launch}">{ui["try_product"]}</a></p>'
     elif url:
-        body += f'<p><a class="button primary" href="{escape(url)}" rel="noreferrer">{ui["visit"]}</a></p>'
+        entry = creator_entry(base,item)
+        if item.get("local_app"):
+            body += f'<div class="actions"><a class="button primary" href="{entry}">{ui["local_creator"]}</a> <a href="{escape(url)}" rel="noreferrer">{ui["original_site"]}</a></div>'
+            if locale == "en":
+                body += f'<p class="muted">{ui["creator_language"]}</p>'
+        else:
+            body += f'<p><a class="button primary" href="{entry}" rel="noreferrer">{ui["visit"]}</a></p>'
+
         check_label = {"homepage": "homepage_checked", "restricted": "limited"}.get(item.get("access_check"))
         if check_label and item.get("checked_at"):
             checked = escape(item["checked_at"])
             body += f'<p class="muted">{ui[check_label]} · <time datetime="{checked}">{checked}</time></p>'
+    if item.get("code_url"):
+        body += f'<p><a href="{escape(item["code_url"])}">{ui["github_projects"]} · GitHub</a></p>'
     if item.get("first_step"):
         body += f'<section class="first-step"><h2>{ui["first_step"]}</h2><p>{label(item, "first_step", locale)}</p></section>'
     if item.get("workflow"):
@@ -472,11 +507,34 @@ def validate_catalog():
                     date.fromisoformat(item[field])
             if item.get("kind") == "tool" and item.get("app") not in APPS:
                 raise ValueError(f"Unknown product tool: {identifier}")
+            if "home_order" in item and (section != "products" or type(item["home_order"]) is not int):
+                raise ValueError(f"Invalid home order: {identifier}")
             for field in ("image", "image_en", "screenshot"):
                 if item.get(field):
                     file = (ROOT / "source" / "assets" / item[field]).resolve()
                     if media not in file.parents or not file.is_file():
                         raise ValueError(f"Missing or invalid media file: {identifier}")
+
+
+def copy_creator_apps(stage, sitemap):
+    source = ROOT / "source" / "creator_apps"
+    versions = json.loads((source / "versions.json").read_text(encoding="utf-8"))
+    for item in CATALOG["products"]:
+        if not item.get("local_app"):
+            continue
+        slug = item["slug"]
+        entry = "apps/" + slug + "/"
+        local_url = SITE_URL + "/" + entry.rstrip("/")
+        origin = versions[slug]["origin"]
+        if item["url"] != origin:
+            raise ValueError(f"Published source origin mismatch: {slug}")
+        target = stage / entry
+        copytree(source / slug, target)
+        for page in target.rglob("*.html"):
+            html = page.read_text(encoding="utf-8")
+            html = html.replace(origin, local_url)
+            page.write_text(html, encoding="utf-8")
+        SubElement(SubElement(sitemap, "url"), "loc").text = local_url + "/"
 
 
 def write_site(output, preview_wechat):
@@ -496,6 +554,7 @@ def write_site(output, preview_wechat):
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_text(html, encoding="utf-8")
                 SubElement(SubElement(sitemap, "url"), "loc").text = SITE_URL + "/" + relative
+        copy_creator_apps(stage, sitemap)
         (stage / "sitemap.xml").write_bytes(tostring(sitemap, encoding="utf-8", xml_declaration=True))
         (stage / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
         files = {path.relative_to(stage).as_posix() for path in stage.rglob("*") if path.is_file()}

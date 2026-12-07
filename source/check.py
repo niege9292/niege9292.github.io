@@ -38,7 +38,7 @@ class Page(HTMLParser):
 
 
 def check_site(output):
-    pages = {path: Page(path) for path in output.rglob("*.html")}
+    pages = {path: Page(path) for path in output.rglob("*.html") if path.relative_to(output).parts[0] != "apps"}
     if not pages:
         raise ValueError("Build docs before checking")
     for path, page in pages.items():
@@ -66,7 +66,15 @@ def check_site(output):
     for path in output.rglob("*"):
         if path.suffix in {".html", ".js", ".css", ".json"}:
             assert not sensitive.search(path.read_text(encoding="utf-8")), path.name
-    print(f"Verified {len(pages)} pages, local assets, links, language, archive and homepage recommendations.")
+    apps = [item for item in CATALOG["products"] if item.get("local_app")]
+    for item in apps:
+        index = output / "apps" / item["slug"] / "index.html"
+        assert index.is_file(), index
+        for link, asset in Page(index).refs:
+            if asset:
+                parsed = urlsplit(link)
+                assert not parsed.netloc and not parsed.scheme and (index.parent / parsed.path).is_file(), (index, link)
+    print(f"Verified {len(pages)} bilingual pages and {len(apps)} creator app entries, assets and links.")
 
 
 if __name__ == "__main__":

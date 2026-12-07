@@ -20,7 +20,8 @@
       "image": "media/mini/ai-avatar-score.png",
       "screenshot": "media/mini/ai-avatar-score-screen.jpg",
       "url": null,
-      "checked_at": null
+      "checked_at": null,
+      "home_order": 50
     },
     {
       "id": "MP03",
@@ -42,7 +43,8 @@
       "image": "media/mini/baby-stories.png",
       "screenshot": "media/mini/baby-stories-screen.jpg",
       "url": null,
-      "checked_at": null
+      "checked_at": null,
+      "home_order": 40
     },
     {
       "id": "MP04",
@@ -64,7 +66,8 @@
       "image": "media/mini/link-to-card.png",
       "screenshot": "media/mini/link-to-card-screen.jpg",
       "url": null,
-      "checked_at": null
+      "checked_at": null,
+      "home_order": 20
     },
     {
       "id": "MP05",
@@ -86,7 +89,8 @@
       "image": "media/mini/photo-compress.png",
       "screenshot": "media/mini/photo-compress-screen.jpg",
       "url": null,
-      "checked_at": null
+      "checked_at": null,
+      "home_order": 10
     },
     {
       "id": "MP06",
@@ -109,7 +113,7 @@
       "screenshot": "media/mini/bamboo-cicada-screen.jpg",
       "url": null,
       "checked_at": null,
-      "featured": true
+      "home_order": 30
     },
     {
       "id": "WEB01",
@@ -132,7 +136,6 @@
         "zh": "打开《雾港来信》，先看人物关系图和伏笔状态，再新建自己的作品。写作记录保存在当前浏览器，长期项目建议定期导出备份。投稿前可在「一致性检查」下载自检清单。",
         "en": "Open Letters from Fog Harbor to inspect the relationship graph and plot clues, then start your own project. Your work stays in this browser. Export a backup for long-running projects. Download the pre-submission checklist from Consistency Checks."
       },
-      "featured": true,
       "workflow": {
         "zh": "把网文平台的选题和大纲变成可维护的设定。适合已经开始写、需要检查角色关系和伏笔的人。需要平台写作辅助或投稿时，可以进入番茄作家专区。",
         "en": "Use this after outlining to maintain cast relationships, timelines, and recurring clues. Use Fanqie for its writing assistance and publishing workflow."
@@ -143,7 +146,9 @@
           "zh": "番茄作家专区",
           "en": "Fanqie Writer Center"
         }
-      }
+      },
+      "home_order": 10,
+      "local_app": true
     },
     {
       "id": "WEB02",
@@ -176,7 +181,9 @@
           "zh": "短剧创作者中心",
           "en": "Short Drama Creator Center"
         }
-      }
+      },
+      "home_order": 30,
+      "local_app": true
     },
     {
       "id": "WEB03",
@@ -202,7 +209,9 @@
       "workflow": {
         "zh": "以可复用的拍摄单、角色参考和发布包为核心。官网访客可先体验现成样片，即梦账号和生成额度由使用者自行管理。",
         "en": "The core workflow is a reusable shot list, character reference, and release package. Try the finished sample first. Your Jimeng account and generation allowance are managed separately."
-      }
+      },
+      "home_order": 20,
+      "local_app": true
     },
     {
       "id": "WEB05",
@@ -224,7 +233,7 @@
       },
       "image": "media/tools/quota-returned.jpg",
       "image_en": "media/tools/quota-returned-en.jpg",
-      "featured": true
+      "home_order": 30
     },
     {
       "id": "WEB08",
@@ -245,7 +254,9 @@
         "en": "Replace the example URL, check the destination beneath the preview and choose an export format."
       },
       "image": "media/tools/url-to-qr.jpg",
-      "image_en": "media/tools/url-to-qr-en.jpg"
+      "image_en": "media/tools/url-to-qr-en.jpg",
+      "home_order": 10,
+      "code_url": "https://github.com/niege9292/url-to-qr"
     },
     {
       "id": "WEB09",
@@ -265,7 +276,9 @@
         "zh": "拖入图片，填写文件大小上限，查看实际结果后下载。",
         "en": "Drop in a photo, enter a target file size and download the result."
       },
-      "image": "media/tools/compression-sample.jpg"
+      "image": "media/tools/compression-sample.jpg",
+      "home_order": 20,
+      "code_url": "https://github.com/niege9292/local-image-compressor"
     },
     {
       "id": "WEB10",
@@ -286,7 +299,8 @@
         "en": "Choose a template, replace the inscription and download your stamp beneath the preview."
       },
       "image": "media/tools/seal-generator.jpg",
-      "image_en": "media/tools/seal-generator-en.jpg"
+      "image_en": "media/tools/seal-generator-en.jpg",
+      "home_order": 40
     }
   ],
   "works": [
@@ -362,6 +376,76 @@
         "en": "An AI-assisted concept for a fictional tech meetup. An open wireframe, cobalt grid and orange core give the event a visual identity."
       },
       "image": "media/design/open-lab.jpg"
+    },
+    {
+      "id": "DES03",
+      "slug": "night-market",
+      "kind": "design",
+      "title": {
+        "zh": "Night Market · 夜市活动海报",
+        "en": "Night Market · Event Poster"
+      },
+      "description": {
+        "zh": "用朱红和钴蓝的叠色模拟套印，灯笼几何形和倾斜排版承担街头活动的动势。",
+        "en": "Red and cobalt overprint, geometric lantern shapes and a tilted grid convey the energy of a street event."
+      },
+      "image": "media/design/night-market.jpg"
+    },
+    {
+      "id": "DES04",
+      "slug": "field-notes",
+      "kind": "design",
+      "title": {
+        "zh": "Field Notes · 杂志图文排版",
+        "en": "Field Notes · Editorial Spread"
+      },
+      "description": {
+        "zh": "用山林照片定调，再用窄栏、标注线和留白组织阅读顺序。",
+        "en": "A misty forest sets the tone. Narrow columns, annotation lines, and white space establish the reading order."
+      },
+      "image": "media/design/field-notes.jpg"
+    },
+    {
+      "id": "DES05",
+      "slug": "after-rain",
+      "kind": "design",
+      "title": {
+        "zh": "After Rain · 节日主视觉",
+        "en": "After Rain · Festival Key Visual"
+      },
+      "description": {
+        "zh": "用水面倒影和金属圆盘建立可复用的主视觉，保留横向留白供活动信息排版。",
+        "en": "Reflections and a metal disc create a reusable key visual with room for event information."
+      },
+      "image": "media/design/after-rain.jpg"
+    },
+    {
+      "id": "DES06",
+      "slug": "angle-studio",
+      "kind": "design",
+      "title": {
+        "zh": "Angle · 家具工作室视觉",
+        "en": "Angle · Studio Identity"
+      },
+      "description": {
+        "zh": "一套中性色与芥末黄的品牌视觉，用同一组几何关系呈现展墙、印刷物和家具。",
+        "en": "A neutral palette and mustard accent tie gallery signage, printed matter, and furniture together through shared geometry."
+      },
+      "image": "media/design/angle-studio.jpg"
+    },
+    {
+      "id": "DES07",
+      "slug": "slow-mornings",
+      "kind": "design",
+      "title": {
+        "zh": "Slow Mornings · 咖啡宣传图",
+        "en": "Slow Mornings · Coffee Campaign"
+      },
+      "description": {
+        "zh": "用玻璃冷凝、水面反光和浅蓝衬托深咖啡色，标题留在画面相对安静的位置。",
+        "en": "Condensation, reflections, and powder blue complement the coffee tones, with display type set in a quiet part of the image."
+      },
+      "image": "media/design/slow-mornings.jpg"
     }
   ],
   "articles": [

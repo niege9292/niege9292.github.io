@@ -1,0 +1,14 @@
+{
+  "inkloom": {
+    "origin": "https://inkloom-writer.congenialledge4.chatgpt.site",
+    "commit": "bfb7b2cff35869169915be5bd399c78a611d9b01"
+  },
+  "time-into-story": {
+    "origin": "https://shiguang-zhinan-chronicle.congenialledge4.chatgpt.site",
+    "commit": "49ad7e4a524e798ac541488a7ad88c076d96366f"
+  },
+  "suishou-studio": {
+    "origin": "https://suishou-studio.congenialledge4.chatgpt.site",
+    "commit": "5f7f331660d8321fd239a7a1f92c0690fbd2836b"
+  }
+}

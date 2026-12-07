@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141313">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="用自拍或八位原创 AI 模特拍场景照、做短视频，选片并准备四个平台的配文。">
+<link rel="canonical" href="https://niege9292.github.io/apps/suishou-studio/">
+<meta property="og:title" content="随手片场 · 微信贴图创作台">
+<meta property="og:description" content="选自拍或 AI 模特，创作场景照、换装短片和四平台配文。">
+<meta property="og:image" content="https://niege9292.github.io/apps/suishou-studio/media/cafe.jpg">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<title>随手片场 · 微信贴图创作台</title>
+</head>
+<body>
+<header class="top"><div class="topwrap">
+<a href="#studio" class="brand" aria-label="随手片场首页"><img src="./mark.svg" alt="" width="33" height="33"><strong>随手片场</strong></a>
+<nav aria-label="工作区"><button data-nav="studio" class="active"><i data-i="studio"></i>创作台</button><button data-nav="people"><i data-i="people"></i>人物库</button><button data-nav="plans"><i data-i="calendar"></i>日更计划</button></nav>
+<div class="topactions"><button class="sharetool collab-link" data-act="business"><i data-i="chat"></i><span>商业合作</span></button><button class="sharetool" data-act="share-tool" aria-label="复制网站链接" title="复制网站链接"><i data-i="link"></i><span>分享工具</span></button><button class="iconbtn" data-act="settings" title="生图引擎与本机版" aria-label="生图引擎与本机版"><i data-i="settings"></i></button></div>
+</div></header>
+<main class="wrap"><p id="offline-status" class="caption-note" hidden></p>
+<section id="studio" class="view">
+<div class="hero">
+<div class="herocopy"><div class="kicker"><b></b>照片与短视频创作台</div><h1>给日常<span>换个场景</span></h1><p>选主角和场景，去即梦生成，再回来挑片、配文。</p><div class="hero-choices"><button type="button" class="btn small" data-act="try-sample">试用样片与配文</button><button type="button" class="hero-business" data-act="business">海报、小程序、网站定制</button></div></div>
+<div class="film" aria-hidden="true"><div class="perfs"></div><div class="frames"><img src="./media/street.jpg" alt=""><img src="./media/cafe.jpg" alt=""><img src="./media/flowers.jpg" alt=""><img src="./media/coast.jpg" alt=""></div><div class="perfs"></div></div>
+</div>
+<section class="composer" aria-label="拍摄设置">
+<div class="modetop"><div class="modes" aria-label="创作类型"><button type="button" data-format="photo" aria-pressed="true"><i data-i="frames"></i>拍一组照片</button><button type="button" data-format="video" aria-pressed="false"><i data-i="film"></i>做一条短片</button></div><button class="engine-link" data-act="settings"><i data-i="bolt"></i><span id="engine-label">即梦出图</span><i data-i="chev"></i></button></div>
+<div class="composebody">
+<div class="stephead"><span class="stepno">1</span><h2>选主角</h2></div>
+<div class="source-tabs" aria-label="主角来源"><button data-source="model">用 AI 模特</button><button data-source="own">用我的自拍</button><button data-source="random">随机人物</button></div>
+<div id="refrow"></div>
+<div class="stephead scenestep"><span class="stepno">2</span><h2 id="scene-heading">选场景</h2></div>
+<div id="vidcontrols" hidden></div>
+<div class="presetrow"><div class="chips" id="chips"></div><button class="textbtn swap" data-act="shuffle-presets"><i data-i="rotate"></i>换一批</button></div>
+<div class="fieldhead"><label id="promptlabel" for="theme">场景或想加的细节</label><span id="wordcount">0 / 800</span></div>
+<textarea id="theme" maxlength="800" rows="2" placeholder="比如，傍晚的深圳湾，风把头发吹乱，转身看一眼镜头。"></textarea>
+<p id="theme-warning" class="warning" role="status" hidden></p>
+<div class="controls"><div class="control" id="count-control"><span>张数</span><div id="counts" class="segments"></div></div><div class="control stylecontrol" id="look-control"><label for="look">风格</label><div class="selectwrap"><i data-i="sliders"></i><select id="look"><option>清新日常</option><option>街头胶片</option><option>氛围穿搭</option></select><i data-i="chev"></i></div></div><button class="textbtn fineprompt" data-act="toggle-custom" aria-pressed="false">手写提示词</button><button class="cta" data-act="create"><i data-i="aperture"></i><span id="create-label">准备拍摄单</span></button></div>
+</div></section>
+<section id="worktop" class="worksection"><div class="sectionhead"><div class="headtitle"><i data-i="layers"></i><h2>作品与配文</h2><span class="num" id="groupcount">0</span></div><div class="work-actions"><div class="filters" id="filters"></div><button class="btn small import-photos" data-act="new-import"><i data-i="upload"></i>导入已有照片</button></div></div><div id="groups"></div></section>
+</section>
+<section id="people" class="view other" hidden><div class="subhero"><div class="kicker"><b></b>固定主角</div><h1>人物库</h1><p>存下一张参考照，下次接着拍同一个人。</p></div><div class="sectionhead"><div class="headtitle"><h2>AI 模特</h2></div></div><div id="library-models"></div><div class="sectionhead"><div class="headtitle"><h2>我的人物</h2><span class="num" id="peoplecount">0</span></div><button class="primary small" data-act="add-person"><i data-i="plus"></i>新增人物</button></div><div id="personlist" class="personlist"></div></section>
+<section id="plans" class="view other" hidden><div class="subhero"><div class="kicker"><b></b>拍摄日历</div><h1>日更计划</h1><p>提前排好主题，到日子一键开拍。</p></div><div class="sectionhead"><div class="headtitle"><h2>选题排期</h2><span class="num" id="plancount">0</span></div><button class="primary small" data-act="add-plan"><i data-i="plus"></i>添加排期</button></div><div id="planlist"></div></section>
+</main>
+<footer class="foot"><span><i data-i="lock"></i>作品保存在此浏览器</span><div class="foot-links"><a class="portable-link" href="./suishou-offline.zip" download>电脑离线版</a><button data-act="terms">使用须知与反馈</button><button data-act="business">商业合作 · 微信 m644003222</button></div></footer>
+<dialog id="modal"><div id="modalbody"></div></dialog><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请在浏览器中开启 JavaScript 以使用拍摄与打包功能。</noscript>
+<script src="./icons.js"></script><script src="./core.js"></script><script src="./media-tools.js"></script><script src="./creator.js"></script><script src="./moderation.js"></script><script src="./app.js"></script><script src="./studio-ui.js"></script>
+</body></html>
