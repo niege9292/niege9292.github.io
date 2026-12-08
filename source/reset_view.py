@@ -73,10 +73,14 @@ def quota_resources(en):
 def reset_view(locale):
     data = dataset()
     en = locale == "en"
+    zone = timezone.utc if en else timezone(timedelta(hours=8))
+    last_checked = data["checked_on"]
+    if data.get("checked_at"):
+        last_checked = instant({"time": data["checked_at"]}).astimezone(zone).strftime("%Y-%m-%d %H:%M")
+
     def tr(zh, eng):
         return eng if en else zh
     def stamp(e):
-        zone = timezone.utc if en else timezone(timedelta(hours=8))
         value = instant(e).astimezone(zone).strftime("%Y-%m-%d %H:%M")
         return f'<time datetime="{escape(e["time"])}">{value}</time>'
     nav = "".join(f'<a href="#{key}" data-provider="{key}">{name}</a>' for key, name in PROVIDERS.items())
@@ -107,6 +111,6 @@ def reset_view(locale):
     return f"""<nav class="quota-nav"><a href="#reset-dashboard">{tr("额度动态","Reset events")}</a>{resource_links}</nav>
 <div class="reset-dashboard" id="reset-dashboard">
 <div class="reset-tabs" aria-label="{tr('选择平台','Choose a platform')}">{nav}</div>
-<div class="reset-meta"><span id="reset-checked">{tr('北京时间 · 收录至','UTC · Sources checked')} {escape(data['checked_on'])}</span>
+<div class="reset-meta"><span id="reset-checked">{tr('北京时间 · 最近检查','UTC · Last checked')} {escape(last_checked)}</span>
 <div class="reset-actions"><button id="reset-refresh" class="button compact" type="button">{tr('刷新动态','Refresh')}</button><button id="reset-watch" class="button compact" type="button">{tr('开启本页提醒','Notify while open')}</button></div></div><p id="reset-status" role="status"></p>{''.join(panels)}
 <p class="reset-credit">{tr('本站整理公开公告。个人账户剩余额度以产品内显示为准。','This site summarizes public announcements. Check your account for your individual balance.')}</p></div>{resources}"""

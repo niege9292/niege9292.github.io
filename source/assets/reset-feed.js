@@ -59,7 +59,7 @@
   function sourceURL(value) {
     try {
       const u = new URL(value);
-      const allowed = ["openai.com","help.openai.com","developers.openai.com","anthropic.com","www.anthropic.com","support.claude.com","claude.com","blog.google","antigravity.google"];
+      const allowed = ["openai.com","help.openai.com","developers.openai.com","anthropic.com","www.anthropic.com","support.claude.com","claude.com","blog.google","antigravity.google","ai.google.dev","support.google.com"];
       const post = ["x.com","twitter.com"].includes(u.hostname) && /^\/[\w]+\/status\/\d+\/?$/.test(u.pathname);
       return u.protocol === "https:" && !u.username && !u.password && !u.port && (post || allowed.includes(u.hostname)) ? u.href : "";
     } catch { return ""; }
@@ -144,7 +144,9 @@
       if (groups.some(([,items])=>!items.length) || !/^\d{4}-\d{2}-\d{2}$/.test(payload.checked_on)) throw Error();
       status.textContent = "";
       groups.forEach(([key,items])=>render(key,items));
-      document.getElementById("reset-checked").textContent = t("北京时间 · 收录至 ", "UTC · Sources checked ") + payload.checked_on;
+      const checkedAt = Date.parse(payload.checked_at);
+      const checked = Number.isFinite(checkedAt) ? dateFormat.format(checkedAt) : payload.checked_on;
+      document.getElementById("reset-checked").textContent = t("北京时间 · 最近检查 ", "UTC · Last checked ") + checked;
     } catch {
       status.textContent = t("暂时无法获取新动态。当前显示上次收录的记录。","The live index is unavailable. Showing the last available records.");
     } finally {
