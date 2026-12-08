@@ -318,16 +318,16 @@
         "en": "Video Downloader"
       },
       "description": {
-        "zh": "粘贴网页网址或分享链接，识别并下载公开可读取的视频。手机 App 没有链接时，可用桌面助手发现视频。",
-        "en": "Paste a page URL or share link to find and download publicly accessible video. For phone apps without a share link, use the desktop assistant to discover video."
+        "zh": "粘贴网页网址或分享链接，下载可读取的公开视频。打开网页就能用，无需安装。",
+        "en": "Paste a page URL or share link to download accessible public video in your browser. No installation needed."
       },
       "first_step": {
-        "zh": "粘贴网址或包含网址的分享文字，点击「下载视频」。手机 App 没有链接时，可按桌面助手的指引设置 Wi-Fi 代理。",
-        "en": "Paste a URL or share message and click Download. If the phone app has no share link, follow the desktop assistant’s Wi-Fi proxy instructions."
+        "zh": "粘贴网址或分享文字，点击「下载视频」。App 没有链接时，可查看手机保存办法。",
+        "en": "Paste the URL or share text and click Download. See the phone guide when an app has no link."
       },
       "workflow": {
-        "zh": "视频页链接优先在网页下载。只在 App 里播放的内容，可在同一 Wi-Fi 下尝试手机发现。",
-        "en": "Use web downloads for a video-page link. For playback confined to an app, try media discovery over the same Wi-Fi."
+        "zh": "App 能保存到相册就直接保存。需要原文件时，用创作者后台导出或向发布者索取。",
+        "en": "Save to Photos when the app provides that option. For the original file, export it from your creator dashboard or ask the publisher."
       },
       "related": {
         "title": {
@@ -336,7 +336,8 @@
         },
         "url": "https://shizhen-studio.congenialledge4.chatgpt.site/"
       },
-      "home_order": 25
+      "home_order": 25,
+      "image": "media/tools/video-downloader.jpg"
     }
   ],
   "works": [

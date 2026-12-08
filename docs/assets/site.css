@@ -224,6 +224,8 @@ p{margin-bottom:1rem}
 .catalog-item[data-product=photo-compress] .card-visual {background:#dfe7f4}
 .catalog-item[data-product=bamboo-cicada] .card-visual {background:#e9eacb}
 .catalog .contact-brief {margin-top:0;margin-bottom:1.3rem}
+.catalog .contact-brief > p {max-width:64ch;margin-block:0 .65rem}
+.catalog .contact-brief .wechat-line {margin-block-start:1rem}
 @media (min-width:850px) {
  .catalog .collection.mini-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
  .catalog .mini-grid .catalog-item {display:grid;grid-template-columns:36% minmax(0,1fr)}
@@ -240,6 +242,7 @@ p{margin-bottom:1rem}
 .home-mini > div:last-child {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .home-mini > div:last-child a {display:block;padding:.24rem .62rem;background:var(--bg);border:1px solid var(--line);border-radius:5px;text-decoration:none;font-size:.87rem}
 .home-mini > div:last-child a:hover {text-decoration:underline}
+#browser-tools + #web-products, #web-products + #mini {margin-block-start:clamp(2rem,5vw,4rem)}
 #browser-tools .collection {grid-template-columns:repeat(2,minmax(0,1fr))}
 #browser-tools .catalog-item {display:grid;grid-template-columns:36% minmax(0,1fr);border-top-width:1px}
 #browser-tools .card-visual {align-self:stretch;min-width:0;background:#e8eddb}

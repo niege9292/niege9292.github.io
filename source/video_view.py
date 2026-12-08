@@ -1,4 +1,4 @@
-"""Bilingual entry points for web downloads and phone media discovery."""
+"""Bilingual entry points for web downloads and phone saving options."""
 
 VIDEO_SITE = "https://shizhen-studio.congenialledge4.chatgpt.site/"
 
@@ -6,49 +6,40 @@ LABELS = {
     "zh": {
         "links": "有分享链接",
         "launch": "打开视频下载器",
-        "link_note": "粘贴网页网址、分享文字或视频文件链接，点击「下载视频」。网站可读取视频时，浏览器会开始保存。",
+        "link_note": "粘贴网页网址或分享文字，点击「下载视频」。网页直接使用，无需安装 Python 3。",
         "mobile": "App 里没有链接",
-        "download": "下载桌面助手",
-        "mobile_note": "手机和电脑连接同一 Wi-Fi。在手机设置助手提供的代理，然后打开 App 播放视频。找到的视频会显示在电脑上，可以尝试下载。",
-        "setup": "安装和接入",
-        "setup_note": "解压后按 README 启动。助手用 Python 运行，桌面 B 站 MP4 下载使用系统的 curl。手机发现与下载另需 mitmproxy 和 yt-dlp。HTTPS 视频需要手机信任本次会话证书，能否发现视 App 的设置而定。",
-        "refs": "相关工具",
-        "reference": "res-downloader 使用电脑代理和站点插件。Seal 与 YTDLnis 可处理 Android 分享出来的视频链接。",
+        "mobile_note": "先在 App 里找「保存到相册」。如果 App 允许录屏，可以用手机自带的功能保存播放画面。需要原文件时，从创作者后台导出或向发布者索取。",
+        "guide": "查看手机保存办法",
+        "setup": "开发者选项",
+        "setup_note": "旧版桌面助手为源码包，需 Python 3。可在下载器页面的「开发者选项」找到。",
     },
     "en": {
         "links": "Download from a link",
         "launch": "Open the video downloader",
-        "link_note": "Paste a page URL, share message, or video file link and click Download. Your browser starts saving the video when the site can read it. The downloader interface is in Chinese.",
+        "link_note": "Paste a page URL or share text and click Download. The web tool works without installing Python 3. Its interface is in Chinese.",
         "mobile": "When the app has no link",
-        "download": "Download the desktop assistant",
-        "mobile_note": "Connect the phone and computer to the same Wi-Fi. Configure the proxy shown in the assistant, then play the video in the app. Detected videos appear on the computer.",
-        "setup": "Install and connect",
-        "setup_note": "Extract the archive and follow the README. The assistant runs on Python and uses your system’s curl for Bilibili MP4 downloads. Phone media discovery and downloading need mitmproxy and yt-dlp. HTTPS media discovery depends on the app’s proxy and certificate settings.",
-        "refs": "Related tools",
-        "reference": "res-downloader uses a desktop proxy and site plugins. Seal and YTDLnis handle shared video links on Android.",
+        "mobile_note": "Look for Save to Photos in the app. If the app allows it, use your phone’s screen recorder. For the original file, export it from your creator dashboard or ask the publisher.",
+        "guide": "See ways to save on your phone",
+        "setup": "Developer options",
+        "setup_note": "The older desktop assistant is a source archive that requires Python 3. It’s available under Developer options on the downloader website.",
     },
 }
 
 
 def video_view(locale):
     text = LABELS[locale]
-    assets = "../../../assets/" if locale == "en" else "../../assets/"
     return f"""<div class="video-workspace">
 <section class="work-panel video-panel">
 <h2>{text['links']}</h2>
 <p>{text['link_note']}</p>
-<div class="actions"><a class="button primary" href="{VIDEO_SITE}" rel="noreferrer">{text['launch']}</a></div>
+<div class="actions"><a class="button primary" href="{VIDEO_SITE}">{text['launch']}</a></div>
 </section>
 <section class="work-panel video-guide">
 <h2>{text['mobile']}</h2>
 <p>{text['mobile_note']}</p>
-<p><a class="button" href="{assets}shizhen-desktop.zip" download>{text['download']}</a></p>
-<details><summary>{text['setup']}</summary><p>{text['setup_note']}</p></details>
+<p><a href="{VIDEO_SITE}#local-video">{text['guide']}</a></p>
+<details><summary>{text['setup']}</summary><p>{text['setup_note']}</p>
+<p><a href="{VIDEO_SITE}#developer">{text['setup']}</a> · <a href="https://res.putyy.com/">res-downloader</a> ·
+<a href="https://github.com/JunkFood02/Seal">Seal</a> · <a href="https://github.com/deniscerri/ytdlnis">YTDLnis</a></p></details>
 </section>
-</div>
-<section class="work-panel video-guide">
-<h2>{text['refs']}</h2>
-<p>{text['reference']}</p>
-<p><a href="https://res.putyy.com/">res-downloader</a> · <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> ·
-<a href="https://github.com/JunkFood02/Seal">Seal</a> · <a href="https://github.com/deniscerri/ytdlnis">YTDLnis</a></p>
-</section>"""
+</div>"""

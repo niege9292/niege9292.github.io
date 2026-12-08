@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>视频下载器 · Niege</title>
-<meta name="description" content="粘贴网页网址或分享链接，识别并下载公开可读取的视频。手机 App 没有链接时，可用桌面助手发现视频。">
+<meta name="description" content="粘贴网页网址或分享链接，下载可读取的公开视频。打开网页就能用，无需安装。">
 <link rel="canonical" href="https://niege9292.github.io/tools/video-file-saver/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="视频下载器 · Niege">
-<meta property="og:description" content="粘贴网页网址或分享链接，识别并下载公开可读取的视频。手机 App 没有链接时，可用桌面助手发现视频。">
+<meta property="og:description" content="粘贴网页网址或分享链接，下载可读取的公开视频。打开网页就能用，无需安装。">
 <meta property="og:url" content="https://niege9292.github.io/tools/video-file-saver/">
 <link rel="alternate" hreflang="x-default" href="https://niege9292.github.io/tools/video-file-saver/">
 <link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/video-file-saver/">
@@ -22,38 +22,34 @@
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="top"><div class="nav wrap">
-<a class="brand" href="../../"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
-<nav class="navlinks" aria-label="主导航"><a href="../../products/">产品与工具</a><a href="../../articles/">文章</a><a href="../../works/">设计与表情包</a><a href="../../lab/">实验室</a><a href="../../collaboration/">联系与合作</a><a href="../../about/">关于我</a></nav>
-<div class="controls"><a hreflang="en" lang="en" href="../../en/tools/video-file-saver/">EN</a>
+<a class="brand" href="../../" target="_blank" rel="noopener"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
+<nav class="navlinks" aria-label="主导航"><a href="../../products/" target="_blank" rel="noopener">产品与工具</a><a href="../../articles/" target="_blank" rel="noopener">文章</a><a href="../../works/" target="_blank" rel="noopener">设计与表情包</a><a href="../../lab/" target="_blank" rel="noopener">实验室</a><a href="../../collaboration/" target="_blank" rel="noopener">联系与合作</a><a href="../../about/" target="_blank" rel="noopener">关于我</a></nav>
+<div class="controls"><a hreflang="en" lang="en" href="../../en/tools/video-file-saver/" target="_blank" rel="noopener">EN</a>
 <button class="theme" id="theme" type="button" data-light="切换浅色模式" data-dark="切换深色模式" aria-label="切换深色模式">☾</button></div>
 </div></header>
 <main id="main" class="wrap tool-workspace">
-<header class="workspace-intro"><a href="../../products/#browser-tools">在线工具</a>
-<h1>视频下载器</h1><p>粘贴网页网址或分享链接，识别并下载公开可读取的视频。手机 App 没有链接时，可用桌面助手发现视频。</p></header>
+<header class="workspace-intro"><a href="../../products/#browser-tools" target="_blank" rel="noopener">在线工具</a>
+<h1>视频下载器</h1><p>粘贴网页网址或分享链接，下载可读取的公开视频。打开网页就能用，无需安装。</p></header>
 <div class="video-workspace">
 <section class="work-panel video-panel">
 <h2>有分享链接</h2>
-<p>粘贴网页网址、分享文字或视频文件链接，点击「下载视频」。网站可读取视频时，浏览器会开始保存。</p>
-<div class="actions"><a class="button primary" href="https://shizhen-studio.congenialledge4.chatgpt.site/" rel="noreferrer">打开视频下载器</a></div>
+<p>粘贴网页网址或分享文字，点击「下载视频」。网页直接使用，无需安装 Python 3。</p>
+<div class="actions"><a class="button primary" href="https://shizhen-studio.congenialledge4.chatgpt.site/" target="_blank" rel="noopener">打开视频下载器</a></div>
 </section>
 <section class="work-panel video-guide">
 <h2>App 里没有链接</h2>
-<p>手机和电脑连接同一 Wi-Fi。在手机设置助手提供的代理，然后打开 App 播放视频。找到的视频会显示在电脑上，可以尝试下载。</p>
-<p><a class="button" href="../../assets/shizhen-desktop.zip" download>下载桌面助手</a></p>
-<details><summary>安装和接入</summary><p>解压后按 README 启动。助手用 Python 运行，桌面 B 站 MP4 下载使用系统的 curl。手机发现与下载另需 mitmproxy 和 yt-dlp。HTTPS 视频需要手机信任本次会话证书，能否发现视 App 的设置而定。</p></details>
+<p>先在 App 里找「保存到相册」。如果 App 允许录屏，可以用手机自带的功能保存播放画面。需要原文件时，从创作者后台导出或向发布者索取。</p>
+<p><a href="https://shizhen-studio.congenialledge4.chatgpt.site/#local-video" target="_blank" rel="noopener">查看手机保存办法</a></p>
+<details><summary>开发者选项</summary><p>旧版桌面助手为源码包，需 Python 3。可在下载器页面的「开发者选项」找到。</p>
+<p><a href="https://shizhen-studio.congenialledge4.chatgpt.site/#developer" target="_blank" rel="noopener">开发者选项</a> · <a href="https://res.putyy.com/" target="_blank" rel="noopener">res-downloader</a> ·
+<a href="https://github.com/JunkFood02/Seal" target="_blank" rel="noopener">Seal</a> · <a href="https://github.com/deniscerri/ytdlnis" target="_blank" rel="noopener">YTDLnis</a></p></details>
 </section>
-</div>
-<section class="work-panel video-guide">
-<h2>相关工具</h2>
-<p>res-downloader 使用电脑代理和站点插件。Seal 与 YTDLnis 可处理 Android 分享出来的视频链接。</p>
-<p><a href="https://res.putyy.com/">res-downloader</a> · <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> ·
-<a href="https://github.com/JunkFood02/Seal">Seal</a> · <a href="https://github.com/deniscerri/ytdlnis">YTDLnis</a></p>
-</section></main>
+</div></main>
 <footer class="footer"><div class="wrap footer-inner">
-<div><strong>八步赶蝉 · Niege</strong><p><a href="../../about/">关于我</a><a href="../../collaboration/">联系与合作</a><a href="https://github.com/niege9292">GitHub</a></p></div>
+<div><strong>八步赶蝉 · Niege</strong><p><a href="../../about/" target="_blank" rel="noopener">关于我</a><a href="../../collaboration/" target="_blank" rel="noopener">联系与合作</a><a href="https://github.com/niege9292" target="_blank" rel="noopener">GitHub</a></p></div>
 <div class="footer-nav">
-<nav aria-label="常用工具" class="footer-tools"><a href="../../tools/quota-returned/">额度回来了 · Codex 额度重置提醒</a><a href="../../tools/url-to-qr/">URL 链接转二维码</a><a href="../../tools/image-compressor/">在线图片压缩</a><a href="../../tools/seal-generator/">在线印章生成器</a><a href="../../tools/video-file-saver/">视频下载器</a></nav>
-<nav aria-label="主题" class="footer-topics"><a href="../../tools/quota-returned/#codex">ChatGPT</a><a href="../../tools/quota-returned/#claude">Claude</a><a href="../../products/">产品</a><a href="../../works/#design">设计</a><a href="../../products/#mini">微信小程序</a><a href="../../articles/#wechat-follow">微信</a><a href="../../products/inkloom/">AI 写作</a><a href="../../works/#stickers">微信表情包</a><a href="../../articles/">文章</a><a href="https://www.cochrane.org/zh-hans/evidence" title="Cochrane">循证医学</a><a href="https://github.com/niege9292?tab=repositories">开源工具</a></nav>
+<nav aria-label="常用工具" class="footer-tools"><a href="../../tools/quota-returned/" target="_blank" rel="noopener">额度回来了 · Codex 额度重置提醒</a><a href="../../tools/url-to-qr/" target="_blank" rel="noopener">URL 链接转二维码</a><a href="../../tools/image-compressor/" target="_blank" rel="noopener">在线图片压缩</a><a href="../../tools/seal-generator/" target="_blank" rel="noopener">在线印章生成器</a><a href="../../tools/video-file-saver/">视频下载器</a></nav>
+<nav aria-label="主题" class="footer-topics"><a href="../../tools/quota-returned/#codex" target="_blank" rel="noopener">ChatGPT</a><a href="../../tools/quota-returned/#claude" target="_blank" rel="noopener">Claude</a><a href="../../products/" target="_blank" rel="noopener">产品</a><a href="../../works/#design" target="_blank" rel="noopener">设计</a><a href="../../products/#mini" target="_blank" rel="noopener">微信小程序</a><a href="../../articles/#wechat-follow" target="_blank" rel="noopener">微信</a><a href="../../products/inkloom/" target="_blank" rel="noopener">AI 写作</a><a href="../../works/#stickers" target="_blank" rel="noopener">微信表情包</a><a href="../../articles/" target="_blank" rel="noopener">文章</a><a href="https://www.cochrane.org/zh-hans/evidence" title="Cochrane" target="_blank" rel="noopener">循证医学</a><a href="https://github.com/niege9292?tab=repositories" target="_blank" rel="noopener">开源工具</a></nav>
 </div></div></footer>
 </body>
 </html>

@@ -2,9 +2,10 @@
 from argparse import ArgumentParser
 from datetime import date
 from html import escape
+from html.parser import HTMLParser
 import json
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urldefrag, urljoin, urlsplit
 from xml.etree.ElementTree import Element, SubElement, tostring
 from pathlib import Path
 from shutil import copytree
@@ -30,6 +31,37 @@ TEXT = json.loads((ROOT / "content" / "ui.json").read_text(encoding="utf-8"))
 CATALOG = json.loads((ROOT / "content" / "catalog.json").read_text(encoding="utf-8"))
 PAGES = ("products/", "articles/", "works/", "lab/", "collaboration/", "about/")
 NAV = tuple(zip(PAGES, ("products", "articles", "works", "lab", "collab", "about")))
+
+
+class PageLinks(HTMLParser):
+    def __init__(self, page, canonical):
+        super().__init__(convert_charrefs=False)
+        self.canonical = canonical
+        self.line_offsets = [0, *(match.end() for match in re.finditer("\n", page))]
+        self.inserts = []
+        self.feed(page)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        link = dict(attrs)
+        href = link.get("href")
+        if not href or href.startswith("#") or "target" in link or "download" in link:
+            return
+        destination = urljoin(self.canonical, href)
+        if urlsplit(destination).scheme not in ("https", "http") or urldefrag(destination).url == self.canonical:
+            return
+        line, column = self.getpos()
+        offset = self.line_offsets[line - 1] + column + len(self.get_starttag_text()) - 1
+        attributes = ' target="_blank"' if "rel" in link else ' target="_blank" rel="noopener"'
+        self.inserts.append((offset, attributes))
+
+
+def open_page_links(page, canonical):
+    for offset, attributes in reversed(PageLinks(page, canonical).inserts):
+        page = page[:offset] + attributes + page[offset:]
+    return page
 
 
 def page_path(locale, route):
@@ -79,7 +111,7 @@ def shell(locale, route, title, description, content, script="", styles=()):
     scripts = (script,) if isinstance(script, str) and script else script
     additional = "".join(f'<script defer src="{base}assets/{name}"></script>' for name in scripts)
     stylesheets = "".join(f'<link rel="stylesheet" href="{base}assets/{name}">' for name in styles)
-    return f"""<!doctype html>
+    page = f"""<!doctype html>
 <html lang="{t['lang']}">
 <head>
 <meta charset="utf-8">
@@ -118,6 +150,7 @@ def shell(locale, route, title, description, content, script="", styles=()):
 </body>
 </html>
 """
+    return open_page_links(page, canonical)
 
 
 def detail(locale, route, heading, description, body, script=""):
@@ -205,7 +238,7 @@ def articles_list(locale, articles, show_category=True):
 
 def biography(locale):
     ui = TEXT[locale]
-    paragraphs = "".join(f'<p>{escape(ui[field])}</p>' for field in ("bio_intro", "bio_history"))
+    paragraphs = "".join(f'<p>{escape(paragraph)}</p>' for paragraph in ui["about_body"])
     return f'<div class="bio-copy">{paragraphs}</div>'
 
 
@@ -249,7 +282,7 @@ def home_mini(locale, item, base):
     <div><h3><a href="{target}">{title}</a></h3><p>{label(item, 'description', locale)}</p>
     <details><summary>{ui['get_mini']}</summary>
     <a class="mini-qr" href="{asset}"><picture><source type="image/webp" srcset="{scan_image}"><img src="{asset}" alt="{title} · {ui['scan_home']}" loading="eager" width="459" height="459"></picture></a>
-    <p>{ui['mini_home_tip']}</p></details></div></article>"""
+    </details></div></article>"""
 
 
 def home(locale):
@@ -352,7 +385,8 @@ def collaboration(locale, preview_wechat):
     contact = preview_wechat or CATALOG["contact"]["wechat_id"]
     direct = contact_line(locale, contact)
     contact_note = f'<p class="muted">{ui["preview_contact"]}</p>' if preview_wechat else ""
-    body = f"""<section class="brief contact-brief"><h2>{ui['work_together']}</h2><p>{ui['brief']}</p>
+    paragraphs = "".join(f'<p>{escape(paragraph)}</p>' for paragraph in ui["contact_body"])
+    body = f"""<section class="contact-brief" aria-label="{ui['wechat_contact']}">{paragraphs}
 {direct}{contact_note}</section>
 <div class="services">{cards}</div>
 {follow(locale, "collaboration/")}"""
