@@ -131,6 +131,8 @@ def shell(locale, route, title, description, content, script="", styles=()):
     href = local_links(locale, route)
     base = href["up"]
     canonical = SITE_URL + "/" + page_path(locale, route)
+    brand = "Niege" if locale == "en" else "八步赶蝉 · Niege"
+    translation_opt_out = ' translate="no" class="notranslate"' if locale == "en" else ""
     navigation = "".join(
         f'<a href="{base + page_path(locale, target)}"{nav_current(route, target)}>{t[label]}</a>'
         for target, label in NAV
@@ -141,7 +143,7 @@ def shell(locale, route, title, description, content, script="", styles=()):
     additional = "".join(f'<script defer src="{base}assets/{name}"></script>' for name in scripts)
     stylesheets = "".join(f'<link rel="stylesheet" href="{base}assets/{name}">' for name in styles)
     page = f"""<!doctype html>
-<html lang="{t['lang']}">
+<html lang="{t['lang']}"{translation_opt_out}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -164,14 +166,14 @@ def shell(locale, route, title, description, content, script="", styles=()):
 <body>
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top"><div class="nav wrap">
-<a class="brand" href="{href['home']}"><span class="mark" aria-hidden="true">N</span>八步赶蝉 · Niege</a>
+<a class="brand notranslate" translate="no" href="{href['home']}"><span class="mark" aria-hidden="true">N</span>{brand}</a>
 <nav class="navlinks" aria-label="{t['nav_label']}">{navigation}</nav>
-<div class="controls"><a hreflang="{t['alt_lang']}" lang="{t['alt_lang']}" href="{href['switch']}">{t['switch']}</a>
+<div class="controls"><a hreflang="{t['alt_lang']}" lang="en" href="{href['switch']}">{t['switch']}</a>
 <button class="theme" id="theme" type="button" data-light="{t['light']}" data-dark="{t['dark']}" aria-label="{t['dark']}">☾</button></div>
 </div></header>
 {content}
 <footer class="footer"><div class="wrap footer-inner">
-<div><strong>八步赶蝉 · Niege</strong><p><a href="{base + page_path(locale, 'about/')}">{t['about']}</a><a href="{base + page_path(locale, 'collaboration/')}">{t['collab']}</a><a href="{GITHUB}">GitHub</a></p></div>
+<div><strong class="notranslate" translate="no">{brand}</strong><p><a href="{base + page_path(locale, 'about/')}">{t['about']}</a><a href="{base + page_path(locale, 'collaboration/')}">{t['collab']}</a><a href="{GITHUB}">GitHub</a></p></div>
 <div class="footer-nav">
 <nav aria-label="{t['footer_tools']}" class="footer-tools">{footer_links}</nav>
 <nav aria-label="{t['footer_topics']}" class="footer-topics">{footer_topics(locale, base)}</nav>
@@ -258,10 +260,10 @@ def articles_list(locale, articles, show_category=True):
         time = f'<time datetime="{escape(published)}">{escape(published)}</time>' if published else ""
         reviewed = item["reviewed_on"]
         review = f'<span>{ui["reviewed"]} <time datetime="{escape(reviewed)}">{escape(reviewed)}</time></span>' if reviewed else ""
-        title = escape(item["title_original"])
+        title = escape(item["title_en"] if locale == "en" else item["title_original"])
         date_markup = f"<span>{time}</span>" if time else ""
         rows.append(f"""<li><div class="row-meta">{category}{date_markup}{review}</div>
-<a lang="zh-CN" href="{escape(item['url'])}">{title}</a><span class="source-label">{ui['read_original']}</span></li>""")
+<a hreflang="zh-CN" href="{escape(item['url'])}">{title}</a><span class="source-label">{ui['read_original']}</span></li>""")
     return '<ul class="reading-list">' + "".join(rows) + "</ul>"
 
 
@@ -276,7 +278,7 @@ def contact_line(locale, value=None):
     value = value or CATALOG["contact"]["wechat_id"]
     if not value:
         return ""
-    return f"""<div class="wechat-line"><span>{ui['wechat_contact']} <strong class="mono">{escape(value)}</strong></span>
+    return f"""<div class="wechat-line"><span>{ui['wechat_contact']} <strong class="mono notranslate" translate="no">{escape(value)}</strong></span>
 <button type="button" class="button compact" data-copy-wechat="{escape(value)}" data-copied="{ui['copied_wechat']}">{ui['copy_wechat']}</button></div>"""
 
 
@@ -330,7 +332,7 @@ def home(locale):
     mini_cards = "".join(home_mini(locale, item, base) for item in groups["mini"])
     samples = "".join(f'<img src="{base}assets/{escape(item["image"])}" alt="" loading="lazy">' for item in designs[:3])
     content = f"""<main id="main" class="homepage">
-<header class="wrap personal-home"><div><h1>{ui['headline']}</h1><p>{ui['intro']}</p>
+<header class="wrap personal-home"><div><h1 class="notranslate" translate="no">{ui['headline']}</h1><p>{ui['intro']}</p>
 <div class="actions"><a class="button primary" href="#selected-projects">{ui['browse']}</a>
 <a class="button" href="collaboration/">{ui['work_together']}</a><a href="about/">{ui['bio_more']}</a></div></div>
 {contact_line(locale)}</header>
@@ -473,8 +475,6 @@ def item_detail(locale, item, group):
         if related:
             body += f'<p><a href="{escape(related["url"])}" rel="noreferrer">{label(related, "title", locale)}</a></p>'
         body += '</section>'
-    if locale == "en" and item["kind"] in {"mini", "stickers"}:
-        body += f'<p lang="zh-CN">{label(item, "title", "zh")}</p>'
     screenshot = item.get("screenshot")
     if screenshot:
         src = base + "assets/" + escape(screenshot)
@@ -587,6 +587,8 @@ def validate_catalog():
             if section == "articles":
                 if not url or urlsplit(url).hostname != "mp.weixin.qq.com" or url in article_urls or not item["title_original"].strip():
                     raise ValueError(f"Missing or duplicate original article: {identifier}")
+                if not item.get("title_en", "").strip():
+                    raise ValueError(f"Missing English article title: {identifier}")
                 article_urls.add(url)
             for field in ("published_on", "reviewed_on", "checked_at"):
                 if item.get(field):

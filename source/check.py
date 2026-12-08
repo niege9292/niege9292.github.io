@@ -5,7 +5,10 @@ from urllib.parse import urlsplit
 import re
 import sys
 
-from build import CATALOG, OUTPUT, page_path
+from build import CATALOG, HAN, OUTPUT, page_path
+
+HAN_TEXT = re.compile(HAN)
+VISIBLE_ATTRIBUTES = ("alt", "aria-label", "title", "placeholder", "content")
 
 
 class Page(HTMLParser):
@@ -16,6 +19,7 @@ class Page(HTMLParser):
         self.refs = []
         self.article_links = []
         self.lang = ""
+        self.raw_text = None
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
@@ -26,6 +30,11 @@ class Page(HTMLParser):
                     self.refs.append((candidate.split()[0], True))
         if tag == "html":
             self.lang = values.get("lang")
+        if tag in ("script", "style"):
+            self.raw_text = tag
+        if self.lang == "en":
+            for key in VISIBLE_ATTRIBUTES:
+                self.check_english(values.get(key) or "")
         if "id" in values:
             if values["id"] in self.ids:
                 raise ValueError(f"Duplicate HTML ID in {self.path.name}")
@@ -39,6 +48,18 @@ class Page(HTMLParser):
                     self.article_links.append(link)
                 asset = tag in {"img", "script"} or values.get("rel") in {"stylesheet", "icon"}
                 self.refs.append((link, asset))
+
+    def handle_endtag(self, tag):
+        if tag == self.raw_text:
+            self.raw_text = None
+
+    def handle_data(self, text):
+        if self.lang == "en" and not self.raw_text:
+            self.check_english(text)
+
+    def check_english(self, text):
+        if HAN_TEXT.search(text):
+            raise ValueError(f"Untranslated text on English page {self.path}: {text.strip()[:80]}")
 
 
 def check_site(output):

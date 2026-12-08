@@ -93,7 +93,10 @@ def make_record(event, now):
     if not at or at > now + timedelta(minutes=5):
         return None
     planned = event["stage"] != "completed" or post.get("role") == "announce"
-    en = (event.get("i18n") or {}).get("en") or {}
+    en = {
+        key: value for key, value in ((event.get("i18n") or {}).get("en") or {}).items()
+        if isinstance(value, str) and not re.search(r"[\u3400-\u9fff]", value)
+    }
     scope_zh = clean_text(event.get("scope")) or "适用套餐见公告"
     scope_en = clean_text(en.get("scope")) or "See announcement for eligible plans"
     scope = {"所有付费用户": "paid", "所有用户": "all"}.get(scope_zh, "selected")
