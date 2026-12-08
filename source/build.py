@@ -25,7 +25,7 @@ OUTPUT = ROOT / "docs"
 SITE_URL = os.environ.get("NIEGE_SITE_URL", "https://niege9292.github.io").rstrip("/")
 SITE_HOSTS = {urlsplit(site).netloc for site in (SITE_URL, VIDEO_SITE)}
 GITHUB = "https://github.com/niege9292"
-DATE = '<time datetime="2026-12-04">2026-12-04</time>'
+SITE_UPDATE_DATE = "2026-12-08"
 HOME = ""
 
 TEXT = json.loads((ROOT / "content" / "ui.json").read_text(encoding="utf-8"))
@@ -432,10 +432,13 @@ def about(locale):
     ui = TEXT[locale]
     base = local_links(locale, "about/")["up"]
     products_link = base + page_path(locale, "products/")
+    articles_link = base + page_path(locale, "articles/")
     body = f"""{biography(locale)}<p class="actions"><a class="button primary" href="{products_link}">{ui['about_products']}</a></p><div class="brief">{contact_line(locale)}
 <a href="{GITHUB}">GitHub / niege9292</a></div>
 <section class="group" id="updates"><h2>{ui["updates"]}</h2><article class="entry">
-{DATE}<h3>{ui["update_title"]}</h3><p>{ui["update_desc"]}</p></article></section>"""
+<time datetime="{SITE_UPDATE_DATE}">{SITE_UPDATE_DATE}</time>
+<h3>{ui["update_title"]}</h3><p>{ui["update_desc"]}</p>
+<a href="{articles_link}">{ui["all_articles"]}</a></article></section>"""
     return heading(locale, "about/", ui["about"], ui["about_lead"], body, "contact.js")
 
 
