@@ -493,12 +493,13 @@
           },
           "context": {
             "zh": "这是针对额度多扣发放的补偿，需到 Claude 的「设置 → 用量」手动领取。领取截止到北京时间 12 月 11 日 06:00。Claude Code 共用恢复后的账户额度。",
-            "en": "This compensates for excess usage charges. Redeem it in Claude under Settings → Usage by December 10 at 22:00 UTC. Claude Code uses the same account limits."
+            "en": "This compensates for usage that counted against limits more than intended. Redeem it in Claude under Settings → Usage by December 10 at 22:00 UTC. Claude Code uses the same account limits."
           },
           "scope": {
             "zh": "Pro、Max、Ultra 和 Team",
             "en": "Pro, Max, Ultra, and Team"
-          }
+          },
+          "quote": "We recently fixed a few small issues that used more limits than intended"
         }
       },
       {
