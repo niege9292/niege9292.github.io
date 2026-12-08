@@ -1,0 +1,330 @@
+{
+  "speed": {
+    "generatedAt": "2026-12-08T05:00:53Z",
+    "models": [
+      {
+        "model": "gpt-6.2-astra",
+        "tps": 34,
+        "latest": {
+          "tps": 34.2,
+          "firstWait": 2.76
+        },
+        "lastStatus": "ok"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "tps": 37.3,
+        "latest": {
+          "tps": 37.1,
+          "firstWait": 1.77
+        },
+        "lastStatus": "ok"
+      },
+      {
+        "model": "gpt-6.1-terra",
+        "tps": 39.3,
+        "latest": {
+          "tps": 36.5,
+          "firstWait": 2.59
+        },
+        "lastStatus": "ok"
+      },
+      {
+        "model": "gpt-6-luna",
+        "tps": 40.2,
+        "latest": {
+          "tps": 34,
+          "firstWait": 3.27
+        },
+        "lastStatus": "ok"
+      },
+      {
+        "model": "gemini-4-carbon",
+        "tps": 46.9,
+        "latest": {
+          "tps": 43,
+          "firstWait": 5.25
+        },
+        "lastStatus": "ok"
+      },
+      {
+        "model": "gemini-4-neon",
+        "tps": 32.3,
+        "latest": {
+          "tps": 29.1,
+          "firstWait": 10.14
+        },
+        "lastStatus": "ok"
+      },
+      {
+        "model": "gemini-4-hydrogen",
+        "tps": 72.8,
+        "latest": {
+          "tps": 65,
+          "firstWait": 2.9
+        },
+        "lastStatus": "ok"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "tps": 87.5,
+        "latest": {
+          "tps": 87.5,
+          "firstWait": 3.37
+        },
+        "lastStatus": "failed"
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "tps": 109.3,
+        "latest": {
+          "tps": 109.3,
+          "firstWait": 1.01
+        },
+        "lastStatus": "failed"
+      }
+    ]
+  },
+  "changes": [
+    {
+      "tool": "codex",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-04",
+      "originalTitle": "Codex CLI Release: 0.174.0",
+      "title": "Codex CLI 0.174.0: Cloud session support",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#github-release-468588976"
+    },
+    {
+      "tool": "codex",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-02",
+      "originalTitle": "Codex CLI Release: 0.173.0",
+      "title": "Codex CLI 0.173.0 released",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#github-release-465721177"
+    },
+    {
+      "tool": "codex",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-02",
+      "originalTitle": "Retiring GPT-5.6 Sol and Terra in Codex",
+      "title": "Codex Retires GPT-5.6 Sol and Terra",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#codex-2026-12-02-gpt-56-retirement"
+    },
+    {
+      "tool": "codex",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-24",
+      "originalTitle": "Codex CLI Release: 0.172.0",
+      "title": "Codex CLI 0.172.0: link jumping and argument completion",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#github-release-456141969"
+    },
+    {
+      "tool": "codex",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-23",
+      "originalTitle": "Codex app",
+      "title": "Codex app: CSV table preview and editor memory",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#codex-2026-11-23-app"
+    },
+    {
+      "tool": "codex",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-20",
+      "originalTitle": "Codex CLI Release: 0.171.0",
+      "title": "Codex CLI 0.171.0: New models and TUI workspace enabled by default",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#github-release-452122665"
+    },
+    {
+      "tool": "codex",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-19",
+      "originalTitle": "Codex app",
+      "title": "Codex app can browse ZIP files in the file viewer",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#codex-2026-11-19-app"
+    },
+    {
+      "tool": "codex",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-18",
+      "originalTitle": "Codex CLI Release: 0.170.0",
+      "title": "Codex CLI 0.170.0: Adds real-time voice calling",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#github-release-449494076"
+    },
+    {
+      "tool": "codex",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-18",
+      "originalTitle": "ChatGPT for iOS",
+      "title": "Codex iOS Mobile Update",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#codex-2026-11-18-mobile"
+    },
+    {
+      "tool": "codex",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-17",
+      "originalTitle": "GPT-6.2 Astra and GPT-6.2 Sol in Work and Codex",
+      "title": "Codex Launches GPT-6.2 Astra and Sol",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#codex-gpt-62-astra"
+    },
+    {
+      "tool": "claude-code",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-08",
+      "originalTitle": "v2.1.339",
+      "title": "Claude Code v2.1.339: Haiku 5.5 now available",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+    },
+    {
+      "tool": "claude-code",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-05",
+      "originalTitle": "v2.1.337",
+      "title": "Claude Code v2.1.337: Plugin installation and numerous fixes",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+    },
+    {
+      "tool": "claude-code",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-04",
+      "originalTitle": "v2.1.336",
+      "title": "Claude Code v2.1.336: Enterprise Console and Multiple Fixes",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+    },
+    {
+      "tool": "claude-code",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-03",
+      "originalTitle": "v2.1.335",
+      "title": "Claude Code v2.1.335 adds remote MCP and click-to-view files",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+    },
+    {
+      "tool": "claude-code",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-02",
+      "originalTitle": "v2.1.334",
+      "title": "Claude Code v2.1.334: Model list search and multiple fixes",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+    },
+    {
+      "tool": "claude-code",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-01",
+      "originalTitle": "v2.1.333",
+      "title": "Claude Code v2.1.333 fixes multiple hangs",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+    },
+    {
+      "tool": "claude-code",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-25",
+      "originalTitle": "v2.1.332",
+      "title": "Claude Code v2.1.332 released",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332"
+    },
+    {
+      "tool": "claude-code",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-24",
+      "originalTitle": "v2.1.331",
+      "title": "Claude Code v2.1.331 fixes and improvements",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331"
+    },
+    {
+      "tool": "claude-code",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-21",
+      "originalTitle": "v2.1.330",
+      "title": "Claude Code v2.1.330 fixes a large batch of issues",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330"
+    },
+    {
+      "tool": "claude-code",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-20",
+      "originalTitle": "v2.1.329",
+      "title": "Claude Code v2.1.329 maintenance update",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.329"
+    },
+    {
+      "tool": "antigravity",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-08",
+      "originalTitle": "Antigravity App 2.39.0 · Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions",
+      "title": "Antigravity 2.39.0 supports conversation forking and personal keys",
+      "sourceUrl": "https://antigravity.google/releases?tab=hub&version=2.39.0"
+    },
+    {
+      "tool": "antigravity",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-12-03",
+      "originalTitle": "Antigravity App 2.38.0 · Continuing automations, account privacy toggle, and context quota indicator",
+      "title": "Antigravity 2.38: Automation continuation and privacy toggles",
+      "sourceUrl": "https://antigravity.google/releases?tab=hub&version=2.38.0"
+    },
+    {
+      "tool": "antigravity",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-30",
+      "originalTitle": "Antigravity App 2.37.0 · Model selector upgrade prompts and drag-in links and conversations",
+      "title": "Antigravity 2.37.0: Model selector and drag-and-drop updates",
+      "sourceUrl": "https://antigravity.google/releases?tab=hub&version=2.37.0"
+    },
+    {
+      "tool": "antigravity",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-27",
+      "originalTitle": "Antigravity App 2.36.0 · Floating composer in maximized panels, Auto mode edits, and voice context",
+      "title": "Antigravity 2.36.0: Floating input and Auto expansion",
+      "sourceUrl": "https://antigravity.google/releases?tab=hub&version=2.36.0"
+    },
+    {
+      "tool": "antigravity",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-25",
+      "originalTitle": "Antigravity App 2.35.2 · Switch models while a turn is running",
+      "title": "Antigravity: switch models mid-turn",
+      "sourceUrl": "https://antigravity.google/releases?tab=hub&version=2.35.2"
+    },
+    {
+      "tool": "antigravity",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-24",
+      "originalTitle": "Antigravity CLI 1.5.16 · Live step checklist, `-r` resume alias, `~/.agents/skills` discovery, and Auto mode updates",
+      "title": "Antigravity CLI 1.5.16: live step checklist and resume alias",
+      "sourceUrl": "https://antigravity.google/releases?tab=cli&version=1.5.16"
+    },
+    {
+      "tool": "antigravity",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-24",
+      "originalTitle": "Antigravity App 2.35.1 · Resume conversations after restart, auto-opening plugin panels, and compressed diagnostic uploads",
+      "title": "Antigravity 2.35.1: restore conversations after restart",
+      "sourceUrl": "https://antigravity.google/releases?tab=hub&version=2.35.1"
+    },
+    {
+      "tool": "antigravity",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-23",
+      "originalTitle": "Antigravity App 2.35.0 · Unlimited conversation history, Conversation Management API, and HTML artifact search",
+      "title": "Antigravity 2.35.0: unlimited conversation history",
+      "sourceUrl": "https://antigravity.google/releases?tab=hub&version=2.35.0"
+    },
+    {
+      "tool": "antigravity",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-23",
+      "originalTitle": "Antigravity CLI 1.5.15 · Auto-compaction threshold controls, Remote Control UI refinements, and ACP session fixes",
+      "title": "Antigravity CLI 1.5.15 released",
+      "sourceUrl": "https://antigravity.google/releases?tab=cli&version=1.5.15"
+    },
+    {
+      "tool": "antigravity",
+      "credibility": "official_confirmed",
+      "displayDate": "2026-11-21",
+      "originalTitle": "Antigravity CLI 1.5.14 · Live thinking stream, swarm board overview, remote plan mode, and Orchestrator model controls",
+      "title": "Antigravity CLI 1.5.14: live thinking and security fixes",
+      "sourceUrl": "https://antigravity.google/releases?tab=cli&version=1.5.14"
+    }
+  ]
+}

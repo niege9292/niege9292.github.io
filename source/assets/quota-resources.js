@@ -2,7 +2,8 @@
   const en = document.documentElement.lang === "en";
   const t = (zh, english) => en ? english : zh;
   const score = (value) => Number.isFinite(value) ? value.toFixed(1) : "—";
-  const upstream = "https://airesetalert.com";
+  const snapshot = new URL("quota-resources.json", document.currentScript.src);
+  let snapshotRequest;
   const providers = {codex:"codex", claude:"claude-code", gemini:"antigravity"};
   const dateFormat = new Intl.DateTimeFormat(en ? "en-GB" : "zh-CN", {
     dateStyle:"medium", timeStyle:"short", timeZone:en ? "UTC" : "Asia/Shanghai",
@@ -13,18 +14,17 @@
     return node;
   };
 
-  async function request(path) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 9000);
-    try {
-      const response = await fetch(upstream + path, {
-        signal:controller.signal, credentials:"omit", referrerPolicy:"no-referrer",
+  function request(section) {
+    if (!snapshotRequest) {
+      snapshotRequest = fetch(snapshot, { signal:AbortSignal.timeout(9000) }).then(response => {
+        if (!response.ok) throw new Error();
+        return response.json();
+      }).catch(error => {
+        snapshotRequest = null;
+        throw error;
       });
-      if (!response.ok) throw new Error();
-      return await response.json();
-    } finally {
-      clearTimeout(timeout);
     }
+    return snapshotRequest.then(data => data[section]);
   }
 
   function bind(id, path, render) {
@@ -44,7 +44,7 @@
         populate();
       } catch {
         data = null;
-        status.textContent = t("暂时无法读取。可以从下方打开来源。","Data unavailable. Use the source link below.");
+        status.textContent = t("暂时无法读取本站快照。","The site snapshot is currently unavailable.");
       } finally {
         loading = false;
       }
@@ -64,7 +64,7 @@
     observer.observe(area);
   }
 
-  bind("speed","/api/speed?tool=all",(area,data) => {
+  bind("speed","speed",(area,data) => {
     const sort = area.querySelector("select").value;
     const metrics = {
       latest:model => -(model.lastStatus === "ok" ? model.latest?.tps ?? -1 : -1),
@@ -96,7 +96,7 @@
     return null;
   }
 
-  bind("changes","/api/changelog-events?lang=" + (en ? "en" : "zh"),(area,data) => {
+  bind("changes","changes",(area,data) => {
     const provider = providers[area.querySelector("select").value];
     const rows = data.filter(item => item.tool === provider && item.credibility === "official_confirmed")
       .map(item => ({item,link:official(item.sourceUrl)})).filter(record => record.link).slice(0,10);
@@ -107,6 +107,7 @@
       const source = element("a",String(item.originalTitle || item.title || t("查看发布说明","View release")).slice(0,150));
       source.href = link.href;
       source.rel = "noreferrer";
+      source.target = "_blank";
       row.append(date,source);
       return row;
     }));

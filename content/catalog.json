@@ -233,8 +233,8 @@
       "status": "available",
       "app": "quota",
       "first_step": {
-        "zh": "选择平台查看最近公告及历史记录。保持页面打开可接收新动态提醒，或展开个人用量，导入日志查看日、周、月统计。",
-        "en": "Pick a platform to see its latest announcement and history. Enable alerts while the page is open or import logs for daily, weekly and monthly token totals."
+        "zh": "选择平台，直接查看本轮公告摘要、事件背景和历史记录。本站更新收录后可在打开的页面收到提醒，也可导入日志查看个人用量。",
+        "en": "Pick a platform to see its latest announcement summary, context, and history. Enable alerts for new entries published here or import logs to review your own usage."
       },
       "image": "media/tools/quota-returned.jpg",
       "image_en": "media/tools/quota-returned-en.jpg",
@@ -322,12 +322,12 @@
         "en": "Paste a page URL or share link to download accessible public video in your browser. No installation needed."
       },
       "first_step": {
-        "zh": "粘贴网址或分享文字，点击「下载视频」。App 没有链接时，可查看手机保存办法。",
-        "en": "Paste the URL or share text and click Download. See the phone guide when an app has no link."
+        "zh": "粘贴网址或分享文字，点击「下载视频」。App 没有链接时，可按手机接入指南用开源桌面工具发现视频。",
+        "en": "Paste the URL or share text and click Download. Use the phone setup guide for open-source desktop media discovery when an app has no link."
       },
       "workflow": {
-        "zh": "App 能保存到相册就直接保存。需要原文件时，用创作者后台导出或向发布者索取。",
-        "en": "Save to Photos when the app provides that option. For the original file, export it from your creator dashboard or ask the publisher."
+        "zh": "网页处理可读取的链接。遇到 B 站网页访问失败，可转到 Bili23-Downloader。手机 App 无分享链接时，可尝试 res-downloader。",
+        "en": "Use the web tool for accessible links. Try Bili23-Downloader for Bilibili or res-downloader for media discovery in phone apps without share links."
       },
       "related": {
         "title": {

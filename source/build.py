@@ -396,11 +396,8 @@ def collaboration(locale, preview_wechat):
 def about(locale):
     ui = TEXT[locale]
     base = local_links(locale, "about/")["up"]
-    demos = (("tools/image-compressor/", "试试图片压缩", "Try image compression"),
-             ("tools/url-to-qr/", "试试链接转二维码", "Try the QR generator"))
-    actions = "".join(f'<a href="{base + page_path(locale, route)}">{en if locale == "en" else zh}</a>'
-                      for route, zh, en in demos)
-    body = f"""{biography(locale)}<p class="actions">{actions}</p><div class="brief">{contact_line(locale)}
+    products_link = base + page_path(locale, "products/")
+    body = f"""{biography(locale)}<p class="actions"><a class="button primary" href="{products_link}">{ui['about_products']}</a></p><div class="brief">{contact_line(locale)}
 <a href="{GITHUB}">GitHub / niege9292</a></div>
 <section class="group" id="updates"><h2>{ui["updates"]}</h2><article class="entry">
 {DATE}<h3>{ui["update_title"]}</h3><p>{ui["update_desc"]}</p></article></section>"""
@@ -605,6 +602,7 @@ def write_site(output, preview_wechat):
     with TemporaryDirectory(prefix="niege-build-") as temp:
         stage = Path(temp)
         copytree(ROOT / "source" / "assets", stage / "assets")
+        (stage / "assets" / "quota-events.json").write_bytes((ROOT / "content" / "quota-events.json").read_bytes())
         (stage / ".nojekyll").touch()
         sitemap = Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
         for locale in TEXT:

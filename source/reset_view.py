@@ -7,11 +7,6 @@ from pathlib import Path
 PROVIDERS = {"codex": "Codex", "claude": "Claude Code", "gemini": "Gemini · Antigravity"}
 KINDS = {"reset": ("额度重置", "Quota reset"), "credit": ("重置卡发放", "Reset credits issued"), "policy": ("额度规则更新", "Limit policy update"), "update": ("额度动态", "Quota update")}
 SCOPES = {"paid": ("付费用户", "Paid accounts"), "all": ("所有用户", "All users"), "selected": ("适用套餐见公告", "See announcement for eligible plans")}
-NOTES = {
-    "2128395632465576043": ("Codex 团队确认，本轮重置已完成。", "The Codex team confirmed completion of this reset."),
-    "2120275296637321476": ("符合条件的订阅用户可在 Claude 的用量设置中查看补偿重置。", "Eligible subscribers can check their Claude usage settings for a compensatory reset."),
-    "2129336314948681895": ("Antigravity 达到 500 万周活跃用户后，团队宣布为用户重置 Gemini 额度。", "The Antigravity team announced a Gemini quota reset after reaching five million weekly active users."),
-}
 
 
 def dataset():
@@ -27,7 +22,6 @@ def quota_resources(en):
     def tr(zh, english):
         return english if en else zh
 
-    origin = "https://airesetalert.com" + ("/en" if en else "")
     topics = [
         ("speed", tr("模型速度", "Model Speed")),
         ("changes", tr("更新记录", "Release Notes")),
@@ -54,27 +48,25 @@ def quota_resources(en):
     return f"""<div class="quota-resources">
     <section id="quota-speed" class="quota-resource">
     <h2>{topics[0][1]}</h2>
-    <p>{tr("比较最近一轮吞吐量、首字时间和 24 小时中位数，数据来自 AI 哨兵。","Compare latest throughput and latency against a 24-hour median. Measurements by AI Reset Alert.")}</p>
+    <p>{tr("对比收录时的吞吐量、首字时间和 24 小时中位数。","Compare the recorded throughput and latency against a 24-hour median.")}</p>
     <div class="actions"><label for="quota-speed-sort">{tr("排序","Sort")}</label>
     <select id="quota-speed-sort"><option value="latest">{tr("最新速度","Latest speed")}</option><option value="median">{tr("24 小时中位数","24h median")}</option><option value="latency">{tr("首字时间","First-token latency")}</option></select></div>
     <p id="quota-speed-status" role="status"></p>
     <div class="quota-data"><table><thead><tr><th>{tr("模型","Model")}</th><th>tok/s</th><th>{tr("首字（秒）","First token (s)")}</th><th>{tr("24h 中位数","24h median")}</th></tr></thead><tbody id="quota-speed-rows"></tbody></table></div>
-    <a href="{origin}/speed/" rel="noreferrer">{tr("完整数据与测速方法","Full results and methodology")}</a></section>
+    </section>
     <section id="quota-changes" class="quota-resource">
-    <h2>{topics[1][1]}</h2><p>{tr("按平台查看官方版本更新，索引来自 AI 哨兵。","Browse official releases by provider, indexed by AI Reset Alert.")}</p>
+    <h2>{topics[1][1]}</h2><p>{tr("按平台查看近期收录的官方版本更新。","Browse recent official releases by provider.")}</p>
     <label for="quota-release-filter">{tr("平台","Provider")}</label>
     <select id="quota-release-filter">{options}</select>
     <p id="quota-release-status" role="status"></p><ul class="quota-releases" id="quota-release-rows"></ul>
-    <a href="{origin}/changelog/" rel="noreferrer">{tr("完整更新记录","Full release history")}</a></section>
+    </section>
     <section id="quota-guide" class="quota-resource">
     <h2>{topics[2][1]}</h2><dl>{faq}</dl>
-    <div class="actions"><a href="https://airesetalert.com/guide/" rel="noreferrer">{tr("更多指南 · AI 哨兵","More guides from AI Reset Alert (Chinese)")}</a>
-    <a href="https://status.openai.com/" rel="noreferrer">OpenAI Status</a><a href="https://status.claude.com/" rel="noreferrer">Claude Status</a></div></section>
+    </section>
     <section id="quota-alerts" class="quota-resource">
     <h2>{topics[3][1]}</h2>
-    <p>{tr("在页面开启浏览器提醒。关页后仍想接收更新，可通过 AI 哨兵订阅邮件或 Telegram。","Turn on alerts while this page is open. For email or Telegram alerts after closing it, subscribe through AI Reset Alert.")}</p>
-    <div class="actions"><a class="button primary compact" href="#reset-dashboard">{tr("本页浏览器提醒","In-tab browser alerts")}</a>
-    <a class="button compact" href="{origin}/subscribe/" rel="noreferrer">{tr("邮件与 Telegram 订阅","Email & Telegram subscriptions")}</a></div></section>
+    <p>{tr("保持本页打开，本站收录新的额度动态时可收到浏览器提醒。","Keep this tab open for browser alerts when this site publishes new quota events.")}</p>
+    <div class="actions"><a class="button primary compact" href="#reset-dashboard">{tr("本页浏览器提醒","In-tab browser alerts")}</a></div></section>
     </div>""", nav
 
 
@@ -93,19 +85,23 @@ def reset_view(locale):
     for key, name in PROVIDERS.items():
         events = data["providers"][key]
         top = events[0]
-        source = escape(top["source"])
         title = KINDS[top["kind"]][en]
-        scope = SCOPES[top["scope"]][en]
-        note = NOTES.get(top["source"].split("/")[-1])
-        description = f'<p class="reset-note">{note[en]}</p>' if note else ""
-        rows = "".join(f'<li>{stamp(e)}<strong>{KINDS[e["kind"]][en]}</strong><span>{SCOPES[e["scope"]][en]}</span><a href="{escape(e["source"])}" rel="noreferrer">{tr("公告", "Source")}</a></li>' for e in events)
+        details = top.get("details", {})
+        scope = details.get("scope", {}).get(locale) or SCOPES[top["scope"]][en]
+        announcement = escape(details.get("announcement", {}).get(locale, ""))
+        context = escape(details.get("context", {}).get(locale, ""))
+        quote = escape(details.get("quote", ""))
+        rows = "".join(f'<li>{stamp(e)}<strong>{KINDS[e["kind"]][en]}</strong><span>{SCOPES[e["scope"]][en]}</span><a href="{escape(e["source"])}" rel="noreferrer">{tr("公告", "Source")}</a></li>' for e in events[:6])
         panels.append(f"""<section id="{key}" class="reset-provider" aria-label="{name}">
 <div class="reset-feature"><div class="reset-label">{tr("最近收录", "Latest on record")} · {name}</div>
-<h2>{title} <span class="reset-age"></span></h2><p class="reset-date">{stamp(top)} · {scope}</p>{description}
-<details class="reset-detail"><summary>{tr("本轮重置详情","Reset details")}</summary>
-<p class="reset-detail-copy">{note[en] if note else tr("打开原始公告查看本轮细节。","Open the linked announcement for details.")}</p><ul class="reset-milestones" hidden></ul></details>
-<div class="actions"><a class="button primary compact" href="{source}" rel="noreferrer">{tr("阅读原始公告","Read announcement")}</a>
-<a href="{escape(top["detail"])}" rel="noreferrer">{tr("查看事件背景","Event context")}</a></div></div>
+<h2><span data-reset-kind>{title}</span> <span class="reset-age"></span></h2><p class="reset-date">{stamp(top)} · {escape(scope)}</p>
+<div class="reset-detail">
+<h3>{tr("本轮重置详情","Reset details")}</h3>
+<p class="reset-detail-copy"><strong>{tr("公告摘要","Announcement summary")}</strong> <span data-reset-announcement>{announcement}</span></p>
+<blockquote lang="en" data-reset-quote{"" if quote else " hidden"}>{quote}</blockquote>
+<p class="reset-detail-copy"><strong>{tr("事件背景","Context")}</strong> <span data-reset-context>{context}</span></p>
+<a data-reset-source href="{escape(top["source"])}" rel="noreferrer" target="_blank">{tr("核对官方原帖","Verify the official post")}</a>
+</div></div>
 <h2 class="reset-history-title">{tr("历史记录","Event history")} <small>{len(events)}</small></h2>
 <ul class="reset-list">{rows}</ul></section>""")
     return f"""<nav class="quota-nav"><a href="#reset-dashboard">{tr("额度动态","Reset events")}</a>{resource_links}</nav>
@@ -113,4 +109,4 @@ def reset_view(locale):
 <div class="reset-tabs" aria-label="{tr('选择平台','Choose a platform')}">{nav}</div>
 <div class="reset-meta"><span id="reset-checked">{tr('北京时间 · 收录至','UTC · Sources checked')} {escape(data['checked_on'])}</span>
 <div class="reset-actions"><button id="reset-refresh" class="button compact" type="button">{tr('刷新动态','Refresh')}</button><button id="reset-watch" class="button compact" type="button">{tr('开启本页提醒','Notify while open')}</button></div></div><p id="reset-status" role="status"></p>{''.join(panels)}
-<p class="reset-credit">{tr('动态索引来自 AI 哨兵。每条记录均链接到公告，个人账户剩余额度请在平台内查看。','Events are indexed from AI Reset Alert and linked to announcements. Check your account on the platform for individual balances.')} <a href="https://airesetalert.com/">{tr('来源索引','Source index')}</a></p></div>{resources}"""
+<p class="reset-credit">{tr('本站整理公开公告。个人账户剩余额度以产品内显示为准。','This site summarizes public announcements. Check your account for your individual balance.')}</p></div>{resources}"""

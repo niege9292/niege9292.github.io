@@ -48,7 +48,7 @@
     ],
     "hero": "Niege · 个人作品集与博客",
     "headline": "八步赶蝉 · Niege",
-    "intro": "野生开发者一个，沉迷 Vibe coding 无法自拔，这里收纳一些做过的网站、小程序、小游戏、表情包等产品，也放少量公众号历史文章。",
+    "intro": "野生开发，Vibe coding 重度患者，这里收纳部分业余搞的可展示的网站工具、微信小程序/小游戏等产品，以及少量历史文章。",
     "products": "产品与工具",
     "articles": "文章",
     "works": "设计与表情包",
@@ -58,7 +58,7 @@
     "browse": "试用产品",
     "work_together": "联系与合作",
     "nav_label": "主导航",
-    "product_intro": "在线工具打开即用，创作应用适合做一项需要多步完成的创作，微信小程序请在微信中扫码打开。",
+    "product_intro": "在线工具/网站打开即用，创作应用主要面向网文作者、短剧、贴图号作者，微信小程序扫码可用。",
     "web": "创作应用",
     "mini": "微信小程序",
     "stickers": "微信表情包",
@@ -94,7 +94,7 @@
     "updates": "网站更新",
     "homepage_checked": "已核对公开首页，国内访问待测",
     "headline_end": "也记录实践",
-    "browser_tools": "在线工具",
+    "browser_tools": "在线工具/网站",
     "try_product": "立即使用",
     "get_mini": "微信扫码使用",
     "first_step": "从这里开始",
@@ -116,7 +116,7 @@
     "creator_language": "应用界面为中文",
     "local_creator": "浏览器版",
     "github_projects": "开源代码",
-    "about_lead": "我微信叫Niege，公众号「八步赶蝉」，字面意思是八步之内追上飞行的蝉，形容轻功了得、没有瘫痪。",
+    "about_lead": "微信名 niege，公众号「八步赶蝉」，字面意思是八步之内追上飞行的蝉，形容轻功了得、没有瘫痪。",
     "footer_topics": "主题",
     "topic_products": "产品",
     "topic_design": "设计",
@@ -125,15 +125,16 @@
     "topic_ai_writing": "AI 写作",
     "topic_source": "开源工具",
     "about_body": [
-      "我在字节跳动、轻芒、BOSS直聘干了5年，来到深圳后为中信银行干了6年，作为一个一砖头掉下来能砸到8个的野生开发者，我沉迷Codex、Claude无法自拔。",
-      "关注AI产品与工作流，关注美股、比特币、出海业务。",
-      "为避免记忆混乱、找东西时找不到，我将部分做过的网站、小程序等产品收纳在这里，也有些历史文章，可能不定时更新，如果能对100人有用，那就暗爽一会。",
-      "有业务欢迎找我，不欢迎脑袋被门夹过的。"
+      "这人在字节跳动、轻芒、BOSS直聘干了5年，来深圳后为中信银行干了6年，作为一个一砖头掉下能砸到8个的野生开发之一，niege 沉迷 Codex、Claude 无法自拔，常为额度没用完睡不着觉。",
+      "他关注AI产品与工作流，关注美股、比特币、出海业务。",
+      "为避免记忆混乱、找东西丢三落四，这人将部分可展示的业余整的网站、小程序等产品们收纳于此，也有些历史文章，不定时更新。如果能对100人有用，那就可点杯生椰拿铁。",
+      "有付费业务欢迎找我，无也欢迎多多指教。"
     ],
     "contact_body": [
       "找我时希望能说清楚需求是什么、卡在哪儿，少扯没营养的闲篇。",
       "当然，打钱玩家想怎么聊都行。"
-    ]
+    ],
+    "about_products": "试试产品与工具"
   },
   "en": {
     "lang": "en",
@@ -184,7 +185,7 @@
     ],
     "hero": "Niege · Portfolio & blog",
     "headline": "Niege",
-    "intro": "A developer out in the wild, hopelessly hooked on vibe coding. This is where I keep the websites, mini programs, games, and sticker packs I’ve made, plus a few old WeChat posts.",
+    "intro": "A developer out in the wild with a serious vibe coding habit. Here are some of the web tools, WeChat Mini Programs, and games I make on the side, plus a few old articles.",
     "products": "Products & Tools",
     "articles": "Writing",
     "works": "Design & Stickers",
@@ -194,7 +195,7 @@
     "browse": "Try the products",
     "work_together": "Get in touch",
     "nav_label": "Main navigation",
-    "product_intro": "Open an online tool for a quick task, use a creative app for a multi-step project, or scan a Mini Program code in WeChat.",
+    "product_intro": "Open the web tools and sites in your browser. The creative apps are for web novel writers, short drama creators, and sticker creators. Scan the WeChat codes to use the Mini Programs.",
     "web": "Creative Apps",
     "mini": "WeChat Mini Programs",
     "stickers": "WeChat stickers",
@@ -230,7 +231,7 @@
     "updates": "Site updates",
     "homepage_checked": "Public homepage checked. Access from mainland China is unverified.",
     "headline_end": "and field notes",
-    "browser_tools": "Online Tools",
+    "browser_tools": "Online Tools & Websites",
     "try_product": "Use tool",
     "get_mini": "Scan to use in WeChat",
     "first_step": "Get started",
@@ -252,7 +253,7 @@
     "creator_language": "App interface in Chinese",
     "local_creator": "Browser version",
     "github_projects": "Open-source code",
-    "about_lead": "I go by Niege on WeChat and write as 八步赶蝉. It literally means catching a flying cicada in eight steps. Pretty nimble, definitely still mobile.",
+    "about_lead": "On WeChat he goes by niege and writes as 八步赶蝉. It literally means catching a flying cicada in eight steps. Pretty nimble, definitely still mobile.",
     "footer_topics": "Topics",
     "topic_products": "Products",
     "topic_design": "Design",
@@ -261,14 +262,15 @@
     "topic_ai_writing": "AI writing",
     "topic_source": "Open-source tools",
     "about_body": [
-      "I spent five years across ByteDance, Qingmang, and BOSS Zhipin, then six working for China CITIC Bank after moving to Shenzhen. I’m the kind of self-taught developer you could hit eight of with one falling brick, and I’m hopelessly hooked on Codex and Claude.",
-      "I follow AI products and workflows, US stocks, Bitcoin, and businesses expanding overseas.",
-      "I keep some of my websites, mini programs, and old posts here so I can find them again. Updates happen whenever they happen. If any of it helps a hundred people, I’ll quietly enjoy that.",
-      "Get in touch if you have work for me. Door-crushed brains need not apply."
+      "He spent five years across ByteDance, Qingmang, and BOSS Zhipin, then six working for China CITIC Bank after moving to Shenzhen. One of the eight self-taught developers you could hit with a falling brick, niege is hopelessly hooked on Codex and Claude. Unused quota keeps him up at night.",
+      "He follows AI products and workflows, US stocks, Bitcoin, and businesses expanding overseas.",
+      "He keeps some of his side projects and old articles here so he can find them again. He updates the site whenever he gets around to it. If any of it helps a hundred people, that calls for a coconut latte.",
+      "Paid work is welcome. So is advice."
     ],
     "contact_body": [
       "When you reach out, tell me what you need and where you’re stuck. Spare me the small talk.",
       "Paying players get to talk about whatever they like."
-    ]
+    ],
+    "about_products": "Try the products and tools"
   }
 }

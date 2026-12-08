@@ -21,9 +21,10 @@
 .reset-actions{display:flex;flex-wrap:wrap;gap:.45rem}.reset-more{margin-top:.8rem}.reset-list strong{overflow-wrap:anywhere}.reset-meta .button{padding:.36rem .76rem}
 .quota-nav{display:flex;gap:.65rem 1.25rem;flex-wrap:wrap;padding:.75rem 0 1.1rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
 .reset-detail{margin-top:1rem;border-top:1px solid var(--line);padding-top:.65rem}
-.reset-detail summary{cursor:pointer;font-weight:650}
+.reset-detail h3{margin:.2rem 0 .65rem}
 .reset-detail-copy{margin:.55rem 0}
-.reset-milestones{padding-inline-start:1.25em;color:var(--muted)}
+.reset-detail-copy strong{display:block;margin-bottom:.15rem}
+.reset-detail blockquote{margin:.7rem 0;padding:.4rem .75rem;border-inline-start:3px solid var(--line);color:var(--muted)}
 .quota-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 2rem}
 .quota-resource{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:clamp(1rem,2.5vw,1.6rem);scroll-margin-top:1rem}
 .quota-resource h2{font-size:1.45rem;letter-spacing:-.025em}
