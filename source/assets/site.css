@@ -334,5 +334,7 @@ p{margin-bottom:1rem}
 .footer-topics a {display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.13rem .62rem;text-decoration:none}
 .footer-topics a:hover {border-color:var(--accent);text-decoration:underline}
 .catalog:has(.bio-copy) .page-heading, .bio-copy {max-inline-size:46rem}
+.catalog:has(.bio-copy) .page-heading {margin-block-end:1rem}
+.catalog:has(.bio-copy) .page-heading .desc {font:inherit;color:inherit}
 #design + #stickers {margin-top:2.1rem}
 @media(max-width:650px) {.footer .footer-inner {grid-template-columns:1fr}}

@@ -5,7 +5,7 @@ from html import escape
 from html.parser import HTMLParser
 import json
 import re
-from urllib.parse import urldefrag, urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit
 from xml.etree.ElementTree import Element, SubElement, tostring
 from pathlib import Path
 from shutil import copytree
@@ -18,11 +18,12 @@ from compress_view import compress_view
 from seal_view import seal_view
 from reset_view import reset_view
 from usage_view import render_usage
-from video_view import video_view
+from video_view import VIDEO_SITE, video_view
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs"
 SITE_URL = os.environ.get("NIEGE_SITE_URL", "https://niege9292.github.io").rstrip("/")
+SITE_HOSTS = {urlsplit(site).netloc for site in (SITE_URL, VIDEO_SITE)}
 GITHUB = "https://github.com/niege9292"
 DATE = '<time datetime="2026-12-04">2026-12-04</time>'
 HOME = ""
@@ -60,8 +61,8 @@ class PageMarkup(HTMLParser):
         href = link.get("href")
         if not href or href.startswith("#") or "target" in link or "download" in link:
             return
-        destination = urljoin(self.canonical, href)
-        if urlsplit(destination).scheme not in ("https", "http") or urldefrag(destination).url == self.canonical:
+        destination = urlsplit(urljoin(self.canonical, href))
+        if destination.scheme not in ("https", "http") or destination.netloc in SITE_HOSTS:
             return
         line, column = self.getpos()
         offset = self.line_offsets[line - 1] + column + len(self.get_starttag_text()) - 1
@@ -157,7 +158,7 @@ def shell(locale, route, title, description, content, script="", styles=()):
 <link rel="alternate" hreflang="en" href="{escape(SITE_URL)}/en/{route}">
 <link rel="icon" href="{base}assets/mark.svg" type="image/svg+xml">
 <script src="{base}assets/theme.js"></script>
-<link rel="stylesheet" href="{base}assets/site.css?v=20261208-spacing">
+<link rel="stylesheet" href="{base}assets/site.css?v=20261208-about">
 {stylesheets}{additional}
 </head>
 <body>
