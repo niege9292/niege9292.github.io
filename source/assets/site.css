@@ -292,7 +292,7 @@ p{margin-bottom:1rem}
 .personal-home .wechat-line {margin:0}
 .homepage .section {padding-block:clamp(24px,4vw,48px)}
 .homepage .section h2 {font-size:clamp(1.5rem,2.65vw,2.2rem)}
-.homepage .section h3,.homepage .section .home-category-heading {font-size:1.12rem}
+.homepage .section h3 {font-size:1.12rem}
 .homepage .section-head {margin-bottom:1rem}
 .home-product-list {margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
 .home-product-list li {min-width:0}
@@ -300,7 +300,7 @@ p{margin-bottom:1rem}
 .home-product-list a:hover {border-color:var(--accent)}
 .home-product-list a:hover strong {text-decoration:underline}
 .home-product-list span,.home-mini-card p {font-size:.9rem;color:var(--muted);line-height:1.55}
-.home-mini-section {margin-top:1.75rem}
+.home-mini-section,.home-creators {margin-block-start:clamp(1.75rem,4vw,3rem)}
 .home-mini-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
 .home-mini-card {display:grid;grid-template-columns:82px minmax(0,1fr);align-items:stretch;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
 .home-mini-card > div {padding:.75rem}
@@ -312,7 +312,6 @@ p{margin-bottom:1rem}
 .home-mini-card details summary {font-size:.87rem;color:var(--accent);font-weight:700;cursor:pointer}
 .home-mini-card .mini-qr {display:block;width:min(100%,160px);margin:.55rem 0}
 .mini-qr img {display:block;width:100%;height:auto;background:#fff}
-.home-creators {margin-top:1.5rem}
 .home-creators .home-product-list {grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-design {display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--line);border-radius:8px;text-decoration:none}
 .home-design h2 {margin:0;color:var(--text)}

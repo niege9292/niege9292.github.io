@@ -523,7 +523,7 @@
       "title_original": "孙宇晨4小时访谈：AI、赚钱，以及普通人的机会",
       "title_en": "Four Hours with Justin Sun: AI, Making Money, and Opportunities for Everyone",
       "url": "https://mp.weixin.qq.com/s/vqBKrOEhQOfzWwni8C0JUQ",
-      "featured": false,
+      "featured": true,
       "published_on": "2026-10-10",
       "reviewed_on": null,
       "historical": true
@@ -573,8 +573,8 @@
     {
       "id": "A07",
       "category": {
-        "zh": "生活知识",
-        "en": "Life and health"
+        "zh": "生活与见闻",
+        "en": "Life and observations"
       },
       "title_original": "76 条医学常识",
       "title_en": "76 Things to Know About Health and Medicine",
@@ -665,6 +665,314 @@
       "url": "https://mp.weixin.qq.com/s/A5lLTsqX_DIOF8-X957mEQ",
       "featured": true,
       "published_on": "2020-06-13",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A14",
+      "category": {
+        "zh": "影视与文化",
+        "en": "Film and culture"
+      },
+      "title_original": "《太平年》中的水丘昭券、戴恽、郭荣一家之死",
+      "title_en": "The Deaths of Shuiqiu Zhaoquan, Dai Yun, and Guo Rong’s Family in Swords Into Plowshares",
+      "url": "https://mp.weixin.qq.com/s/FDK3P63e4_K3FyyMyNYRwA",
+      "featured": false,
+      "published_on": "2026-02-23",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A15",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "2035年，AI填海建造了一座全新的城市「天枢城」",
+      "title_en": "In 2035, AI Builds Tianshu City on Land Reclaimed from the Sea",
+      "url": "https://mp.weixin.qq.com/s/sbcvpfuOt4XP6cNLRMB0Tw",
+      "featured": true,
+      "published_on": "2026-02-15",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A16",
+      "category": {
+        "zh": "效率技巧",
+        "en": "Productivity tips"
+      },
+      "title_original": "微信视频号视频怎么下载？分享两个开源工具及 0 成本二创工作流",
+      "title_en": "How to Download WeChat Channels Videos: Two Open-Source Tools and a Free Remix Workflow",
+      "url": "https://mp.weixin.qq.com/s/XZACRVbtRs0ITi4xQQt3Ng",
+      "featured": false,
+      "published_on": "2026-01-28",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A17",
+      "category": {
+        "zh": "生活与见闻",
+        "en": "Life and observations"
+      },
+      "title_original": "有个朋友想在家炼黄金",
+      "title_en": "A Friend Wants to Refine Gold at Home",
+      "url": "https://mp.weixin.qq.com/s/afEPW_SUbMuZPifs4LH5zw",
+      "featured": false,
+      "published_on": "2026-01-25",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A18",
+      "category": {
+        "zh": "行业观察",
+        "en": "Industry observations"
+      },
+      "title_original": "「碰一碰」支付比「扫一扫」更方便，为啥这么久都没火？",
+      "title_en": "Tap to Pay Is Easier Than Scanning a QR Code. Why Hasn’t It Caught On?",
+      "url": "https://mp.weixin.qq.com/s/hGRZvzqX0KjCDFgbINC5Ig",
+      "featured": false,
+      "published_on": "2025-12-21",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A19",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "Sora 2 的视频能力",
+      "title_en": "What Sora 2 Can Do with Video",
+      "url": "https://mp.weixin.qq.com/s/ZKlYhDSk9EH8vgUuClyW6w",
+      "featured": false,
+      "published_on": "2025-10-29",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A20",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "把你的车车装在空间胶囊里",
+      "title_en": "Put Your Car in a Space Capsule",
+      "url": "https://mp.weixin.qq.com/s/Vc-Fkvk3D7QfLN8ljGMBNw",
+      "featured": true,
+      "published_on": "2025-05-03",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A21",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "如何使用自然语言搭建智能体",
+      "title_en": "How to Build an AI Agent Using Natural Language",
+      "url": "https://mp.weixin.qq.com/s/riKGiWxataPnkX3Hl5xMlw",
+      "featured": false,
+      "published_on": "2025-04-21",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A22",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "当人类用 GPT 4o 绘图",
+      "title_en": "When Humans Make Images with GPT-4o",
+      "url": "https://mp.weixin.qq.com/s/81OX_VZHm_2uR-RKEiupHw",
+      "featured": false,
+      "published_on": "2025-03-30",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A23",
+      "category": {
+        "zh": "效率技巧",
+        "en": "Productivity tips"
+      },
+      "title_original": "寻回密码的黑技巧",
+      "title_en": "Some Clever Password Recovery Tricks",
+      "url": "https://mp.weixin.qq.com/s/zLxfimKZxHyuP3JMQtLW4w",
+      "featured": false,
+      "published_on": "2017-06-01",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A24",
+      "category": {
+        "zh": "影视与文化",
+        "en": "Film and culture"
+      },
+      "title_original": "《给阿嬷的情书》里的侨批",
+      "title_en": "The Letters and Remittances Behind Dear You",
+      "url": "https://mp.weixin.qq.com/s/eVfzKDBkhlPg0_oC5-oeeA",
+      "featured": false,
+      "published_on": "2026-05-16",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A25",
+      "category": {
+        "zh": "生活与见闻",
+        "en": "Life and observations"
+      },
+      "title_original": "世界很精彩，世界很折叠",
+      "title_en": "The World Is Wonderful, and Full of Hidden Folds",
+      "url": "https://mp.weixin.qq.com/s/zt6xk3KQQanX1GzlZlmxcA",
+      "featured": false,
+      "published_on": "2026-06-17",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A26",
+      "category": {
+        "zh": "生活与见闻",
+        "en": "Life and observations"
+      },
+      "title_original": "看广告赚几块钱，不寒碜",
+      "title_en": "There’s No Shame in Making a Few Yuan Watching Ads",
+      "url": "https://mp.weixin.qq.com/s/9ISygxmCuqhl0PSnu5I9fg",
+      "featured": false,
+      "published_on": "2026-07-23",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A27",
+      "category": {
+        "zh": "独立开发",
+        "en": "Independent development"
+      },
+      "title_original": "开发一个小游戏要多久",
+      "title_en": "How Long Does It Take to Build a Mini Game?",
+      "url": "https://mp.weixin.qq.com/s/l-eJbvcSpi9p11eTcAyPjA",
+      "featured": false,
+      "published_on": "2026-08-28",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A28",
+      "category": {
+        "zh": "生活与见闻",
+        "en": "Life and observations"
+      },
+      "title_original": "湖北农村，国庆假期的3个体验",
+      "title_en": "Three Experiences in Rural Hubei over the National Day Holiday",
+      "url": "https://mp.weixin.qq.com/s/bsUrc8D5LXV4qynGubbnEw",
+      "featured": false,
+      "published_on": "2026-10-08",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A29",
+      "category": {
+        "zh": "生活与见闻",
+        "en": "Life and observations"
+      },
+      "title_original": "百万豪车，踩断刹车？",
+      "title_en": "A Million-Yuan Luxury Car, and a Brake Pedal That Snaps?",
+      "url": "https://mp.weixin.qq.com/s/tv9iG76WUkE66aQnEyfpdA",
+      "featured": false,
+      "published_on": "2026-10-09",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A30",
+      "category": {
+        "zh": "行业观察",
+        "en": "Industry observations"
+      },
+      "title_original": "比特币又瀑布了",
+      "title_en": "Bitcoin Takes Another Plunge",
+      "url": "https://mp.weixin.qq.com/s/kDDPAT8_3pkxMKU2LBimIw",
+      "featured": true,
+      "published_on": "2026-12-03",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A31",
+      "category": {
+        "zh": "独立开发",
+        "en": "Independent development"
+      },
+      "title_original": "做了3套表情包，上架微信表情开放平台",
+      "title_en": "I Made Three Sticker Sets and Published Them on WeChat",
+      "url": "https://mp.weixin.qq.com/s/6a8UtikBLzZQZAkBuYbarQ",
+      "featured": false,
+      "published_on": "2026-10-28",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A32",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "ChatGPT 4周年，我去蹭了个礼盒",
+      "title_en": "ChatGPT Turned Four. I Went and Snagged a Gift Box",
+      "url": "https://mp.weixin.qq.com/s/ojk_ogyJU5CDqV2QeRe2Gg",
+      "featured": false,
+      "published_on": "2026-12-01",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A33",
+      "category": {
+        "zh": "影视与文化",
+        "en": "Film and culture"
+      },
+      "title_original": "孤舟蓑笠翁，独钓寒江雪",
+      "title_en": "An Old Man in a Straw Cape, Fishing Alone on a Snowy River",
+      "url": "https://mp.weixin.qq.com/s/crCW70UTNkhpqWDI2Uq0Og",
+      "featured": true,
+      "published_on": "2025-08-29",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A34",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "Sora 造图",
+      "title_en": "Making Images with Sora",
+      "url": "https://mp.weixin.qq.com/s/4aXPktF1p16gwngkBroNWg",
+      "featured": false,
+      "published_on": "2025-04-12",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A35",
+      "category": {
+        "zh": "行业观察",
+        "en": "Industry observations"
+      },
+      "title_original": "看红果数据大半是穿越题材",
+      "title_en": "Most Stories in the Hongguo Data Are About Time Travel",
+      "url": "https://mp.weixin.qq.com/s/kUHOrUnuf2onuF5gCZdbRg",
+      "featured": false,
+      "published_on": "2026-12-01",
       "reviewed_on": null,
       "historical": true
     }

@@ -254,7 +254,7 @@ def card_group(locale, route, title, items, css=""):
 def articles_list(locale, articles, show_category=True):
     ui = TEXT[locale]
     rows = []
-    for item in articles:
+    for item in sorted(articles, key=lambda item: item["published_on"] or "", reverse=True):
         category = f'<span>{label(item, "category", locale)}</span>' if show_category else ""
         published = item["published_on"]
         time = f'<time datetime="{escape(published)}">{escape(published)}</time>' if published else ""
@@ -341,12 +341,15 @@ def home(locale):
 <div class="section-head"><h2>{ui['home_websites']}</h2><a href="products/#browser-tools">{ui['all_websites']}</a></div>
 <ul class="home-product-list">{tool_links}</ul></section>
 <section class="home-mini-section" id="mini">
-<div class="section-head"><h2 class="home-category-heading">{ui['mini_home']}</h2><a href="products/#mini">{ui['all_mini']}</a></div>
+<div class="section-head"><h2>{ui['mini_home']}</h2><a href="products/#mini">{ui['all_mini']}</a></div>
 <div class="home-mini-list">{mini_cards}</div></section>
-<section class="home-creators"><h2 class="home-category-heading">{ui['web']}</h2><ul class="home-product-list">{creator_links}</ul></section>
+<section class="home-creators">
+<div class="section-head"><h2>{ui['web']}</h2><a href="products/#web-products">{ui['all_creative_tools']}</a></div>
+<ul class="home-product-list">{creator_links}</ul></section>
 </div></div>
 <section class="section" id="notes"><div class="wrap">
 <div class="section-head"><h2>{ui['featured']}</h2><a href="articles/">{ui['all_articles']}</a></div>
+<p class="muted">{ui['article_intro']}</p>
 <div class="reading-spread">{articles_list(locale, featured)}{follow(locale, HOME)}</div></div></section>
 <section class="section home-design-section"><div class="wrap">
 <a class="home-design" href="works/"><div><h2>{ui['works']}</h2><p>{ui['design_intro']}</p><span>{ui['all_work']}</span></div>
