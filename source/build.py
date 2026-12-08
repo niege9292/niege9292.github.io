@@ -33,16 +33,27 @@ PAGES = ("products/", "articles/", "works/", "lab/", "collaboration/", "about/")
 NAV = tuple(zip(PAGES, ("products", "articles", "works", "lab", "collab", "about")))
 
 
-class PageLinks(HTMLParser):
+HAN = r"[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U000323af]"
+MIXED_GAP = re.compile(rf"(?<={HAN})[ \u2009]*(?=[A-Za-z0-9])|(?<=[A-Za-z0-9])[ \u2009]*(?={HAN})")
+VERBATIM_TAGS = {"script", "style", "pre", "code", "kbd", "samp", "textarea", "svg", "template"}
+
+
+class PageMarkup(HTMLParser):
     def __init__(self, page, canonical):
         super().__init__(convert_charrefs=False)
         self.canonical = canonical
         self.line_offsets = [0, *(match.end() for match in re.finditer("\n", page))]
-        self.inserts = []
+        self.edits = []
+        self.verbatim = None
         self.feed(page)
         self.close()
 
     def handle_starttag(self, tag, attrs):
+        if self.verbatim:
+            return
+        if tag in VERBATIM_TAGS:
+            self.verbatim = tag
+            return
         if tag != "a":
             return
         link = dict(attrs)
@@ -55,12 +66,29 @@ class PageLinks(HTMLParser):
         line, column = self.getpos()
         offset = self.line_offsets[line - 1] + column + len(self.get_starttag_text()) - 1
         attributes = ' target="_blank"' if "rel" in link else ' target="_blank" rel="noopener"'
-        self.inserts.append((offset, attributes))
+        self.edits.append((offset, offset, attributes))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if tag == self.verbatim:
+            self.verbatim = None
+
+    def handle_data(self, value):
+        if self.verbatim or not value.strip():
+            return
+        spaced = MIXED_GAP.sub("\u2009", value)
+        if spaced != value:
+            line, column = self.getpos()
+            start = self.line_offsets[line - 1] + column
+            self.edits.append((start, start + len(value), spaced))
 
 
-def open_page_links(page, canonical):
-    for offset, attributes in reversed(PageLinks(page, canonical).inserts):
-        page = page[:offset] + attributes + page[offset:]
+def format_page(page, canonical):
+    for start, end, replacement in reversed(PageMarkup(page, canonical).edits):
+        page = page[:start] + replacement + page[end:]
     return page
 
 
@@ -129,7 +157,7 @@ def shell(locale, route, title, description, content, script="", styles=()):
 <link rel="alternate" hreflang="en" href="{escape(SITE_URL)}/en/{route}">
 <link rel="icon" href="{base}assets/mark.svg" type="image/svg+xml">
 <script src="{base}assets/theme.js"></script>
-<link rel="stylesheet" href="{base}assets/site.css">
+<link rel="stylesheet" href="{base}assets/site.css?v=20261208-spacing">
 {stylesheets}{additional}
 </head>
 <body>
@@ -150,7 +178,7 @@ def shell(locale, route, title, description, content, script="", styles=()):
 </body>
 </html>
 """
-    return open_page_links(page, canonical)
+    return format_page(page, canonical)
 
 
 def detail(locale, route, heading, description, body, script=""):
