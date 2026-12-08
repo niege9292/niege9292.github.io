@@ -292,7 +292,7 @@ p{margin-bottom:1rem}
 .personal-home .wechat-line {margin:0}
 .homepage .section {padding-block:clamp(24px,4vw,48px)}
 .homepage .section h2 {font-size:clamp(1.5rem,2.65vw,2.2rem)}
-.homepage .section h3 {font-size:1.12rem}
+.homepage .section h3,.homepage .section .home-category-heading {font-size:1.12rem}
 .homepage .section-head {margin-bottom:1rem}
 .home-product-list {margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
 .home-product-list li {min-width:0}

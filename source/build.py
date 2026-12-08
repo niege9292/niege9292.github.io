@@ -336,14 +336,15 @@ def home(locale):
 <div class="actions"><a class="button primary" href="#selected-projects">{ui['browse']}</a>
 <a class="button" href="collaboration/">{ui['work_together']}</a><a href="about/">{ui['bio_more']}</a></div></div>
 {contact_line(locale)}</header>
-<section class="section" id="selected-projects"><div class="wrap">
-<div class="section-head"><h2>{ui['featured_projects']}</h2><a href="products/">{ui['all_products']}</a></div>
-<ul class="home-product-list">{tool_links}</ul>
-<div class="home-mini-section" id="mini">
-<div class="section-head"><h3>{ui['mini_home']}</h3><a href="products/#mini">{ui['all_mini']}</a></div>
-<div class="home-mini-list">{mini_cards}</div></div>
-<div class="home-creators"><h3>{ui['web']}</h3><ul class="home-product-list">{creator_links}</ul></div>
-</div></section>
+<div class="section" id="selected-projects"><div class="wrap">
+<section>
+<div class="section-head"><h2>{ui['home_websites']}</h2><a href="products/#browser-tools">{ui['all_websites']}</a></div>
+<ul class="home-product-list">{tool_links}</ul></section>
+<section class="home-mini-section" id="mini">
+<div class="section-head"><h2 class="home-category-heading">{ui['mini_home']}</h2><a href="products/#mini">{ui['all_mini']}</a></div>
+<div class="home-mini-list">{mini_cards}</div></section>
+<section class="home-creators"><h2 class="home-category-heading">{ui['web']}</h2><ul class="home-product-list">{creator_links}</ul></section>
+</div></div>
 <section class="section" id="notes"><div class="wrap">
 <div class="section-head"><h2>{ui['featured']}</h2><a href="articles/">{ui['all_articles']}</a></div>
 <div class="reading-spread">{articles_list(locale, featured)}{follow(locale, HOME)}</div></div></section>
