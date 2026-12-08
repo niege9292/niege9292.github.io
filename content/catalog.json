@@ -585,7 +585,7 @@
       },
       "title_original": "人类对 AI 的 15 个误解",
       "url": "https://mp.weixin.qq.com/s/NCfmx4_bSBkr0gzk890tQA",
-      "featured": false,
+      "featured": true,
       "published_on": "2025-11-11",
       "reviewed_on": null,
       "historical": true
@@ -651,7 +651,7 @@
       "title_original": "使用 Mac 的 97 个小技巧",
       "url": "https://mp.weixin.qq.com/s/A5lLTsqX_DIOF8-X957mEQ",
       "featured": true,
-      "published_on": null,
+      "published_on": "2020-06-13",
       "reviewed_on": null,
       "historical": true
     }

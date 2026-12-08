@@ -158,7 +158,7 @@ def shell(locale, route, title, description, content, script="", styles=()):
 <link rel="alternate" hreflang="en" href="{escape(SITE_URL)}/en/{route}">
 <link rel="icon" href="{base}assets/mark.svg" type="image/svg+xml">
 <script src="{base}assets/theme.js"></script>
-<link rel="stylesheet" href="{base}assets/site.css?v=20261208-about">
+<link rel="stylesheet" href="{base}assets/site.css?v=20261208-archive">
 {stylesheets}{additional}
 </head>
 <body>
@@ -374,11 +374,11 @@ def archive(locale):
     for item in CATALOG["articles"]:
         by_category.setdefault(item["category"]["zh"], []).append(item)
     body = f'<p class="muted">{ui["original_language"]}</p>' if locale == "en" else ""
-    body += follow(locale, "articles/")
-    body += "".join(
+    articles = "".join(
         f'<section class="group"><h2>{label(items[0], "category", locale)}</h2>{articles_list(locale, items, False)}</section>'
         for items in by_category.values()
     )
+    body += f'<div class="reading-spread article-archive"><div>{articles}</div>{follow(locale, "articles/")}</div>'
     return heading(locale, "articles/", ui["articles"], ui["article_intro"], body)
 
 

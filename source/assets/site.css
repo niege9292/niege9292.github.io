@@ -261,6 +261,9 @@ p{margin-bottom:1rem}
 .wechat-follow p {font-size:.9rem;margin:0;color:var(--muted)}
 .wechat-follow > a {flex:0 0 105px}
 .reading-spread .wechat-follow {flex-direction:column;align-items:start}
+.article-archive {gap:clamp(1.5rem,4vw,3rem)}
+.article-archive .reading-list li {grid-template-columns:6.5rem minmax(0,1fr) auto}
+.article-archive .group h2 {margin-bottom:.6rem}
 .wechat-line {display:flex;gap:.65rem 1rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
 .wechat-line strong {margin-left:.35rem;user-select:all}
 .footer-inner nav,.footer-inner p {display:flex;gap:.25rem 1rem;flex-wrap:wrap;margin:.3rem 0 0}
@@ -269,6 +272,7 @@ p{margin-bottom:1rem}
  .portfolio-hero .stage{height:240px}
  .home-mini,.reading-spread{grid-template-columns:1fr}
  .reading-spread .wechat-follow{flex-direction:row}
+ .article-archive .reading-list li{grid-template-columns:minmax(0,1fr);gap:.25rem}
  .featured-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
  .featured-projects .card-visual{height:180px}
  .featured-projects .catalog-item.mini .card-visual{height:180px}
