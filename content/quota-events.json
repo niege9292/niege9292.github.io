@@ -3,6 +3,28 @@
   "providers": {
     "codex": [
       {
+        "time": "2026-12-11T21:00:18Z",
+        "kind": "reset",
+        "scope": "paid",
+        "source": "https://x.com/thsottiaux/status/2131494304573215049",
+        "details": {
+          "announcement": {
+            "zh": "Codex 已发布额度重置公告。",
+            "en": "Codex published a notice: quota reset."
+          },
+          "context": {
+            "zh": "GPT-6.3 Astra 发布",
+            "en": "GPT-6.3 Astra released"
+          },
+          "scope": {
+            "zh": "所有付费用户 · 已公告",
+            "en": "All paid users · Announced"
+          },
+          "quote": "Fun fact, 3X usage for GPT-6.3 Astra means that the resets hit 3X harder 👀 Another fun fact, today is OpenAI's 11th birthday.…"
+        },
+        "event_id": "2131494304573215049"
+      },
+      {
         "time": "2026-12-03T07:47:17Z",
         "kind": "reset",
         "scope": "paid",
@@ -689,5 +711,5 @@
       }
     ]
   },
-  "checked_at": "2026-12-11T20:43:19Z"
+  "checked_at": "2026-12-12T02:59:31Z"
 }
