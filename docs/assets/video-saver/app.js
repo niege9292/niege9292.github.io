@@ -1,0 +1,162 @@
+'use strict';
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const input=$('#video-url'), form=$('#download-form'), result=$('#result'), note=$('#status'), submit=$('#submit-button'), modal=$('#details'), inside=$('#inside');
+const origin=document.querySelector('meta[name=video-service]')?.content || (location.hostname==='niege9292.github.io'?'https://shizhen-studio.congenialledge4.chatgpt.site':'');
+const sites={
+ wx:['微信视频号','视频号','weixin.qq.com'], red:['小红书','小红书','xiaohongshu.com','xhslink.com'],dy:['抖音','抖音','douyin.com','iesdouyin.com'],ks:['快手','快手','kuaishou.com','gifshow.com'],bili:['B 站','B 站','bilibili.com','b23.tv','bili2233.cn'],zh:['知乎','知乎','zhihu.com'],tk:['TikTok','TikTok','tiktok.com'],web:['网页视频','公开网页']
+};
+let platform='wx', pending, generation=0;
+function el(tag,text,cl){const item=document.createElement(tag);if(text)item.textContent=text;if(cl)item.className=cl;return item}
+function button(label,fn,cl){const item=el('button',label,cl);item.type='button';item.onclick=fn;return item}
+function anchor(label,url,cl,save=false){const a=el('a',label,cl);a.href=url;if(save)a.download='';else{a.target='_blank';a.rel='noopener noreferrer'}return a}
+function message(text='',cl=''){note.replaceChildren();note.hidden=!text;note.textContent=text;note.className=cl}
+function reset(){generation++;pending?.abort();result.hidden=true;result.replaceChildren();message();submit.disabled=false;submit.lastElementChild.textContent='解析作品';form.removeAttribute('aria-busy')}
+function showGuide(){
+ inside.replaceChildren(el('h2','视频号的链接在哪里？'),$('#guide .lesson').cloneNode(true));
+ inside.querySelector('a').onclick=()=>{modal.close();input.focus()};
+ changeDevice(inside.querySelector('.lesson'),matchMedia('(max-width:740px)').matches?'phone':'mac');
+ modal.showModal()
+}
+function changeDevice(area,device){
+ for(const tab of area.querySelectorAll('[data-device]'))tab.setAttribute('aria-pressed',String(tab.dataset.device===device));
+ for(const item of area.querySelectorAll('.phone,.mac'))item.hidden=!item.classList.contains(device)
+}
+document.addEventListener('click',event=>{
+ const tab=event.target.closest('button[data-device]');if(tab)changeDevice(tab.closest('.lesson'),tab.dataset.device);
+ if(event.target.closest('.gethelp'))showGuide()
+});
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+function select(key){
+ platform=key;const [title,short]=sites[key],wx=key==='wx';
+ const tab=$('[data-p="'+key+'"]');
+ all('[data-p]').forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));
+ $('#platform-name').replaceChildren(tab.firstElementChild.cloneNode(true),document.createTextNode(title));
+ $('#headline').textContent='免费'+title+'下载工具';
+ document.title=$('#headline').textContent+' · 八步赶蝉';
+ $('#intro').textContent=wx?'粘贴视频号分享链接，保存视频、图集或封面。':key==='web'?'粘贴视频文件链接或包含视频的公开网页地址。':key==='bili'?'粘贴 B 站公开视频链接，分 P 视频请复制对应分集的网址。':'粘贴'+short+'公开作品链接，查看可下载的文件。';
+ $('#examples').hidden=!wx;$('#guide').hidden=!wx;$('.meta .gethelp').hidden=!wx;
+ $('.guide-link').href=wx?'#guide':'#faq';
+ $('.guide-link').lastChild.textContent=wx?'使用教程':'常见问题';
+ if(wx)$('#hint').replaceChildren('手机微信点分享，在下排向左滑动找到「复制链接」。',button('查看图解',null,'gethelp'));
+ else $('#hint').textContent=key==='web'?'支持 MP4、WebM、MOV 等公开文件。':'打开单条作品，在分享菜单复制链接，或直接粘贴分享文字。';
+ input.placeholder=wx?'粘贴分享链接或整段文案':'粘贴'+short+'链接或分享文字';
+}
+all('[data-p]').forEach(t=>t.onclick=()=>{reset();input.value='';resize();select(t.dataset.p);input.focus()});
+function extract(text){
+ const raw=text.trim().replace(/[\u200b-\u200d\ufeff]/g,'');
+ const matches=raw.match(/https?:\/\/[^\s<>"'，。！、；）】《》“”]+/gi)||[];
+ if(!matches.length){const bare=raw.match(/(?:^|[\s（【：])((?:[a-z\d-]+\.)+[a-z]{2,}\/[^\s<>，。！；）】》]+)/i);if(bare)matches.push('https://'+bare[1])}
+ for(const item of matches){
+   try{const u=new URL(item.replace(/[),.!?;\]}]+$/,''));if(!u.hostname.includes('.')||u.username||u.password)continue;
+   const key=Object.keys(sites).find(k=>sites[k].slice(2).some(d=>u.hostname===d||u.hostname.endsWith('.'+d)))||'web';
+   if(key==='wx'){const id=u.pathname.match(/^\/sph\/([a-z0-9_-]{4,60})(?![a-z0-9_-])/i)?.[1];if(!id)continue;return {key,url:'https://weixin.qq.com/sph/'+id}}
+   return {key,url:u.href}
+   }catch{}
+ }
+}
+function resize(){$('#clear').hidden=!input.value;input.style.height='auto';input.style.height=Math.min(100,input.scrollHeight)+'px'}
+input.oninput=()=>{reset();resize();const x=extract(input.value);if(x&&x.key!==platform)select(x.key)};
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}};
+$('#clear').onclick=()=>{input.value='';input.oninput();input.focus()};
+$('#paste').onclick=async()=>{try{const text=await navigator.clipboard.readText();if(!text)throw Error();input.value=text.slice(0,12000);input.oninput();input.focus()}catch{input.focus();message('请在输入框里长按粘贴，电脑可用 ⌘V 或 Ctrl+V。')}};
+for(const card of all('.cases article')){
+ const link='https://weixin.qq.com/sph/'+card.dataset.id;
+ const act=el('div',null,'actions');
+ const run=()=>{input.value=link;input.oninput();form.requestSubmit();$('.workspace').scrollIntoView({block:'center',behavior:'smooth'})};
+ act.append(button('用这条试试',run),anchor('查看原帖',link));card.append(act);card.querySelector('.poster').onclick=run
+}
+const path=v=>typeof v==='string'&&/^\/download\/(?:source|image|bilibili)\/[\w.=?&-]+$/.test(v)?origin+v:'';
+function previewImage(url){const img=el('img');img.src=url+'?view';img.alt='图片预览';img.onerror=()=>{img.replaceWith(el('p','图片已经失效，请重新解析。'))};inside.replaceChildren(el('h2','图片预览'),img);modal.showModal()}
+function render(data,source){
+ const download=path(data.download),cover=path(data.cover),images=(data.images||[]).map(path).filter(Boolean);
+ if(!download&&!cover&&!images.length)throw Error('没有找到可以保存的文件。');
+ const bar=el('div',null,'bar');bar.append(el('span',[sites[platform][0],data.author].filter(Boolean).join(' / ')),anchor('查看原帖',source));
+ result.replaceChildren(bar);result.hidden=false;
+ const title=el('h3',(data.title?.length>78?data.title.slice(0,76)+'…':data.title)||'解析结果');
+ result.append(title);
+ if(data.title?.length>78){const full=button('展开全文',()=>{title.textContent=data.title;full.remove()});bar.insertBefore(full,bar.lastChild)}
+ const media=el('div',null,'media'), info=el('div'),actions=el('div',null,'result-buttons');
+ if(cover){const img=el('img');img.src=cover+'?view';img.alt='作品封面';img.onerror=()=>img.hidden=true;img.onclick=()=>previewImage(cover);media.append(img)}
+ if(download){
+   const meta=el('p'),facts=[data.format?.toUpperCase(),data.quality,data.size?(data.size/1e6).toFixed(2)+' MB':''].filter(Boolean);
+   meta.textContent=facts.join(' · ');info.append(meta);
+   actions.append(anchor('下载视频',download,'primary',true));
+   if(data.format==='mp4'){
+     const preview=button('预览视频',()=>{
+       const video=el('video');if(origin)video.crossOrigin='anonymous';video.controls=true;video.playsInline=true;video.preload='metadata';
+       video.onloadedmetadata=()=>{if(video.videoWidth)meta.textContent=[...facts,video.videoWidth+' × '+video.videoHeight].join(' · ')};
+       video.onerror=()=>{video.replaceWith(el('p','当前浏览器无法预览。请尝试直接下载或重新解析。'))};
+       video.src=download+'?view';inside.replaceChildren(el('h2','视频预览'),video);modal.showModal();
+       modal.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load();inside.replaceChildren()},{once:true})
+     });actions.append(preview)
+   }
+ }else info.append(el('p',images.length?'已找到 '+images.length+' 张图片':'该分享页仅返回封面，没有可下载的视频。'));
+ if(cover)actions.append(anchor('下载封面',cover,download?'':'primary',true));
+ info.append(actions,el('p','临时链接 10 分钟内有效。下载后可在浏览器下载记录中查看。'));media.append(info);result.append(media);
+ if(images.length){
+   if(images.length>1)actions.append(button('打包图集',e=>bundle(images,e.currentTarget),'ghost'));
+   const grid=el('div',null,'gallery');images.forEach((url,i)=>{const cell=el('div'),img=el('img');img.loading='lazy';img.alt='图片 '+(i+1);img.src=url+'?view';img.onclick=()=>previewImage(url);cell.append(img,anchor('保存图片 '+(i+1),url,'',true));grid.append(cell)});
+   result.append(grid)
+ }
+}
+form.onsubmit=async e=>{
+ e.preventDefault();if(submit.disabled)return;reset();
+ const x=extract(input.value);
+ if(!x){message('没有识别到作品链接，请粘贴完整网址或带网址的分享文字。','error');note.append(button('查看图解',showGuide));input.focus();return}
+ if(platform!==x.key)select(x.key);
+ const run=generation;pending=new AbortController();const controller=pending;
+ const timer=setTimeout(()=>controller.abort(),39000);
+ submit.disabled=true;form.setAttribute('aria-busy','true');submit.lastElementChild.textContent='解析中';
+ message('正在读取公开作品，请稍候…','busy');
+ try{
+   const r=await fetch(origin+'/api/prepare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:x.url}),signal:controller.signal});
+   const d=await r.json().catch(()=>({error:'服务暂时没有返回数据，请稍后重试。'}));if(run!==generation)return;
+   if(!r.ok||d.error)throw Error(d.error||'暂时无法读取作品。');
+   message();render(d,x.url)
+ }catch(err){
+   if(run!==generation)return;
+   message(err.name==='AbortError'?'来源响应超时，请稍后重试。':err instanceof TypeError?'网络连接失败，请检查网络后重试。':err.message,'error');
+   note.append(button('重试',()=>form.requestSubmit()));
+   if(x.key==='wx')note.append(button('复制原链接',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(x.url);b.textContent='已复制'}catch{input.select()}}),anchor('备用解析入口','https://cunyinghe.com/wechat-channels-video-download'));
+   if(x.key==='bili')note.append(anchor('试用 BiliDL','https://bilidl.com/'));
+ }finally{clearTimeout(timer);if(run===generation){submit.disabled=false;submit.lastElementChild.textContent='解析作品';form.removeAttribute('aria-busy')}}
+};
+if(['#local-video','#developer'].includes(location.hash))$(location.hash).open=true;
+if(!matchMedia('(max-width:740px)').matches)changeDevice($('#guide .lesson'),'mac');
+select('wx');
+
+// Store compressed photographs without recompressing them. The archive is built only on request.
+function photoArchive(photos){
+ const data=[],directory=[];let offset=0,centralSize=0;
+ const now=new Date(),date=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
+ const pack=(...fields)=>{const a=new Uint8Array(fields.reduce((n,f)=>n+(Array.isArray(f)?4:2),0));const view=new DataView(a.buffer);let k=0;
+ for(const f of fields){if(Array.isArray(f)){view.setUint32(k,f[0],true);k+=4}else{view.setUint16(k,f,true);k+=2}}return a};
+ const table=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n});
+ for(const [i,file] of photos.entries()){
+   const name=new TextEncoder().encode(String(i+1).padStart(2,'0')+'.'+file.ext);
+   let crc=-1;for(const b of file.bytes)crc=(crc>>>8)^table[(crc^b)&255];crc=~crc;
+   const fields=[20,0,0,time,date,[crc],[file.bytes.length],[file.bytes.length],name.length,0];
+   const h=pack([0x04034b50],...fields),entry=pack([0x02014b50],20,...fields,0,0,0,[0],[offset]);
+   data.push(h,name,file.bytes);directory.push(entry,name);offset+=h.length+name.length+file.bytes.length;centralSize+=entry.length+name.length;
+ }
+ return new Blob([...data,...directory,pack([0x06054b50],0,0,photos.length,photos.length,[centralSize],[offset],0)],{type:'application/zip'})
+}
+async function bundle(images,b){
+ b.disabled=true;let total=0;
+ try{
+   const photos=[];
+   for(const url of images){
+     if(!b.isConnected)return;
+     b.textContent='准备图片 '+(photos.length+1)+' / '+images.length;
+     const r=await fetch(url,{signal:AbortSignal.timeout(20000)});
+     const ext={'image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp'}[r.headers.get('content-type')];
+     if(!r.ok||!ext)throw Error();
+     const bytes=new Uint8Array(await r.arrayBuffer());total+=bytes.length;
+     if(total>64*1024*1024)throw Error();
+     photos.push({bytes,ext})
+   }
+   const url=URL.createObjectURL(photoArchive(photos)),a=anchor('',url,'',true);a.download='images.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);b.textContent='重新打包'
+ }catch{b.textContent='重试打包';message('图片过大或已失效，请单张保存，或重新解析。','error')}finally{b.disabled=false}
+}
+
+$('a[href="#privacy"]').onclick=()=>$('#privacy').open=true;

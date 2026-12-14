@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="video-service" content="https://shizhen-studio.congenialledge4.chatgpt.site">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="zh-CN" href="{canonical}">
+<link rel="alternate" hreflang="x-default" href="{canonical}">
+<meta property="og:title" content="微信视频号下载工具 · 八步赶蝉">
+<meta property="og:url" content="{canonical}">
+<title>微信视频号下载工具 · 八步赶蝉</title>
+<meta name="description" content="免费解析微信视频号公开分享链接，下载视频、图集和封面。手机与 Mac 复制链接图解，支持整段分享文字和公开视频网址。">
+<meta name="theme-color" content="#f5fbf8">
+<link rel="canonical" href="{canonical}">
+<link rel="stylesheet" href="../../assets/video-saver/styles.css?v=22">
+<script src="../../assets/video-saver/app.js?v=22" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-5-1-3 3a4.25 4.25 0 0 0 6 6l3-3m0 0a4 4 0 0 0 .2-5.8M9 9a4 4 0 0 0-.2 5.8M9 9l3-3a4.25 4.25 0 0 1 6 6l-1 1"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.25 9.5a2.76 2.76 0 1 1 4 2.4C12.2 12.5 12 13 12 14m0 2.7h.01"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></symbol>
+<symbol id="wx" viewBox="0 0 36 36"><g fill="none" stroke="#fa8f18" stroke-linecap="round" stroke-width="4.3"><path d="M14 14c-9-10-15 10-6 11 9 1 12-17 20-15 9 2 2 21-6 12l-8-8"/></g></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M3 20c1-7 4-11 11-12V3l8 8-8 8v-5c-4 0-8 2-11 6Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l12-7z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<header><div class="wrap nav">
+<a class="brand" href="https://niege9292.github.io/"><span class="logo"><svg><use href="#down"/></svg></span>八步赶蝉</a>
+<nav id="platforms" aria-label="下载平台">
+<button data-p="wx" aria-pressed="true"><svg><use href="#wx"/></svg>视频号</button>
+<button data-p="red"><i class="red">小红书</i>小红书</button>
+<button data-p="dy"><i class="dy">♪</i>抖音</button>
+<button data-p="ks"><i class="ks">⊙</i>快手</button>
+<button data-p="bili"><i class="bili">◫</i>B 站</button>
+<button data-p="zh"><i class="zh">知</i>知乎</button>
+<button data-p="tk"><i class="dy">♪</i>TikTok</button>
+<button data-p="web"><svg><use href="#link"/></svg>网页</button>
+</nav>
+<a class="guide-link" href="#guide"><svg><use href="#help"/></svg>使用教程</a>
+</div></header>
+<main id="tool">
+<section class="hero"><div class="wrap center">
+<div class="eyebrow" id="platform-name"><svg><use href="#wx"/></svg>微信视频号</div>
+<h1 id="headline">免费微信视频号下载工具</h1>
+<p class="lede" id="intro">粘贴视频号分享链接，保存视频、图集或封面。</p>
+<div class="workspace">
+<form id="download-form">
+<div class="entry"><svg><use href="#link"/></svg><textarea rows="1" id="video-url" aria-label="作品分享链接" placeholder="粘贴分享链接或整段文案" maxlength="12000" spellcheck="false"></textarea>
+<button id="clear" type="button" aria-label="清空" hidden>×</button></div>
+<div class="buttons"><button id="paste" type="button"><svg><use href="#copy"/></svg>粘贴</button>
+<button class="primary" id="submit-button"><svg><use href="#down"/></svg><span>解析作品</span></button></div>
+</form>
+<div class="meta"><span>免费使用<i></i>无需登录<i></i>仅限公开作品</span><button type="button" class="gethelp"><svg><use href="#help"/></svg>找不到「复制链接」？</button></div>
+<div role="status" aria-live="polite" id="status" hidden></div>
+<div id="result" hidden></div>
+</div>
+<noscript>请启用 JavaScript 后解析链接。</noscript>
+<p class="hint" id="hint">手机微信点分享，在下排向左滑动找到「复制链接」。<button class="gethelp">查看图解</button></p>
+</div></section>
+<div class="wrap content">
+<section id="examples"><div class="section-title"><h2>视频号下载示例</h2><span>点选示例，试试解析效果</span></div>
+<div class="cases">
+<article data-id="A6i8WtBsI"><div class="poster"><img src="../../assets/media/video-saver/bridge.jpg" alt="花江峡谷大桥"><span>05:02</span></div>
+<div class="case-body"><small><svg><use href="#wx"/></svg>动静贵州</small><h3>花江峡谷大桥通车前，乡亲们走上了桥</h3><p>MP4 · 1024 × 576 · 45.0 MB</p></div></article>
+<article data-id="A8XhdWo7wn"><div class="poster"><img src="../../assets/media/video-saver/light.jpg" alt="西浦校园灯光展"><span>00:45</span></div>
+<div class="case-body"><small><svg><use href="#wx"/></svg>西交利物浦大学</small><h3>当灯光点亮校园，西浦二十周年光影展</h3><p>MP4 · 1024 × 576 · 5.15 MB</p></div></article>
+<article data-id="ABF0vJxf9e"><div class="poster"><img src="../../assets/media/video-saver/design.jpg" alt="科技产品网站设计"><span>01:04</span></div>
+<div class="case-body"><small><svg><use href="#wx"/></svg>1PX-搞钱艺术家</small><h3>科技产品官网的高级感从何而来？</h3><p>MP4 · 720 × 1280 · 3.09 MB</p></div></article>
+</div>
+</section>
+<section id="guide"><h2>视频号的链接在哪里？</h2>
+<div class="lesson">
+<div><div class="tabs"><button data-device="phone" aria-pressed="true">手机微信</button><button data-device="mac" aria-pressed="false">Mac / 电脑</button></div>
+<ol class="phone"><li>打开单条视频，点下方的分享箭头。</li><li>在下排功能图标上向左滑，点「复制链接」。</li><li>回到这里粘贴。用电脑下载时，可先把链接文字发给文件传输助手。</li></ol>
+<ol class="mac" hidden><li>打开视频，点分享。若只有转发、朋友圈和收藏，选「转发给朋友」。</li><li>发给「文件传输助手」，在手机上点开视频卡片，再点分享，向左滑动下排找「复制链接」。</li><li>把复制的文字发回文件传输助手。在 Mac 上复制网址并粘贴到这里。</li></ol>
+<p>链接示例 <code>weixin.qq.com/sph/…</code></p><a href="#video-url">回到输入框</a></div>
+<div class="demo" aria-label="分享按钮位置示意图">
+<div class="phone"><div class="player"><span>♡</span><b><svg><use href="#send"/></svg> 分享</b><span>☆</span><span>•••</span></div>
+<div class="menu"><div><b>☆</b>收藏</div><div><b>◎</b>浮窗</div><div class="spot"><b><svg><use href="#link"/></svg></b>复制链接</div></div><p>下排向左滑动 · 位置示意</p></div>
+<div class="mac" hidden><div class="pop"><b><svg><use href="#send"/></svg> 转发给朋友</b><span>分享到朋友圈</span><span>收藏</span></div><p>只有这三项时，转到手机复制</p></div>
+</div>
+</div></section>
+<section id="faq"><h2>常见问题</h2>
+<details><summary>为什么发到电脑上的是一张卡片？</summary><p>直接转发会生成视频卡片。请在手机上打开卡片，点分享，找到「复制链接」后，把网址作为文字发到电脑。如果没有这个选项，可以更新微信再查看，部分作品可能不提供链接。</p></details>
+<details><summary>可以下载 1080p 视频吗？</summary><p>清晰度取决于平台返回的文件。预览能读取尺寸时会显示实际分辨率，无法读取时只列出已知信息。部分分享页只提供封面。</p></details>
+<details><summary>下载的视频在哪里？链接能保留多久？</summary><p>在浏览器的下载记录或 Mac 的「下载」文件夹中查看。临时下载链接 10 分钟后失效，重新解析即可。</p></details>
+<details id="privacy"><summary>哪些链接可以用？如何处理我的链接？</summary><p>可提交单条公开作品、公开网页或视频直链。视频号等社交平台链接会交给 <a href="https://api.bugpk.com/doc-wxsph.html" rel="noreferrer" target="_blank">BugPk 公开解析服务</a> 处理。B 站和普通网页由本站尝试直接读取。请勿提交包含私人信息、登录凭证或访问令牌的链接。仅保存有权下载的内容。</p></details>
+<details id="local-video"><summary>没有链接，或 B 站无法访问怎么办？</summary><p>没有链接时，优先使用原平台的保存功能。桌面工具 <a href="https://github.com/putyy/res-downloader/releases/latest">res-downloader</a> 需要配置网络代理，使用前请阅读<a href="https://res.putyy.com/guide/troubleshooting.html#手机如何接入">接入说明</a>并评估证书权限。B 站可试用 <a href="https://bilidl.com/">BiliDL</a> 或 <a href="https://github.com/ScottSloan/Bili23-Downloader/releases/latest">Bili23-Downloader</a>。</p></details>
+<details id="developer"><summary>开发者选项</summary><p>旧版桌面助手需要 Python 3。<a href="https://shizhen-studio.congenialledge4.chatgpt.site/assets/shizhen-desktop.zip" download>下载源码包</a> · <a href="https://shizhen-studio.congenialledge4.chatgpt.site/#developer" target="_blank" rel="noreferrer">查看桌面助手选项</a></p></details>
+</section>
+</div></main>
+<footer><div class="wrap"><a href="https://niege9292.github.io/">八步赶蝉 · Niege</a><a href="#privacy">隐私说明</a><a href="https://niege9292.github.io/products/">更多工具</a><a href="../../collaboration/">联系与合作</a><a href="../../en/tools/video-file-saver/" lang="en">EN</a></div></footer>
+<dialog id="details"><form method="dialog"><button aria-label="关闭">×</button></form><div id="inside"></div></dialog>
+</body></html>

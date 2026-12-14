@@ -533,6 +533,12 @@ APPS = {
 
 def tool_app(locale, item):
     route = app_route(item)
+    if item["app"] == "video" and locale == "zh":
+        # Keep the full downloader usable at its original Pages URL.
+        canonical = f"{SITE_URL}/{route}"
+        template = (ROOT / "source" / "video-saver.html").read_text(encoding="utf-8")
+        return template.replace("{canonical}", escape(canonical)).replace(
+            "{en_url}", escape(f"{SITE_URL}/en/{route}"))
     render, scripts, style = APPS[item["app"]]
     base = local_links(locale, route)["up"]
     ui = TEXT[locale]
