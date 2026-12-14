@@ -31,10 +31,10 @@ function select(key){
  const tab=$('[data-p="'+key+'"]');
  all('[data-p]').forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));
  $('#platform-name').replaceChildren(tab.firstElementChild.cloneNode(true),document.createTextNode(title));
- $('#headline').textContent='免费'+title+'下载工具';
+ $('#headline').textContent=title+'下载工具';
  document.title=$('#headline').textContent+' · 八步赶蝉';
- $('#intro').textContent=wx?'粘贴视频号分享链接，保存视频、图集或封面。':key==='web'?'粘贴视频文件链接或包含视频的公开网页地址。':key==='bili'?'粘贴 B 站公开视频链接，分 P 视频请复制对应分集的网址。':'粘贴'+short+'公开作品链接，查看可下载的文件。';
- $('#examples').hidden=!wx;$('#guide').hidden=!wx;$('.meta .gethelp').hidden=!wx;
+ $('#intro').textContent=wx?'输入你有权保存的公开作品链接，预览视频、图集或封面。':key==='web'?'粘贴视频文件链接或包含视频的公开网页地址。':key==='bili'?'粘贴 B 站公开视频链接，分 P 视频请复制对应分集的网址。':'粘贴'+short+'公开作品链接，查看可下载的文件。';
+ $('#jump-guide').hidden=!wx;$('#tutorials').hidden=!wx;$('#guide').hidden=!wx;$('.meta .gethelp').hidden=!wx;
  $('.guide-link').href=wx?'#guide':'#faq';
  $('.guide-link').lastChild.textContent=wx?'使用教程':'常见问题';
  if(wx)$('#hint').replaceChildren('手机微信点分享，在下排向左滑动找到「复制链接」。',button('查看图解',null,'gethelp'));
@@ -59,12 +59,6 @@ input.oninput=()=>{reset();resize();const x=extract(input.value);if(x&&x.key!==p
 input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}};
 $('#clear').onclick=()=>{input.value='';input.oninput();input.focus()};
 $('#paste').onclick=async()=>{try{const text=await navigator.clipboard.readText();if(!text)throw Error();input.value=text.slice(0,12000);input.oninput();input.focus()}catch{input.focus();message('请在输入框里长按粘贴，电脑可用 ⌘V 或 Ctrl+V。')}};
-for(const card of all('.cases article')){
- const link='https://weixin.qq.com/sph/'+card.dataset.id;
- const act=el('div',null,'actions');
- const run=()=>{input.value=link;input.oninput();form.requestSubmit();$('.workspace').scrollIntoView({block:'center',behavior:'smooth'})};
- act.append(button('用这条试试',run),anchor('查看原帖',link));card.append(act);card.querySelector('.poster').onclick=run
-}
 const path=v=>typeof v==='string'&&/^\/download\/(?:source|image|bilibili)\/[\w.=?&-]+$/.test(v)?origin+v:'';
 function previewImage(url){const img=el('img');img.src=url+'?view';img.alt='图片预览';img.onerror=()=>{img.replaceWith(el('p','图片已经失效，请重新解析。'))};inside.replaceChildren(el('h2','图片预览'),img);modal.showModal()}
 function render(data,source){
@@ -103,13 +97,14 @@ form.onsubmit=async e=>{
  e.preventDefault();if(submit.disabled)return;reset();
  const x=extract(input.value);
  if(!x){message('没有识别到作品链接，请粘贴完整网址或带网址的分享文字。','error');note.append(button('查看图解',showGuide));input.focus();return}
+ if(!$('#rights').checked){message('请先阅读使用条款并确认授权。','error');return}
  if(platform!==x.key)select(x.key);
  const run=generation;pending=new AbortController();const controller=pending;
  const timer=setTimeout(()=>controller.abort(),39000);
  submit.disabled=true;form.setAttribute('aria-busy','true');submit.lastElementChild.textContent='解析中';
  message('正在读取公开作品，请稍候…','busy');
  try{
-   const r=await fetch(origin+'/api/prepare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:x.url}),signal:controller.signal});
+   const r=await fetch(origin+'/api/prepare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:x.url,authorized:$('#rights').checked}),signal:controller.signal});
    const d=await r.json().catch(()=>({error:'服务暂时没有返回数据，请稍后重试。'}));if(run!==generation)return;
    if(!r.ok||d.error)throw Error(d.error||'暂时无法读取作品。');
    message();render(d,x.url)
@@ -117,11 +112,11 @@ form.onsubmit=async e=>{
    if(run!==generation)return;
    message(err.name==='AbortError'?'来源响应超时，请稍后重试。':err instanceof TypeError?'网络连接失败，请检查网络后重试。':err.message,'error');
    note.append(button('重试',()=>form.requestSubmit()));
-   if(x.key==='wx')note.append(button('复制原链接',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(x.url);b.textContent='已复制'}catch{input.select()}}),anchor('备用解析入口','https://cunyinghe.com/wechat-channels-video-download'));
-   if(x.key==='bili')note.append(anchor('试用 BiliDL','https://bilidl.com/'));
+   if(x.key==='wx')note.append(button('复制原链接',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(x.url);b.textContent='已复制'}catch{input.select()}}));
+   if(/停用/.test(err.message))note.append(anchor('版权投诉与申诉','#report'));
  }finally{clearTimeout(timer);if(run===generation){submit.disabled=false;submit.lastElementChild.textContent='解析作品';form.removeAttribute('aria-busy')}}
 };
-if(['#local-video','#developer'].includes(location.hash))$(location.hash).open=true;
+
 if(!matchMedia('(max-width:740px)').matches)changeDevice($('#guide .lesson'),'mac');
 select('wx');
 
@@ -159,4 +154,23 @@ async function bundle(images,b){
  }catch{b.textContent='重试打包';message('图片过大或已失效，请单张保存，或重新解析。','error')}finally{b.disabled=false}
 }
 
-$('a[href="#privacy"]').onclick=()=>$('#privacy').open=true;
+function revealPolicy(){
+ const name=location.hash.slice(1);
+ if(['terms','privacy','report'].includes(name)){
+   const panel=document.getElementById(name);panel.open=true;panel.scrollIntoView()
+ }
+}
+window.addEventListener('hashchange',revealPolicy);
+all('a[href="#terms"],a[href="#report"],a[href="#privacy"]').forEach(a=>a.onclick=()=>document.getElementById(a.hash.slice(1)).open=true);
+revealPolicy();
+$('#copy-report').onclick=async()=>{
+ const template=['版权投诉','原作网址：','需停用的公开分享链接：','侵权情况：','权属或授权证明（请附上）：','姓名及联系方式：','我确认上述材料真实有效。'].join('\n');
+ try{await navigator.clipboard.writeText(template);$('#report-note').textContent='已复制。请点「联系站长」，填写后通过微信发送。'}
+ catch{$('#report-note').style.whiteSpace='pre-line';$('#report-note').textContent=template}
+};
+function metric(name){
+ if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
+ fetch(origin+'/api/event?name='+name,{method:'POST',mode:'cors',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{})
+}
+if(document.visibilityState==='visible')metric('visit');
+else document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')metric('visit')},{once:true});

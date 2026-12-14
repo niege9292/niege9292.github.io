@@ -11,11 +11,13 @@
 <meta property="og:title" content="微信视频号下载工具 · 八步赶蝉">
 <meta property="og:url" content="https://niege9292.github.io/tools/video-file-saver/">
 <title>微信视频号下载工具 · 八步赶蝉</title>
-<meta name="description" content="免费解析微信视频号公开分享链接，下载视频、图集和封面。手机与 Mac 复制链接图解，支持整段分享文字和公开视频网址。">
+<meta name="description" content="保存本人或经授权的公开视频、图集和封面。附手机与 Mac 分享链接图解，支持本地转写、字幕和文章初稿导出。">
 <meta name="theme-color" content="#f5fbf8">
 <link rel="canonical" href="https://niege9292.github.io/tools/video-file-saver/">
-<link rel="stylesheet" href="../../assets/video-saver/styles.css?v=22">
-<script src="../../assets/video-saver/app.js?v=22" defer></script>
+<link rel="stylesheet" href="../../assets/video-saver/styles.css?v=31">
+<script src="../../assets/video-saver/app.js?v=31" defer></script>
+<script src="../../assets/video-saver/creator.js?v=31" defer></script>
+<meta name="referrer" content="no-referrer">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -44,8 +46,9 @@
 <main id="tool">
 <section class="hero"><div class="wrap center">
 <div class="eyebrow" id="platform-name"><svg><use href="#wx"/></svg>微信视频号</div>
-<h1 id="headline">免费微信视频号下载工具</h1>
-<p class="lede" id="intro">粘贴视频号分享链接，保存视频、图集或封面。</p>
+<h1 id="headline">微信视频号下载工具</h1>
+<p class="lede" id="intro">输入你有权保存的公开作品链接，预览视频、图集或封面。</p>
+<div class="jump"><a href="#video-url">保存作品</a><a href="#creator">转文字与字幕</a><a href="#guide" id="jump-guide">复制链接图解</a></div>
 <div class="workspace">
 <form id="download-form">
 <div class="entry"><svg><use href="#link"/></svg><textarea rows="1" id="video-url" aria-label="作品分享链接" placeholder="粘贴分享链接或整段文案" maxlength="12000" spellcheck="false"></textarea>
@@ -53,6 +56,8 @@
 <div class="buttons"><button id="paste" type="button"><svg><use href="#copy"/></svg>粘贴</button>
 <button class="primary" id="submit-button"><svg><use href="#down"/></svg><span>解析作品</span></button></div>
 </form>
+<div class="consent"><input type="checkbox" id="rights" form="download-form" required><div><label for="rights">我拥有作品或已获授权，来源允许保存。我同意</label><a href="#terms">使用条款</a>和<a href="#privacy">隐私说明</a>，并同意将社交平台的公开链接交由 <a href="https://api.bugpk.com/doc-wxsph.html" target="_blank" rel="noreferrer">BugPk</a> 解析。</div></div>
+<div class="boundary"><strong>使用与版权提示</strong>　公开可见不代表可以下载或转载。请勿解析私密、付费或禁止下载的内容，请勿绕过保护措施、批量搬运或擅自商用。<br>本站与微信等平台无官方关联，文件清晰度和可用性取决于来源。发现侵权请<a href="#report">提交投诉</a>。</div>
 <div class="meta"><span>免费使用<i></i>无需登录<i></i>仅限公开作品</span><button type="button" class="gethelp"><svg><use href="#help"/></svg>找不到「复制链接」？</button></div>
 <div role="status" aria-live="polite" id="status" hidden></div>
 <div id="result" hidden></div>
@@ -61,16 +66,26 @@
 <p class="hint" id="hint">手机微信点分享，在下排向左滑动找到「复制链接」。<button class="gethelp">查看图解</button></p>
 </div></section>
 <div class="wrap content">
-<section id="examples"><div class="section-title"><h2>视频号下载示例</h2><span>点选示例，试试解析效果</span></div>
-<div class="cases">
-<article data-id="A6i8WtBsI"><div class="poster"><img src="../../assets/media/video-saver/bridge.jpg" alt="花江峡谷大桥"><span>05:02</span></div>
-<div class="case-body"><small><svg><use href="#wx"/></svg>动静贵州</small><h3>花江峡谷大桥通车前，乡亲们走上了桥</h3><p>MP4 · 1024 × 576 · 45.0 MB</p></div></article>
-<article data-id="A8XhdWo7wn"><div class="poster"><img src="../../assets/media/video-saver/light.jpg" alt="西浦校园灯光展"><span>00:45</span></div>
-<div class="case-body"><small><svg><use href="#wx"/></svg>西交利物浦大学</small><h3>当灯光点亮校园，西浦二十周年光影展</h3><p>MP4 · 1024 × 576 · 5.15 MB</p></div></article>
-<article data-id="ABF0vJxf9e"><div class="poster"><img src="../../assets/media/video-saver/design.jpg" alt="科技产品网站设计"><span>01:04</span></div>
-<div class="case-body"><small><svg><use href="#wx"/></svg>1PX-搞钱艺术家</small><h3>科技产品官网的高级感从何而来？</h3><p>MP4 · 720 × 1280 · 3.09 MB</p></div></article>
-</div>
-</section>
+<section id="examples" class="sample">
+<video preload="metadata" controls muted playsinline loop src="https://shizhen-studio.congenialledge4.chatgpt.site/orbit.mp4#t=0.1" aria-label="本站原创动画，三颗卫星沿不同轨道绕行"></video>
+<div><small>八步赶蝉原创 · 06 秒</small><h2>行星与三颗卫星</h2><p>用这段无声动画试试下载，或用配套解说词练习制作字幕。</p>
+<div class="toolrow"><a href="https://shizhen-studio.congenialledge4.chatgpt.site/sample.mp4" download="orbit.mp4">下载 MP4</a><button id="try-script">试排字幕</button></div>
+<p class="fileinfo">960 × 540 · 187 KB · 本站直供样片</p></div></section>
+<section id="creator">
+<div class="section-title"><h2>创作者工作台</h2><span>免费 · 在浏览器内处理</span></div>
+<div class="desk">
+<div class="toolrow"><label class="pick">选择本地文件<input id="local" type="file" accept="audio/*,video/*,.srt,.vtt,.txt"></label>
+<span id="filename">音视频、SRT、VTT 或 TXT</span></div>
+<div id="speech" hidden><div class="toolrow"><select id="language" aria-label="语音语言"><option value="chinese">中文</option><option value="english">英语</option></select><button id="recognize">加载模型并转文字</button><button id="stop" hidden>取消</button></div>
+<p>建议用电脑。支持 5 分钟、80 MB 以内的浏览器可解码文件。首次识别需从 jsDelivr 和 Hugging Face 下载约百 MB 的程序和模型，网络受限时可改用字幕导入。音频在本机识别。</p></div>
+<p role="status" id="progress"></p>
+<label for="script">解说词或带时间轴的字幕</label>
+<textarea id="script" rows="6" maxlength="100000" placeholder="在这里粘贴文字，也可以导入字幕文件。导出文章时会去掉时间码，按段落整理。"></textarea>
+<div class="toolrow"><label>纯文本时长（秒） <input id="seconds" type="number" min="1" max="36000" step="0.1" placeholder="如 60"></label><input id="article-title" placeholder="文章标题（选填）" aria-label="文章标题" maxlength="80"></div>
+<p>已有字幕保留原时间轴。纯文本按字数估算时间，请对照原片校准。文章初稿仅做文字分段和排版。离开前请先导出。</p>
+<div class="toolrow"><button data-output="txt">导出文字 TXT</button><button data-output="srt">导出字幕 SRT</button><button data-output="md">公众号初稿 MD</button></div>
+<p id="feedback" role="status"></p>
+</div></section>
 <section id="guide"><h2>视频号的链接在哪里？</h2>
 <div class="lesson">
 <div><div class="tabs"><button data-device="phone" aria-pressed="true">手机微信</button><button data-device="mac" aria-pressed="false">Mac / 电脑</button></div>
@@ -83,15 +98,23 @@
 <div class="mac" hidden><div class="pop"><b><svg><use href="#send"/></svg> 转发给朋友</b><span>分享到朋友圈</span><span>收藏</span></div><p>只有这三项时，转到手机复制</p></div>
 </div>
 </div></section>
+<section id="tutorials"><h2>视频号实用指南</h2><div class="lessons">
+<a href="./copy-link/">视频号链接在哪里复制？</a>
+<a href="./missing-link/">为什么看不到「复制链接」？</a>
+<a href="./computer/">微信视频号怎么下载到电脑？</a>
+<a href="./mac/">Mac 怎么保存视频号 MP4？</a>
+<a href="./album/">怎么下载到手机相册？</a>
+</div></section>
 <section id="faq"><h2>常见问题</h2>
 <details><summary>为什么发到电脑上的是一张卡片？</summary><p>直接转发会生成视频卡片。请在手机上打开卡片，点分享，找到「复制链接」后，把网址作为文字发到电脑。如果没有这个选项，可以更新微信再查看，部分作品可能不提供链接。</p></details>
 <details><summary>可以下载 1080p 视频吗？</summary><p>清晰度取决于平台返回的文件。预览能读取尺寸时会显示实际分辨率，无法读取时只列出已知信息。部分分享页只提供封面。</p></details>
 <details><summary>下载的视频在哪里？链接能保留多久？</summary><p>在浏览器的下载记录或 Mac 的「下载」文件夹中查看。临时下载链接 10 分钟后失效，重新解析即可。</p></details>
-<details id="privacy"><summary>哪些链接可以用？如何处理我的链接？</summary><p>可提交单条公开作品、公开网页或视频直链。视频号等社交平台链接会交给 <a href="https://api.bugpk.com/doc-wxsph.html" rel="noreferrer" target="_blank">BugPk 公开解析服务</a> 处理。B 站和普通网页由本站尝试直接读取。请勿提交包含私人信息、登录凭证或访问令牌的链接。仅保存有权下载的内容。</p></details>
-<details id="local-video"><summary>没有链接，或 B 站无法访问怎么办？</summary><p>没有链接时，优先使用原平台的保存功能。桌面工具 <a href="https://github.com/putyy/res-downloader/releases/latest">res-downloader</a> 需要配置网络代理，使用前请阅读<a href="https://res.putyy.com/guide/troubleshooting.html#手机如何接入">接入说明</a>并评估证书权限。B 站可试用 <a href="https://bilidl.com/">BiliDL</a> 或 <a href="https://github.com/ScottSloan/Bili23-Downloader/releases/latest">Bili23-Downloader</a>。</p></details>
-<details id="developer"><summary>开发者选项</summary><p>旧版桌面助手需要 Python 3。<a href="https://shizhen-studio.congenialledge4.chatgpt.site/assets/shizhen-desktop.zip" download>下载源码包</a> · <a href="https://shizhen-studio.congenialledge4.chatgpt.site/#developer" target="_blank" rel="noreferrer">查看桌面助手选项</a></p></details>
+<details id="terms"><summary>使用条款</summary><p>仅限本人作品或已获相应授权且来源允许保存的公开内容。请优先使用平台自带的下载功能。请勿提交私密、付费、受限内容，勿绕过技术保护、批量采集或擅自转载。能打开链接不代表获得复制或商用权。发现违规会停用相关链接。</p><p>本站独立运营，与各平台无官方合作关系。基础功能免费，暂未开通付款。文件可用性、格式及清晰度取决于来源。语音识别可能有误，发布前请校对。</p></details>
+<details id="privacy"><summary>隐私说明</summary><p>八步赶蝉提供本工具。粘贴内容在浏览器中提取网址，点击解析后才发到本站服务端。视频号只发送公开 sph 地址。视频号、小红书、抖音、快手、知乎和 TikTok 的网址会转交 <a href="https://api.bugpk.com/doc-wxsph.html" rel="noreferrer" target="_blank">BugPk 解析服务</a>，以获取作品信息和媒体地址。B 站及普通网页由服务端访问来源。不同意可使用本地工作台。切勿提交含私人信息、口令或访问令牌的链接。</p><p>解析结果在内存中短时复用，最长 3 分钟内可命中。下载凭证有效期 10 分钟。本站统计表仅按北京时间汇总访问、解析、下载响应、工具使用和调研次数，保留近 90 天，不写入原链接、文件、IP 或访客标识。为执行下架，另保留被停用网址的摘要至解除限制。</p><p>工作台在此浏览器处理文件和文字，启动转写才会请求 jsDelivr 和 Hugging Face 的程序与模型。托管方、来源及第三方服务可能处理网络请求信息，相关日志期限由各服务方决定。投诉材料仅用于核实和处置，处理完毕后删除不再需要的材料。查询、更正或删除请<a href="https://niege9292.github.io/collaboration/">联系站长</a>。</p></details>
+<details id="report"><summary>版权投诉与申诉</summary><p>权利人请提供原作品网址、涉诉分享链接、权属或授权证明及有效联系方式，通过站长微信私下发送。请遮盖无关信息，无需发送账号密码。收到有效通知后核验并及时停用相关链接。被误拦截的用户可通过同一渠道提供授权依据申请恢复。</p>
+<div class="toolrow"><button id="copy-report">复制投诉模板</button><a href="https://niege9292.github.io/collaboration/" target="_blank" rel="noreferrer">联系站长</a></div><p id="report-note" role="status"></p></details>
 </section>
 </div></main>
-<footer><div class="wrap"><a href="https://niege9292.github.io/">八步赶蝉 · Niege</a><a href="#privacy">隐私说明</a><a href="https://niege9292.github.io/products/">更多工具</a><a href="../../collaboration/">联系与合作</a><a href="../../en/tools/video-file-saver/" lang="en">EN</a></div></footer>
+<footer><div class="wrap"><a href="https://niege9292.github.io/">八步赶蝉 · Niege</a><a href="#terms">使用条款</a><a href="#privacy">隐私说明</a><a href="#report">版权投诉与申诉</a><a href="../../collaboration/">联系与合作</a><a href="../../en/tools/video-file-saver/" lang="en">EN</a></div></footer>
 <dialog id="details"><form method="dialog"><button aria-label="关闭">×</button></form><div id="inside"></div></dialog>
 </body></html>

@@ -18,7 +18,8 @@ from compress_view import compress_view
 from seal_view import seal_view
 from reset_view import reset_view
 from usage_view import render_usage
-from video_view import VIDEO_SITE, video_view
+from video_view import VIDEO_SITE, VIDEO_DETAIL, video_view
+from video_guides import guide_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs"
@@ -447,6 +448,8 @@ def creator_entry(base, item):
 
 
 def item_detail(locale, item, group):
+    if item.get("app") == "video":
+        item = {**item, **VIDEO_DETAIL}
     ui = TEXT[locale]
     route = f"{group}/{item['slug']}/"
     base = local_links(locale, route)["up"]
@@ -554,6 +557,8 @@ def tool_app(locale, item):
 
 
 def output_pages(locale, preview_wechat):
+    if locale == "zh":
+        yield from guide_pages(SITE_URL)
     yield from (
         (HOME, home(locale)), ("products/", products(locale)), ("articles/", archive(locale)),
         ("works/", works(locale)), ("lab/", lab(locale)), ("collaboration/", collaboration(locale, preview_wechat)),
