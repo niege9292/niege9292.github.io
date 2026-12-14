@@ -33,12 +33,11 @@ function select(key){
  $('#platform-name').replaceChildren(tab.firstElementChild.cloneNode(true),document.createTextNode(title));
  $('#headline').textContent=title+'下载工具';
  document.title=$('#headline').textContent+' · 八步赶蝉';
- $('#intro').textContent=wx?'输入你有权保存的公开作品链接，预览视频、图集或封面。':key==='web'?'粘贴视频文件链接或包含视频的公开网页地址。':key==='bili'?'粘贴 B 站公开视频链接，分 P 视频请复制对应分集的网址。':'粘贴'+short+'公开作品链接，查看可下载的文件。';
- $('#jump-guide').hidden=!wx;$('#tutorials').hidden=!wx;$('#guide').hidden=!wx;$('.meta .gethelp').hidden=!wx;
+ $('#intro').textContent=wx?'粘贴分享链接，保存视频、图集或封面。免费，无需登录。':key==='web'?'粘贴视频文件链接或包含视频的公开网页地址。':key==='bili'?'粘贴 B 站公开视频链接，分 P 视频请复制对应分集的网址。':'粘贴'+short+'公开作品链接，查看可下载的文件。';
+ $('#tutorials').hidden=!wx;$('#guide').hidden=!wx;$('.quick-links .gethelp').hidden=!wx;
+ $('#resolver-notice').hidden=key==='web'||key==='bili';
  $('.guide-link').href=wx?'#guide':'#faq';
  $('.guide-link').lastChild.textContent=wx?'使用教程':'常见问题';
- if(wx)$('#hint').replaceChildren('手机微信点分享，在下排向左滑动找到「复制链接」。',button('查看图解',null,'gethelp'));
- else $('#hint').textContent=key==='web'?'支持 MP4、WebM、MOV 等公开文件。':'打开单条作品，在分享菜单复制链接，或直接粘贴分享文字。';
  input.placeholder=wx?'粘贴分享链接或整段文案':'粘贴'+short+'链接或分享文字';
 }
 all('[data-p]').forEach(t=>t.onclick=()=>{reset();input.value='';resize();select(t.dataset.p);input.focus()});
@@ -154,8 +153,19 @@ async function bundle(images,b){
  }catch{b.textContent='重试打包';message('图片过大或已失效，请单张保存，或重新解析。','error')}finally{b.disabled=false}
 }
 
+function showCreator(open){
+ $('#creator').hidden=!open;
+ $('#open-creator').setAttribute('aria-expanded',String(open));
+ if(open)$('#creator').scrollIntoView({block:'start'});
+}
+$('#open-creator').onclick=e=>{
+ if(location.hash==='#creator'){e.preventDefault();showCreator(true)}
+};
+$('#close-creator').onclick=()=>{showCreator(false);input.focus({preventScroll:true})};
 function revealPolicy(){
  const name=location.hash.slice(1);
+ if(name==='creator'){showCreator(true);return}
+ if(!name||name==='video-url')showCreator(false);
  if(['terms','privacy','report'].includes(name)){
    const panel=document.getElementById(name);panel.open=true;panel.scrollIntoView()
  }

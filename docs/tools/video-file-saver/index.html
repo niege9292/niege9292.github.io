@@ -14,9 +14,9 @@
 <meta name="description" content="保存本人或经授权的公开视频、图集和封面。附手机与 Mac 分享链接图解，支持本地转写、字幕和文章初稿导出。">
 <meta name="theme-color" content="#f5fbf8">
 <link rel="canonical" href="https://niege9292.github.io/tools/video-file-saver/">
-<link rel="stylesheet" href="../../assets/video-saver/styles.css?v=31">
-<script src="../../assets/video-saver/app.js?v=31" defer></script>
-<script src="../../assets/video-saver/creator.js?v=31" defer></script>
+<link rel="stylesheet" href="../../assets/video-saver/styles.css?v=32">
+<script src="../../assets/video-saver/app.js?v=32" defer></script>
+<script src="../../assets/video-saver/creator.js?v=32" defer></script>
 <meta name="referrer" content="no-referrer">
 </head>
 <body>
@@ -47,8 +47,7 @@
 <section class="hero"><div class="wrap center">
 <div class="eyebrow" id="platform-name"><svg><use href="#wx"/></svg>微信视频号</div>
 <h1 id="headline">微信视频号下载工具</h1>
-<p class="lede" id="intro">输入你有权保存的公开作品链接，预览视频、图集或封面。</p>
-<div class="jump"><a href="#video-url">保存作品</a><a href="#creator">转文字与字幕</a><a href="#guide" id="jump-guide">复制链接图解</a></div>
+<p class="lede" id="intro">粘贴分享链接，保存视频、图集或封面。免费，无需登录。</p>
 <div class="workspace">
 <form id="download-form">
 <div class="entry"><svg><use href="#link"/></svg><textarea rows="1" id="video-url" aria-label="作品分享链接" placeholder="粘贴分享链接或整段文案" maxlength="12000" spellcheck="false"></textarea>
@@ -56,33 +55,33 @@
 <div class="buttons"><button id="paste" type="button"><svg><use href="#copy"/></svg>粘贴</button>
 <button class="primary" id="submit-button"><svg><use href="#down"/></svg><span>解析作品</span></button></div>
 </form>
-<div class="consent"><input type="checkbox" id="rights" form="download-form" required><div><label for="rights">我拥有作品或已获授权，来源允许保存。我同意</label><a href="#terms">使用条款</a>和<a href="#privacy">隐私说明</a>，并同意将社交平台的公开链接交由 <a href="https://api.bugpk.com/doc-wxsph.html" target="_blank" rel="noreferrer">BugPk</a> 解析。</div></div>
-<div class="boundary"><strong>使用与版权提示</strong>　公开可见不代表可以下载或转载。请勿解析私密、付费或禁止下载的内容，请勿绕过保护措施、批量搬运或擅自商用。<br>本站与微信等平台无官方关联，文件清晰度和可用性取决于来源。发现侵权请<a href="#report">提交投诉</a>。</div>
-<div class="meta"><span>免费使用<i></i>无需登录<i></i>仅限公开作品</span><button type="button" class="gethelp"><svg><use href="#help"/></svg>找不到「复制链接」？</button></div>
+<div class="consent">
+<input type="checkbox" id="rights" form="download-form" required aria-labelledby="consent-text">
+<div id="consent-text"><label for="rights">我确认有权保存该公开作品，同意</label><a href="#terms">使用条款</a>和<a href="#privacy">隐私说明</a><span id="resolver-notice">，并同意由 <a href="https://api.bugpk.com/doc-wxsph.html" target="_blank" rel="noreferrer">BugPk</a> 解析分享链接</span>。</div>
+</div>
 <div role="status" aria-live="polite" id="status" hidden></div>
 <div id="result" hidden></div>
 </div>
 <noscript>请启用 JavaScript 后解析链接。</noscript>
-<p class="hint" id="hint">手机微信点分享，在下排向左滑动找到「复制链接」。<button class="gethelp">查看图解</button></p>
+<div class="quick-links">
+<button type="button" class="gethelp"><svg><use href="#help"/></svg>找不到「复制链接」？</button>
+<a href="#creator" id="open-creator" aria-controls="creator" aria-expanded="false">转文字与字幕</a>
+<a href="#report">版权投诉</a>
+</div>
 </div></section>
 <div class="wrap content">
-<section id="examples" class="sample">
-<video preload="metadata" controls muted playsinline loop src="https://shizhen-studio.congenialledge4.chatgpt.site/orbit.mp4#t=0.1" aria-label="本站原创动画，三颗卫星沿不同轨道绕行"></video>
-<div><small>八步赶蝉原创 · 06 秒</small><h2>行星与三颗卫星</h2><p>用这段无声动画试试下载，或用配套解说词练习制作字幕。</p>
-<div class="toolrow"><a href="https://shizhen-studio.congenialledge4.chatgpt.site/sample.mp4" download="orbit.mp4">下载 MP4</a><button id="try-script">试排字幕</button></div>
-<p class="fileinfo">960 × 540 · 187 KB · 本站直供样片</p></div></section>
-<section id="creator">
-<div class="section-title"><h2>创作者工作台</h2><span>免费 · 在浏览器内处理</span></div>
+<section id="creator" hidden aria-labelledby="creator-title">
+<div class="section-title"><h2 id="creator-title">转文字与字幕</h2><a id="close-creator" href="#video-url">收起</a></div>
 <div class="desk">
 <div class="toolrow"><label class="pick">选择本地文件<input id="local" type="file" accept="audio/*,video/*,.srt,.vtt,.txt"></label>
-<span id="filename">音视频、SRT、VTT 或 TXT</span></div>
+<span id="filename">音视频、SRT、VTT 或 TXT · 本机处理</span></div>
 <div id="speech" hidden><div class="toolrow"><select id="language" aria-label="语音语言"><option value="chinese">中文</option><option value="english">英语</option></select><button id="recognize">加载模型并转文字</button><button id="stop" hidden>取消</button></div>
 <p>建议用电脑。支持 5 分钟、80 MB 以内的浏览器可解码文件。首次识别需从 jsDelivr 和 Hugging Face 下载约百 MB 的程序和模型，网络受限时可改用字幕导入。音频在本机识别。</p></div>
 <p role="status" id="progress"></p>
 <label for="script">解说词或带时间轴的字幕</label>
-<textarea id="script" rows="6" maxlength="100000" placeholder="在这里粘贴文字，也可以导入字幕文件。导出文章时会去掉时间码，按段落整理。"></textarea>
+<textarea id="script" rows="6" maxlength="100000" placeholder="粘贴文字，或选择本地文件导入。"></textarea>
 <div class="toolrow"><label>纯文本时长（秒） <input id="seconds" type="number" min="1" max="36000" step="0.1" placeholder="如 60"></label><input id="article-title" placeholder="文章标题（选填）" aria-label="文章标题" maxlength="80"></div>
-<p>已有字幕保留原时间轴。纯文本按字数估算时间，请对照原片校准。文章初稿仅做文字分段和排版。离开前请先导出。</p>
+<p>字幕保留原时间轴，纯文本按字数估算。文章仅做分段排版。离开前请导出。</p>
 <div class="toolrow"><button data-output="txt">导出文字 TXT</button><button data-output="srt">导出字幕 SRT</button><button data-output="md">公众号初稿 MD</button></div>
 <p id="feedback" role="status"></p>
 </div></section>

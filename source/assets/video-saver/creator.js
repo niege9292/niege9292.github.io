@@ -70,13 +70,6 @@ function speechWorker(){
    $('#recognize').disabled=false;$('#stop').hidden=true;progress.textContent='';
  }
  function replaceOK(){return !script.value.trim()||confirm('将替换当前编辑区的文字，是否继续？')}
- $('#try-script').onclick=()=>{
-   if(!replaceOK())return;
-   stop();local.value='';$('#speech').hidden=true;$('#filename').textContent='原创示例 · 行星与三颗卫星';
-   script.value='三颗卫星，围着一颗行星。\n看最里面那颗。\n它已经绕到了另一侧。';seconds.value=6;
-   $('#article-title').value='行星与三颗卫星';feedback.textContent='点击「导出字幕 SRT」即可试排。';
-   $('#creator').scrollIntoView();script.focus({preventScroll:true})
- };
  local.onchange=async()=>{
    stop();const file=local.files[0],id=seq;
    $('#speech').hidden=true;feedback.textContent='';$('#filename').textContent=file?.name||'未选择文件';
