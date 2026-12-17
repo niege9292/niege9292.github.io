@@ -338,6 +338,27 @@
       },
       "home_order": 25,
       "image": "media/tools/video-downloader.jpg"
+    },
+    {
+      "id": "WEB12",
+      "slug": "dispatch",
+      "kind": "web",
+      "title": {
+        "zh": "八步赶蝉 · 视频分发台",
+        "en": "Babu · Video Dispatch"
+      },
+      "description": {
+        "zh": "一次选择视频和文案，为六个平台准备投稿。Chrome 扩展可尝试填入上传表单，由你检查并发布。",
+        "en": "Prepare one video for six channels. An experimental Chrome extension helps fill upload forms for your review."
+      },
+      "status": "early",
+      "url": "https://niege9292.github.io/apps/dispatch",
+      "local_app": true,
+      "home_order": 40,
+      "first_step": {
+        "zh": "选择视频并勾选平台。使用分发功能前，请先安装扩展并登录对应创作者后台。",
+        "en": "Select a video and destinations. Install the extension and sign in to each creator site before sending."
+      }
     }
   ],
   "works": [

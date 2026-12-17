@@ -463,7 +463,7 @@ def item_detail(locale, item, group):
         body += f'<p><a class="button primary" href="{launch}">{ui["try_product"]}</a></p>'
     elif url:
         entry = creator_entry(base,item)
-        if item.get("local_app"):
+        if item.get("local_app") and not url.startswith(SITE_URL + "/apps/"):
             body += f'<div class="actions"><a class="button primary" href="{entry}">{ui["local_creator"]}</a> <a href="{escape(url)}" rel="noreferrer">{ui["original_site"]}</a></div>'
             if locale == "en":
                 body += f'<p class="muted">{ui["creator_language"]}</p>'

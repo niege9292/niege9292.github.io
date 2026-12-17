@@ -10,5 +10,9 @@
   "suishou-studio": {
     "origin": "https://suishou-studio.congenialledge4.chatgpt.site",
     "commit": "5f7f331660d8321fd239a7a1f92c0690fbd2836b"
+  },
+  "dispatch": {
+    "origin": "https://niege9292.github.io/apps/dispatch",
+    "version": "0.1.0"
   }
 }

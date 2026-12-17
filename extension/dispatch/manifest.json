@@ -1,0 +1,11 @@
+{
+ "manifest_version":3,"name":"八步赶蝉 · 分发助手","version":"0.1.0",
+ "description":"从八步赶蝉工作台向选定的创作者后台传送视频与文案。不会点击发布。",
+ "permissions":["storage"],
+ "background":{"service_worker":"worker.js"},
+ "action":{"default_title":"打开视频分发台"},
+ "content_scripts":[
+ {"matches":["https://niege9292.github.io/apps/dispatch/*"],"js":["sites.js","bridge.js"]},
+ {"matches":["https://channels.weixin.qq.com/*","https://creator.douyin.com/*","https://creator.xiaohongshu.com/*","https://member.bilibili.com/*","https://cp.kuaishou.com/*","https://studio.youtube.com/*"],"js":["receiver.js"]}
+ ]
+}
