@@ -152,7 +152,7 @@
           "en": "Fanqie Writer Center"
         }
       },
-      "home_order": 10,
+      "home_order": 40,
       "local_app": true
     },
     {
@@ -187,7 +187,7 @@
           "en": "Short Drama Creator Center"
         }
       },
-      "home_order": 30,
+      "home_order": 20,
       "local_app": true
     },
     {
@@ -215,7 +215,7 @@
         "zh": "以可复用的拍摄单、角色参考和发布包为核心。官网访客可先体验现成样片，即梦账号和生成额度由使用者自行管理。",
         "en": "The core workflow is a reusable shot list, character reference, and release package. Try the finished sample first. Your Jimeng account and generation allowance are managed separately."
       },
-      "home_order": 20,
+      "home_order": 30,
       "local_app": true
     },
     {
@@ -238,7 +238,7 @@
       },
       "image": "media/tools/quota-returned.jpg",
       "image_en": "media/tools/quota-returned-en.jpg",
-      "home_order": 30
+      "home_order": 20
     },
     {
       "id": "WEB08",
@@ -247,7 +247,7 @@
       "kind": "tool",
       "status": "available",
       "title": {
-        "zh": "URL 链接转二维码",
+        "zh": "URL链接转二维码",
         "en": "URL to QR Code Generator"
       },
       "description": {
@@ -260,7 +260,7 @@
       },
       "image": "media/tools/url-to-qr.jpg",
       "image_en": "media/tools/url-to-qr-en.jpg",
-      "home_order": 10,
+      "home_order": 30,
       "code_url": "https://github.com/niege9292/url-to-qr"
     },
     {
@@ -282,7 +282,7 @@
         "en": "Drop in a photo, enter a target file size and download the result."
       },
       "image": "media/tools/compression-sample.jpg",
-      "home_order": 20,
+      "home_order": 40,
       "code_url": "https://github.com/niege9292/local-image-compressor"
     },
     {
@@ -292,8 +292,8 @@
       "kind": "tool",
       "status": "available",
       "title": {
-        "zh": "在线印章生成器",
-        "en": "Online Stamp Maker"
+        "zh": "在线透明印章生成器",
+        "en": "Online Transparent Stamp Maker"
       },
       "description": {
         "zh": "为作品、藏书或工作室做一枚印章。修改题字、章形和印色，下载透明 PNG 或矢量 SVG。",
@@ -305,7 +305,7 @@
       },
       "image": "media/tools/seal-generator.jpg",
       "image_en": "media/tools/seal-generator-en.jpg",
-      "home_order": 40
+      "home_order": 50
     },
     {
       "id": "WEB11",
@@ -318,8 +318,8 @@
         "en": "Video Downloader"
       },
       "description": {
-        "zh": "粘贴网页网址或分享链接，下载可读取的公开视频。打开网页就能用，无需安装。",
-        "en": "Paste a page URL or share link to download accessible public video in your browser. No installation needed."
+        "zh": "粘贴网页网址或分享链接，下载获授权的公开视频、图集或封面。",
+        "en": "Save authorized public videos, photos and covers from shared links."
       },
       "first_step": {
         "zh": "粘贴网址或分享文字，点击「下载视频」。App 没有链接时，可按手机接入指南用开源桌面工具发现视频。",
@@ -336,7 +336,7 @@
         },
         "url": "https://shizhen-studio.congenialledge4.chatgpt.site/"
       },
-      "home_order": 25,
+      "home_order": 10,
       "image": "media/tools/video-downloader.jpg"
     },
     {
@@ -354,7 +354,7 @@
       "status": "early",
       "url": "https://niege9292.github.io/apps/dispatch",
       "local_app": true,
-      "home_order": 40,
+      "home_order": 10,
       "first_step": {
         "zh": "选择视频并勾选平台。使用分发功能前，请先安装扩展并登录对应创作者后台。",
         "en": "Select a video and destinations. Install the extension and sign in to each creator site before sending."
@@ -994,6 +994,76 @@
       "url": "https://mp.weixin.qq.com/s/kUHOrUnuf2onuF5gCZdbRg",
       "featured": false,
       "published_on": "2026-12-01",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A36",
+      "category": {
+        "zh": "行业观察",
+        "en": "Industry observations"
+      },
+      "title_original": "GPT-6.3 Astra 来了，OpenAI 够大方",
+      "title_en": "GPT-6.3 Astra Is Here, and OpenAI Is Feeling Generous",
+      "url": "https://mp.weixin.qq.com/s/Yn5gD8rRu2pmqJ81zXsYbg",
+      "featured": true,
+      "published_on": "2026-12-13",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A37",
+      "category": {
+        "zh": "效率技巧",
+        "en": "Productivity tips"
+      },
+      "title_original": "微信视频号的视频怎么下载",
+      "title_en": "How to Download a Video from WeChat Channels",
+      "url": "https://mp.weixin.qq.com/s/85uezhahIXD2BN0_FRV2ew",
+      "featured": true,
+      "published_on": "2026-12-15",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A38",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "甲方让画零下10℃，不许画雪",
+      "title_en": "The Client Asked Me to Draw −10°C Without Snow",
+      "url": "https://mp.weixin.qq.com/s/SPTQPOH1f0dF0InAjB6apA",
+      "featured": true,
+      "published_on": "2026-12-17",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A39",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "甲方要我画出40℃，还让把太阳给删了",
+      "title_en": "The Client Wanted 40°C, Then Asked Me to Remove the Sun",
+      "url": "https://mp.weixin.qq.com/s/GJBTWJCFmq_LdyL8lA7X4w",
+      "featured": false,
+      "published_on": "2026-12-17",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A40",
+      "category": {
+        "zh": "AI 实践",
+        "en": "AI practice"
+      },
+      "title_original": "别笑话甲方要求五彩斑斓的黑了",
+      "title_en": "Stop Laughing at Clients Who Ask for Colorful Black",
+      "url": "https://mp.weixin.qq.com/s/7FfVgrfb4SOrGGpYzuS1gw",
+      "featured": false,
+      "published_on": "2026-12-12",
       "reviewed_on": null,
       "historical": true
     }

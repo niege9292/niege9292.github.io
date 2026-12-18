@@ -2,17 +2,18 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+import json
 import re
 import sys
 
-from build import CATALOG, HAN, OUTPUT, page_path
+from build import ROOT, CATALOG, HAN, OUTPUT, page_path
 
 HAN_TEXT = re.compile(HAN)
 VISIBLE_ATTRIBUTES = ("alt", "aria-label", "title", "placeholder", "content")
 
 
 class Page(HTMLParser):
-    def __init__(self, path):
+    def __init__(self, path, markup=None):
         super().__init__()
         self.path = path
         self.ids = set()
@@ -20,7 +21,7 @@ class Page(HTMLParser):
         self.article_links = []
         self.lang = ""
         self.raw_text = None
-        self.feed(path.read_text(encoding="utf-8"))
+        self.feed(markup or path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -66,6 +67,15 @@ def check_site(output):
     pages = {path: Page(path) for path in output.rglob("*.html") if path.relative_to(output).parts[0] != "apps"}
     if not pages:
         raise ValueError("Build docs before checking")
+    bundle = json.loads((ROOT / "member-system/src/pages.json").read_text(encoding="utf-8"))
+    expected = {path.relative_to(output).as_posix() for path in output.rglob("*.html") if "data-tool=" in path.read_text(encoding="utf-8") and path != output / "member/index.html" and "/assets/membership.js" in path.read_text(encoding="utf-8")}
+    assert set(bundle) == expected and len(expected) >= 14
+    for relative, html in bundle.items():
+        path = output / relative
+        assert f'data-tool="{relative}"' in path.read_text(encoding="utf-8")
+        if not relative.startswith("apps/"):
+            pages[path].ids.update(Page(path, html).ids)
+            pages[path].refs.extend(Page(path, html).refs)
     for path, page in pages.items():
         relative = path.relative_to(output)
         expected_lang = "en" if relative.parts[0] == "en" else "zh-CN"
@@ -76,7 +86,7 @@ def check_site(output):
                 assert parsed.scheme == "https" and not asset, (relative, link)
                 continue
             assert not parsed.scheme, (relative, link)
-            target = (path.parent / parsed.path).resolve() if parsed.path else path
+            target = (output / parsed.path[1:]).resolve() if parsed.path.startswith("/") else (path.parent / parsed.path).resolve() if parsed.path else path
             if target.is_dir():
                 target /= "index.html"
             assert output in target.parents and target.is_file(), (relative, link)
@@ -95,7 +105,7 @@ def check_site(output):
     for item in apps:
         index = output / "apps" / item["slug"] / "index.html"
         assert index.is_file(), index
-        for link, asset in Page(index).refs:
+        for link, asset in Page(index, bundle[index.relative_to(output).as_posix()]).refs:
             if asset:
                 parsed = urlsplit(link)
                 assert not parsed.netloc and not parsed.scheme and (index.parent / parsed.path).is_file(), (index, link)

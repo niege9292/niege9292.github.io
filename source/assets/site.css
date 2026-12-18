@@ -16,7 +16,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 .top{border-bottom:1px solid var(--line)}
 .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--text);text-decoration:none;font-weight:750;white-space:nowrap}
-.mark{display:grid;place-items:center;background:var(--ink);color:var(--lime);width:32px;height:32px;border-radius:50%;font:650 15px var(--mono)}
+.mark{display:grid;place-items:center;background:var(--ink);color:var(--lime);width:36px;height:36px;border-radius:10px;font:650 15px var(--mono)}
 :root[data-theme=dark] .mark{border:1px solid #758b48}
 .navlinks,.controls,.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .navlinks a,.controls a{color:var(--text);font-size:.88rem;text-decoration:none}
@@ -288,13 +288,13 @@ p{margin-bottom:1rem}
 /* Personal homepage */
 .personal-home {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem 2rem;padding-block:clamp(26px,4.2vw,60px)}
 .personal-home h1 {font-size:clamp(2.2rem,5.2vw,4.2rem);letter-spacing:-.04em;margin-bottom:.75rem}
-.personal-home p {color:var(--muted);max-width:53ch;margin-bottom:1rem}
+.personal-home p {color:var(--muted);max-width:43em;margin-bottom:1rem}
 .personal-home .wechat-line {margin:0}
 .homepage .section {padding-block:clamp(24px,4vw,48px)}
 .homepage .section h2 {font-size:clamp(1.5rem,2.65vw,2.2rem)}
 .homepage .section h3 {font-size:1.12rem}
 .homepage .section-head {margin-bottom:1rem}
-.home-product-list {margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.home-product-list {margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem}
 .home-product-list li {min-width:0}
 .home-product-list a {display:flex;flex-direction:column;gap:.35rem;padding:.9rem 1rem;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--text)}
 .home-product-list a:hover {border-color:var(--accent)}
@@ -312,7 +312,7 @@ p{margin-bottom:1rem}
 .home-mini-card details summary {font-size:.87rem;color:var(--accent);font-weight:700;cursor:pointer}
 .home-mini-card .mini-qr {display:block;width:min(100%,160px);margin:.55rem 0}
 .mini-qr img {display:block;width:100%;height:auto;background:#fff}
-.home-creators .home-product-list {grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-creators .home-product-list {grid-template-columns:repeat(4,minmax(0,1fr))}
 .home-design {display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--line);border-radius:8px;text-decoration:none}
 .home-design h2 {margin:0;color:var(--text)}
 .home-design p {margin:.2rem 0;color:var(--muted)}
@@ -321,7 +321,7 @@ p{margin-bottom:1rem}
 .home-design-thumbs img {object-fit:cover;height:68px;width:78px;border-radius:4px}
 @media(max-width:940px) {
  .personal-home {grid-template-columns:1fr}
- .home-mini-list,.home-product-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-mini-list,.home-product-list,.home-creators .home-product-list {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:540px) {
  .home-mini-list,.home-creators .home-product-list {grid-template-columns:1fr}

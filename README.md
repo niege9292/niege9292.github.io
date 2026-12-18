@@ -1,4 +1,4 @@
-# 八步赶蝉 · Niege
+# 八步赶蝉
 
 独立开发者的产品实验室、知识档案和合作入口。[中文官网](https://niege9292.github.io/) · [English](https://niege9292.github.io/en/)
 
@@ -17,3 +17,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
 浏览器打开 `http://127.0.0.1:8000/`。源码和生成结果须一起提交。需要迁移时，可直接使用 `docs/` 作为静态托管平台的发布目录。
+
+## 通用会员
+
+[会员中心](https://babuchan-members.allangkang92.workers.dev/) · [开发与发布](AGENTS.md) · [支付后端](member-system/README.md)
+
+修改工具后需同步构建后端页面包并运行会员测试。静态预览可检查公开页，完整登录与授权需要正式域名和 Worker。

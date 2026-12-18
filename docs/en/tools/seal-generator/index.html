@@ -1,91 +1,9 @@
 <!doctype html>
-<html lang="en" translate="no" class="notranslate">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Online Stamp Maker · Niege</title>
-<meta name="description" content="Design a stamp for artwork, a bookplate or your studio. Edit the lettering, shape and ink, then export transparent PNG or SVG.">
-<link rel="canonical" href="https://niege9292.github.io/en/tools/seal-generator/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="en">
-<meta property="og:title" content="Online Stamp Maker · Niege">
-<meta property="og:description" content="Design a stamp for artwork, a bookplate or your studio. Edit the lettering, shape and ink, then export transparent PNG or SVG.">
-<meta property="og:url" content="https://niege9292.github.io/en/tools/seal-generator/">
-<link rel="alternate" hreflang="x-default" href="https://niege9292.github.io/tools/seal-generator/">
-<link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/seal-generator/">
-<link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/seal-generator/">
-<link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
-<script src="../../../assets/theme.js"></script>
-<link rel="stylesheet" href="../../../assets/site.css?v=20261208-archive">
-<link rel="stylesheet" href="../../../assets/seal-tool.css"><script defer src="../../../assets/seal-tool.js"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="nav wrap">
-<a class="brand notranslate" translate="no" href="../../../en/"><span class="mark" aria-hidden="true">N</span>Niege</a>
-<nav class="navlinks" aria-label="Main navigation"><a href="../../../en/products/">Products & Tools</a><a href="../../../en/articles/">Writing</a><a href="../../../en/works/">Design & Stickers</a><a href="../../../en/lab/">Lab</a><a href="../../../en/collaboration/">Contact</a><a href="../../../en/about/">About</a></nav>
-<div class="controls"><a hreflang="zh-CN" lang="en" href="../../../tools/seal-generator/">Chinese</a>
-<button class="theme" id="theme" type="button" data-light="Switch to light mode" data-dark="Switch to dark mode" aria-label="Switch to dark mode">☾</button></div>
-</div></header>
-<main id="main" class="wrap tool-workspace">
-<header class="workspace-intro"><a href="../../../en/products/#browser-tools">Online Tools & Websites</a>
-<h1>Online Stamp Maker</h1><p>Design a stamp for artwork, a bookplate or your studio. Edit the lettering, shape and ink, then export transparent PNG or SVG.</p></header>
-<noscript><p>Enable JavaScript to use this tool in your browser.</p></noscript><section id="seal-editor" data-lang="en" aria-label="Stamp editor">
-<div class="stamp-templates" role="group" aria-label="Stamp templates"><button type="button" data-stamp-template="studio" aria-pressed="true"><span class="stamp-swatch" aria-hidden="true"></span><span>Studio round</span></button><button type="button" data-stamp-template="library" aria-pressed="false"><span class="stamp-swatch" aria-hidden="true"></span><span>Bookplate oval</span></button><button type="button" data-stamp-template="artist" aria-pressed="false"><span class="stamp-swatch" aria-hidden="true"></span><span>Artist square</span></button></div>
-<div class="stamp-workspace">
-<div class="stamp-preview-panel">
-  <div class="stamp-worktop"><h2>Proof</h2><span id="stamp-dimensions"></span></div>
-  <div id="stamp-proof" role="img" aria-label="Current stamp preview"></div>
-  <div class="stamp-exports"><button type="button" id="stamp-png" class="button primary">Download PNG</button>
-  <button type="button" id="stamp-svg" class="button">Download SVG</button></div>
-  <p class="stamp-caption">Use transparent PNG in a document or SVG for scalable artwork.</p>
-  <p id="stamp-status" role="status"></p>
-</div>
-<div class="stamp-controls">
- <h2>Edit stamp</h2>
- <label for="stamp-name">Main inscription</label><input id="stamp-name" maxlength="48" type="text">
- <label for="stamp-caption">Center caption</label><input id="stamp-caption" maxlength="24" type="text">
- <label for="stamp-foot">Lower inscription</label><input id="stamp-foot" maxlength="32" type="text">
- <div class="stamp-pair">
- <div><label for="stamp-shape">Shape</label><select id="stamp-shape"><option value="round">Round</option><option value="oval">Oval</option><option value="square">Square</option></select></div>
- <div><label for="stamp-motif">Center mark</label><select id="stamp-motif"><option value="star">Star</option><option value="book">Open book</option><option value="leaf">Leaf</option><option value="diamond">Diamond</option><option value="none">None</option></select></div>
- </div>
- <div class="stamp-inks"><label for="stamp-ink">Ink</label>
- <div class="stamp-colors">
- <button type="button" data-ink="#b2382a" aria-label="Vermilion"></button>
- <button type="button" data-ink="#174d55" aria-label="Deep teal"></button>
- <button type="button" data-ink="#30333b" aria-label="Ink black"></button>
- <input id="stamp-ink" type="color" title="Custom ink color" value="#b2382a">
- </div></div>
- <details class="stamp-details"><summary>Size, type & finish</summary>
- <div class="stamp-pair"><div><label for="stamp-mm">Width (mm)</label><input type="number" id="stamp-mm" value="40" min="15" max="100" step="1"></div>
- <div><label for="stamp-type">Typeface</label><select id="stamp-type"><option value="serif">Serif</option><option value="sans">Sans serif</option></select></div></div>
- <label for="stamp-weight">Border weight</label><input id="stamp-weight" type="range" min="2" max="10" value="5">
- <div class="stamp-pair"><div><label for="stamp-texture">Finish</label><select id="stamp-texture"><option value="solid">Solid</option><option value="grain">Grain</option></select></div>
- <label class="stamp-check"><input type="checkbox" id="stamp-inner" checked>Double border</label></div>
- </details>
- <details class="stamp-details"><summary>Layout & borders</summary>
- <label for="stamp-border">Outer border</label>
- <select id="stamp-border"><option value="solid">Solid</option><option value="dash">Dashed</option><option value="none">None</option></select>
- <label for="stamp-lettering">Main text size (%) <output id="stamp-lettering-value" for="stamp-lettering">100</output></label><input id="stamp-lettering" type="range" min="65" max="135" step="1" value="100">
- <label for="stamp-markScale">Center mark size (%) <output id="stamp-markScale-value" for="stamp-markScale">100</output></label><input id="stamp-markScale" type="range" min="50" max="150" step="1" value="100">
- <label for="stamp-rotation">Rotation (°) <output id="stamp-rotation-value" for="stamp-rotation">0</output></label><input id="stamp-rotation" type="range" min="-15" max="15" step="1" value="0">
- </details>
- <details class="stamp-details" open><summary>Distress & blur</summary>
- <label for="stamp-wear">Worn ink intensity <output id="stamp-wear-value" for="stamp-wear">0</output></label><input id="stamp-wear" type="range" min="0" max="100" step="1" value="0">
- <label for="stamp-blur">Edge blur <output id="stamp-blur-value" for="stamp-blur">0</output></label><input id="stamp-blur" type="range" min="0" max="3" step="0.1" value="0">
- <label for="stamp-opacity">Ink opacity (%) <output id="stamp-opacity-value" for="stamp-opacity">100</output></label><input id="stamp-opacity" type="range" min="20" max="100" step="1" value="100">
- </details>
- <details class="stamp-details"><summary>Save or load a design</summary>
- <p>Save an editable copy of the text and styling as a template file.</p>
- <div class="stamp-exports"><button type="button" class="button" id="stamp-save">Save template</button>
- <label class="button stamp-load">Load template<input type="file" id="stamp-load" accept=".json,application/json"></label></div></details>
-</div></div></section></main>
-<footer class="footer"><div class="wrap footer-inner">
-<div><strong class="notranslate" translate="no">Niege</strong><p><a href="../../../en/about/">About</a><a href="../../../en/collaboration/">Contact</a><a href="https://github.com/niege9292" target="_blank" rel="noopener">GitHub</a></p></div>
-<div class="footer-nav">
-<nav aria-label="Quick tools" class="footer-tools"><a href="../../../en/tools/quota-returned/">AI Quota Watch · Codex Reset Alerts</a><a href="../../../en/tools/url-to-qr/">URL to QR Code Generator</a><a href="../../../en/tools/image-compressor/">Online Image Compressor</a><a href="../../../en/tools/seal-generator/">Online Stamp Maker</a><a href="../../../en/tools/video-file-saver/">Video Downloader</a></nav>
-<nav aria-label="Topics" class="footer-topics"><a href="../../../en/tools/quota-returned/#codex">ChatGPT</a><a href="../../../en/tools/quota-returned/#claude">Claude</a><a href="../../../en/products/">Products</a><a href="../../../en/works/#design">Design</a><a href="../../../en/products/#mini">WeChat Mini Programs</a><a href="../../../en/articles/#wechat-follow">WeChat</a><a href="../../../en/products/inkloom/">AI writing</a><a href="../../../en/works/#stickers">WeChat stickers</a><a href="../../../en/articles/">Writing</a><a href="https://www.cochrane.org/evidence" title="Cochrane" target="_blank" rel="noopener">Evidence-based medicine</a><a href="https://github.com/niege9292?tab=repositories" target="_blank" rel="noopener">Open-source tools</a></nav>
-</div></div></footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Transparent Stamp Maker</title><meta name="referrer" content="no-referrer">
+<link rel="icon" href="/assets/media/profile/cicada.webp">
+<style>body{font:16px/1.7 system-ui;margin:0;background:#f6f6ed;color:#202719}main{max-width:30rem;padding:2rem;margin:9vh auto}img{border-radius:16px}h1{font-size:clamp(25px,5vw,34px);line-height:1.3}button{font:inherit;font-weight:650;background:#184d3e;color:white;padding:12px 20px;border:0;border-radius:10px;cursor:pointer}a{color:#315746}p{margin:1.4rem 0;color:#54594c}</style>
+<script defer src="/assets/membership.js"></script></head>
+<body data-tool="en/tools/seal-generator/index.html"><main><img width="62" height="62" alt="Babuganchan" src="/assets/media/profile/cicada.webp">
+<h1>Online Transparent Stamp Maker</h1><p id="member-message" role="status">Checking membership…</p><button hidden id="member-start"></button>
+<p><a href="/en/">Home</a> · <a href="https://babuchan-members.allangkang92.workers.dev/">Membership</a></p></main></body></html>

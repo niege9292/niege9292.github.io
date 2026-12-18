@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="video-service" content="https://shizhen-studio.congenialledge4.chatgpt.site">
-<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/media/profile/cicada.webp" type="image/webp">
 <link rel="alternate" hreflang="en" href="{en_url}">
 <link rel="alternate" hreflang="zh-CN" href="{canonical}">
 <link rel="alternate" hreflang="x-default" href="{canonical}">
@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#f5fbf8">
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="../../assets/video-saver/styles.css?v=32">
-<script src="../../assets/video-saver/app.js?v=32" defer></script>
+<script src="../../assets/video-saver/app.js?v=33" defer></script>
 <script src="../../assets/video-saver/creator.js?v=32" defer></script>
 <meta name="referrer" content="no-referrer">
 </head>
@@ -30,7 +30,7 @@
 <symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l12-7z" fill="currentColor" stroke="none"/></symbol>
 </svg>
 <header><div class="wrap nav">
-<a class="brand" href="https://niege9292.github.io/"><span class="logo"><svg><use href="#down"/></svg></span>八步赶蝉</a>
+<a class="brand" href="https://niege9292.github.io/"><img class="logo" width="32" height="32" src="../../assets/media/profile/cicada.webp" alt="">八步赶蝉</a>
 <nav id="platforms" aria-label="下载平台">
 <button data-p="wx" aria-pressed="true"><svg><use href="#wx"/></svg>视频号</button>
 <button data-p="red"><i class="red">小红书</i>小红书</button>
@@ -47,7 +47,7 @@
 <section class="hero"><div class="wrap center">
 <div class="eyebrow" id="platform-name"><svg><use href="#wx"/></svg>微信视频号</div>
 <h1 id="headline">微信视频号下载工具</h1>
-<p class="lede" id="intro">粘贴分享链接，保存视频、图集或封面。免费，无需登录。</p>
+<p class="lede" id="intro">粘贴分享链接，保存视频、图集或封面。</p>
 <div class="workspace">
 <form id="download-form">
 <div class="entry"><svg><use href="#link"/></svg><textarea rows="1" id="video-url" aria-label="作品分享链接" placeholder="粘贴分享链接或整段文案" maxlength="12000" spellcheck="false"></textarea>
@@ -66,6 +66,7 @@
 <div class="quick-links">
 <button type="button" class="gethelp"><svg><use href="#help"/></svg>找不到「复制链接」？</button>
 <a href="#creator" id="open-creator" aria-controls="creator" aria-expanded="false">转文字与字幕</a>
+<a href="{members}" target="_blank" rel="noopener">会员中心 ↗</a>
 <a href="#report">版权投诉</a>
 </div>
 </div></section>
@@ -108,12 +109,12 @@
 <details><summary>为什么发到电脑上的是一张卡片？</summary><p>直接转发会生成视频卡片。请在手机上打开卡片，点分享，找到「复制链接」后，把网址作为文字发到电脑。如果没有这个选项，可以更新微信再查看，部分作品可能不提供链接。</p></details>
 <details><summary>可以下载 1080p 视频吗？</summary><p>清晰度取决于平台返回的文件。预览能读取尺寸时会显示实际分辨率，无法读取时只列出已知信息。部分分享页只提供封面。</p></details>
 <details><summary>下载的视频在哪里？链接能保留多久？</summary><p>在浏览器的下载记录或 Mac 的「下载」文件夹中查看。临时下载链接 10 分钟后失效，重新解析即可。</p></details>
-<details id="terms"><summary>使用条款</summary><p>仅限本人作品或已获相应授权且来源允许保存的公开内容。请优先使用平台自带的下载功能。请勿提交私密、付费、受限内容，勿绕过技术保护、批量采集或擅自转载。能打开链接不代表获得复制或商用权。发现违规会停用相关链接。</p><p>本站独立运营，与各平台无官方合作关系。基础功能免费，暂未开通付款。文件可用性、格式及清晰度取决于来源。语音识别可能有误，发布前请校对。</p></details>
-<details id="privacy"><summary>隐私说明</summary><p>八步赶蝉提供本工具。粘贴内容在浏览器中提取网址，点击解析后才发到本站服务端。视频号只发送公开 sph 地址。视频号、小红书、抖音、快手、知乎和 TikTok 的网址会转交 <a href="https://api.bugpk.com/doc-wxsph.html" rel="noreferrer" target="_blank">BugPk 解析服务</a>，以获取作品信息和媒体地址。B 站及普通网页由服务端访问来源。不同意可使用本地工作台。切勿提交含私人信息、口令或访问令牌的链接。</p><p>解析结果在内存中短时复用，最长 3 分钟内可命中。下载凭证有效期 10 分钟。本站统计表仅按北京时间汇总访问、解析、下载响应、工具使用和调研次数，保留近 90 天，不写入原链接、文件、IP 或访客标识。为执行下架，另保留被停用网址的摘要至解除限制。</p><p>工作台在此浏览器处理文件和文字，启动转写才会请求 jsDelivr 和 Hugging Face 的程序与模型。托管方、来源及第三方服务可能处理网络请求信息，相关日志期限由各服务方决定。投诉材料仅用于核实和处置，处理完毕后删除不再需要的材料。查询、更正或删除请<a href="https://niege9292.github.io/collaboration/">联系站长</a>。</p></details>
+<details id="terms"><summary>使用条款</summary><p>仅限本人作品或已获相应授权且来源允许保存的公开内容。请优先使用平台自带的下载功能。请勿提交私密、付费、受限内容，勿绕过技术保护、批量采集或擅自转载。能打开链接不代表获得复制或商用权。发现违规会停用相关链接。</p><p>本站独立运营，与各平台无官方合作关系。八步赶蝉工具会员通用，注册后免费试用 7 天，到期不自动扣费。文件可用性、格式及清晰度取决于来源。语音识别可能有误，发布前请校对。</p></details>
+<details id="privacy"><summary>隐私说明</summary><p>八步赶蝉提供本工具。粘贴内容在浏览器中提取网址，点击解析后才发到本站服务端。视频号只发送公开 sph 地址。视频号、小红书、抖音、快手、知乎和 TikTok 的网址会转交 <a href="https://api.bugpk.com/doc-wxsph.html" rel="noreferrer" target="_blank">BugPk 解析服务</a>，以获取作品信息和媒体地址。B 站及普通网页由服务端访问来源。不同意可使用本地工作台。切勿提交含私人信息、口令或访问令牌的链接。</p><p>解析结果在内存中短时复用，最长 3 分钟内可命中。下载凭证有效期 10 分钟。本站统计表仅按北京时间汇总访问、解析、下载响应、工具使用和调研次数，保留近 90 天，不写入原链接、文件、IP 或访客标识。为执行下架，另保留被停用网址的摘要至解除限制。</p><p>本页工作台在此浏览器处理文件和文字，启动转写才会请求 jsDelivr 和 Hugging Face 的程序与模型。托管方、来源及第三方服务可能处理网络请求信息，相关日志期限由各服务方决定。投诉材料仅用于核实和处置，处理完毕后删除不再需要的材料。查询、更正或删除请<a href="https://niege9292.github.io/collaboration/">联系站长</a>。</p></details>
 <details id="report"><summary>版权投诉与申诉</summary><p>权利人请提供原作品网址、涉诉分享链接、权属或授权证明及有效联系方式，通过站长微信私下发送。请遮盖无关信息，无需发送账号密码。收到有效通知后核验并及时停用相关链接。被误拦截的用户可通过同一渠道提供授权依据申请恢复。</p>
 <div class="toolrow"><button id="copy-report">复制投诉模板</button><a href="https://niege9292.github.io/collaboration/" target="_blank" rel="noreferrer">联系站长</a></div><p id="report-note" role="status"></p></details>
 </section>
 </div></main>
-<footer><div class="wrap"><a href="https://niege9292.github.io/">八步赶蝉 · Niege</a><a href="#terms">使用条款</a><a href="#privacy">隐私说明</a><a href="#report">版权投诉与申诉</a><a href="../../collaboration/">联系与合作</a><a href="../../en/tools/video-file-saver/" lang="en">EN</a></div></footer>
+<footer><div class="wrap"><a href="https://niege9292.github.io/">八步赶蝉</a><a href="#terms">使用条款</a><a href="#privacy">隐私说明</a><a href="#report">版权投诉与申诉</a><a href="../../collaboration/">联系与合作</a><a href="../../en/tools/video-file-saver/" lang="en">EN</a></div></footer>
 <dialog id="details"><form method="dialog"><button aria-label="关闭">×</button></form><div id="inside"></div></dialog>
 </body></html>

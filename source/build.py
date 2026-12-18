@@ -26,7 +26,8 @@ OUTPUT = ROOT / "docs"
 SITE_URL = os.environ.get("NIEGE_SITE_URL", "https://niege9292.github.io").rstrip("/")
 SITE_HOSTS = {urlsplit(site).netloc for site in (SITE_URL, VIDEO_SITE)}
 GITHUB = "https://github.com/niege9292"
-SITE_UPDATE_DATE = "2026-12-08"
+SITE_UPDATE_DATE = "2026-12-18"
+MEMBERS = "https://babuchan-members.allangkang92.workers.dev/"
 HOME = ""
 
 TEXT = json.loads((ROOT / "content" / "ui.json").read_text(encoding="utf-8"))
@@ -132,13 +133,13 @@ def shell(locale, route, title, description, content, script="", styles=()):
     href = local_links(locale, route)
     base = href["up"]
     canonical = SITE_URL + "/" + page_path(locale, route)
-    brand = "Niege" if locale == "en" else "八步赶蝉 · Niege"
+    brand = t["headline"]
     translation_opt_out = ' translate="no" class="notranslate"' if locale == "en" else ""
     navigation = "".join(
         f'<a href="{base + page_path(locale, target)}"{nav_current(route, target)}>{t[label]}</a>'
         for target, label in NAV
     )
-    tools = (item for item in CATALOG["products"] if item.get("app"))
+    tools = sorted((item for item in CATALOG["products"] if item.get("app")), key=lambda item: item.get("home_order", 999))
     footer_links = "".join(f'<a href="{base + page_path(locale, app_route(item))}">{label(item, "title", locale)}</a>' for item in tools)
     scripts = (script,) if isinstance(script, str) and script else script
     additional = "".join(f'<script defer src="{base}assets/{name}"></script>' for name in scripts)
@@ -159,22 +160,22 @@ def shell(locale, route, title, description, content, script="", styles=()):
 <link rel="alternate" hreflang="x-default" href="{escape(SITE_URL)}/{route}">
 <link rel="alternate" hreflang="zh-CN" href="{escape(SITE_URL)}/{route}">
 <link rel="alternate" hreflang="en" href="{escape(SITE_URL)}/en/{route}">
-<link rel="icon" href="{base}assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="{base}assets/media/profile/cicada.webp" type="image/webp">
 <script src="{base}assets/theme.js"></script>
-<link rel="stylesheet" href="{base}assets/site.css?v=20261208-archive">
+<link rel="stylesheet" href="{base}assets/site.css?v=20261218-cicada">
 {stylesheets}{additional}
 </head>
 <body>
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top"><div class="nav wrap">
-<a class="brand notranslate" translate="no" href="{href['home']}"><span class="mark" aria-hidden="true">N</span>{brand}</a>
+<a class="brand notranslate" translate="no" href="{href['home']}"><img class="mark" width="36" height="36" alt="" src="{base}assets/media/profile/cicada.webp">{brand}</a>
 <nav class="navlinks" aria-label="{t['nav_label']}">{navigation}</nav>
 <div class="controls"><a hreflang="{t['alt_lang']}" lang="en" href="{href['switch']}">{t['switch']}</a>
 <button class="theme" id="theme" type="button" data-light="{t['light']}" data-dark="{t['dark']}" aria-label="{t['dark']}">☾</button></div>
 </div></header>
 {content}
 <footer class="footer"><div class="wrap footer-inner">
-<div><strong class="notranslate" translate="no">{brand}</strong><p><a href="{base + page_path(locale, 'about/')}">{t['about']}</a><a href="{base + page_path(locale, 'collaboration/')}">{t['collab']}</a><a href="{GITHUB}">GitHub</a></p></div>
+<div><strong class="notranslate" translate="no">{brand}</strong><p><a href="{base + page_path(locale, 'about/')}">{t['about']}</a><a href="{base + page_path(locale, 'collaboration/')}">{t['collab']}</a><a href="{MEMBERS}">{t['members']}</a><a href="{GITHUB}">GitHub</a></p></div>
 <div class="footer-nav">
 <nav aria-label="{t['footer_tools']}" class="footer-tools">{footer_links}</nav>
 <nav aria-label="{t['footer_topics']}" class="footer-topics">{footer_topics(locale, base)}</nav>
@@ -193,7 +194,7 @@ def detail(locale, route, heading, description, body, script=""):
 <h1>{escape(heading)}</h1><p class="desc">{escape(description)}</p>
 {body}
 </main>"""
-    return shell(locale, route, heading + " · Niege", description, content, script)
+    return shell(locale, route, heading + " · " + TEXT[locale]["headline"], description, content, script)
 
 
 def nav_current(route, target):
@@ -206,7 +207,7 @@ def label(item, field, locale):
 
 
 def heading(locale, route, title, lead, body, script=""):
-    return shell(locale, route, title + " · Niege", lead, f"""<main id="main" class="wrap catalog">
+    return shell(locale, route, title + " · " + TEXT[locale]["headline"], lead, f"""<main id="main" class="wrap catalog">
 <header class="page-heading"><h1>{escape(title)}</h1><p class="desc">{escape(lead)}</p></header>
 {body}
 </main>""", script)
@@ -294,6 +295,8 @@ def follow(locale, route):
 
 def home_product(locale, item, base):
     title = label(item, "title", locale)
+    if locale == "zh" and item["kind"] in ("tool", "web"):
+        title = title.split(" · ")[-1] if item["slug"] == "dispatch" else title.split(" · ")[0]
     description = label(item, "description", locale)
     if item["kind"] == "tool":
         target = base + page_path(locale, app_route(item))
@@ -333,20 +336,21 @@ def home(locale):
     mini_cards = "".join(home_mini(locale, item, base) for item in groups["mini"])
     samples = "".join(f'<img src="{base}assets/{escape(item["image"])}" alt="" loading="lazy">' for item in designs[:3])
     content = f"""<main id="main" class="homepage">
-<header class="wrap personal-home"><div><h1 class="notranslate" translate="no">{ui['headline']}</h1><p>{ui['intro']}</p>
+<header class="wrap personal-home"><div><h1 class="notranslate" translate="no">{ui['headline']}</h1><p>{escape(ui['intro'])}</p><p>{escape(ui['intro_more'])}</p>
 <div class="actions"><a class="button primary" href="#selected-projects">{ui['browse']}</a>
-<a class="button" href="collaboration/">{ui['work_together']}</a><a href="about/">{ui['bio_more']}</a></div></div>
+<a class="button" href="{MEMBERS}">{ui['members']} ↗</a><a href="collaboration/">{ui['work_together']}</a><a href="about/">{ui['bio_more']}</a></div></div>
 {contact_line(locale)}</header>
 <div class="section" id="selected-projects"><div class="wrap">
+<p class="muted"><a href="{MEMBERS}">{ui['try_member']} ↗</a> · {ui['product_intro']}</p>
 <section>
 <div class="section-head"><h2>{ui['home_websites']}</h2><a href="products/#browser-tools">{ui['all_websites']}</a></div>
 <ul class="home-product-list">{tool_links}</ul></section>
-<section class="home-mini-section" id="mini">
-<div class="section-head"><h2>{ui['mini_home']}</h2><a href="products/#mini">{ui['all_mini']}</a></div>
-<div class="home-mini-list">{mini_cards}</div></section>
 <section class="home-creators">
 <div class="section-head"><h2>{ui['web']}</h2><a href="products/#web-products">{ui['all_creative_tools']}</a></div>
 <ul class="home-product-list">{creator_links}</ul></section>
+<section class="home-mini-section" id="mini">
+<div class="section-head"><h2>{ui['mini_home']}</h2><a href="products/#mini">{ui['all_mini']}</a></div>
+<div class="home-mini-list">{mini_cards}</div></section>
 </div></div>
 <section class="section" id="notes"><div class="wrap">
 <div class="section-head"><h2>{ui['featured']}</h2><a href="articles/">{ui['all_articles']}</a></div>
@@ -356,15 +360,15 @@ def home(locale):
 <a class="home-design" href="works/"><div><h2>{ui['works']}</h2><p>{ui['design_intro']}</p><span>{ui['all_work']}</span></div>
 <div class="home-design-thumbs" aria-hidden="true">{samples}</div></a></div></section>
 </main>"""
-    title = "Niege · Personal Site" if locale == "en" else "八步赶蝉 · Niege 的个人主页"
-    return shell(locale, HOME, title, ui["intro"], content, "contact.js")
+    title = ui["headline"]
+    return shell(locale, HOME, title, ui["intro"] + " " + ui["intro_more"], content, "contact.js")
 
 
 def products(locale):
     ui = TEXT[locale]
     route = "products/"
     groups = {
-        kind: [item for item in CATALOG["products"] if item["kind"] == kind]
+        kind: sorted((item for item in CATALOG["products"] if item["kind"] == kind), key=lambda item: item.get("home_order", 999))
         for kind in ("web", "tool", "mini")
     }
     body = (f'<nav class="catalog-jump"><a href="#browser-tools">{ui["browser_tools"]}</a>'
@@ -540,7 +544,7 @@ def tool_app(locale, item):
         # Keep the full downloader usable at its original Pages URL.
         canonical = f"{SITE_URL}/{route}"
         template = (ROOT / "source" / "video-saver.html").read_text(encoding="utf-8")
-        return template.replace("{canonical}", escape(canonical)).replace(
+        return template.replace("{members}", MEMBERS).replace("{canonical}", escape(canonical)).replace(
             "{en_url}", escape(f"{SITE_URL}/en/{route}"))
     render, scripts, style = APPS[item["app"]]
     base = local_links(locale, route)["up"]
@@ -553,7 +557,9 @@ def tool_app(locale, item):
 <header class="workspace-intro"><a href="{listing}">{ui['browser_tools']}</a>
 <h1>{title}</h1><p>{escape(description)}</p></header>
 {notice}{render(locale)}</main>"""
-    return shell(locale, route, item["title"][locale] + " · Niege", description, body, scripts, (style,))
+    if item["app"] == "video":
+        body = body.replace("</main>", f'<p><a href="{MEMBERS}">{ui["try_member"]}</a></p></main>')
+    return shell(locale, route, item["title"][locale] + " · " + TEXT[locale]["headline"], description, body, scripts, (style,))
 
 
 def output_pages(locale, preview_wechat):
@@ -643,6 +649,44 @@ def copy_creator_apps(stage, sitemap):
         SubElement(SubElement(sitemap, "url"), "loc").text = local_url + "/"
 
 
+def member_gate(tool, title, en=False):
+    lang = "en" if en else "zh-CN"
+    label = "Babuganchan" if en else "八步赶蝉"
+    checking = "Checking membership…" if en else "正在确认会员权益…"
+    home = "Home" if en else "返回首页"
+    member = "Membership" if en else "会员中心"
+    return f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title><meta name="referrer" content="no-referrer">
+<link rel="icon" href="/assets/media/profile/cicada.webp">
+<style>body{{font:16px/1.7 system-ui;margin:0;background:#f6f6ed;color:#202719}}main{{max-width:30rem;padding:2rem;margin:9vh auto}}img{{border-radius:16px}}h1{{font-size:clamp(25px,5vw,34px);line-height:1.3}}button{{font:inherit;font-weight:650;background:#184d3e;color:white;padding:12px 20px;border:0;border-radius:10px;cursor:pointer}}a{{color:#315746}}p{{margin:1.4rem 0;color:#54594c}}</style>
+<script defer src="/assets/membership.js"></script></head>
+<body data-tool="{escape(tool)}"><main><img width="62" height="62" alt="{label}" src="/assets/media/profile/cicada.webp">
+<h1>{escape(title)}</h1><p id="member-message" role="status">{checking}</p><button hidden id="member-start"></button>
+<p><a href="{'/en/' if en else '/'}">{home}</a> · <a href="{MEMBERS}">{member}</a></p></main></body></html>"""
+
+
+def protect_tools(stage, output, preview_wechat):
+    pages = {}
+    for item in CATALOG["products"]:
+        if item.get("app"):
+            paths = [page_path(loc, app_route(item)) + "index.html" for loc in TEXT]
+        elif item.get("local_app"):
+            paths = [file.relative_to(stage).as_posix() for file in sorted((stage / "apps" / item["slug"]).rglob("*.html"))]
+        else:
+            continue
+        for path in paths:
+            file = stage / path
+            pages[path] = file.read_text(encoding="utf-8")
+            en = path.startswith("en/")
+            file.write_text(member_gate(path, item["title"]["en" if en else "zh"], en), encoding="utf-8")
+    (stage / "member").mkdir(exist_ok=True)
+    (stage / "member/index.html").write_text(member_gate("", "八步赶蝉"), encoding="utf-8")
+    if output == OUTPUT.resolve() and not preview_wechat:
+        bundle = ROOT / "member-system/src/pages.json"
+        bundle.write_text(json.dumps(pages, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def write_site(output, preview_wechat):
     output = output.resolve()
     manifest_name = ".generated-files.json"
@@ -662,6 +706,7 @@ def write_site(output, preview_wechat):
                 destination.write_text(html, encoding="utf-8")
                 SubElement(SubElement(sitemap, "url"), "loc").text = SITE_URL + "/" + relative
         copy_creator_apps(stage, sitemap)
+        protect_tools(stage, output, preview_wechat)
         (stage / "sitemap.xml").write_bytes(tostring(sitemap, encoding="utf-8", xml_declaration=True))
         (stage / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
         files = {path.relative_to(stage).as_posix() for path in stage.rglob("*") if path.is_file()}

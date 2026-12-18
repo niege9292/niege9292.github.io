@@ -1,71 +1,9 @@
 <!doctype html>
-<html lang="en" translate="no" class="notranslate">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>URL to QR Code Generator · Niege</title>
-<meta name="description" content="Turn a URL into a scannable QR code. Add your logo, choose colors and export for sharing or print.">
-<link rel="canonical" href="https://niege9292.github.io/en/tools/url-to-qr/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="en">
-<meta property="og:title" content="URL to QR Code Generator · Niege">
-<meta property="og:description" content="Turn a URL into a scannable QR code. Add your logo, choose colors and export for sharing or print.">
-<meta property="og:url" content="https://niege9292.github.io/en/tools/url-to-qr/">
-<link rel="alternate" hreflang="x-default" href="https://niege9292.github.io/tools/url-to-qr/">
-<link rel="alternate" hreflang="zh-CN" href="https://niege9292.github.io/tools/url-to-qr/">
-<link rel="alternate" hreflang="en" href="https://niege9292.github.io/en/tools/url-to-qr/">
-<link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
-<script src="../../../assets/theme.js"></script>
-<link rel="stylesheet" href="../../../assets/site.css?v=20261208-archive">
-<link rel="stylesheet" href="../../../assets/qr-tool.css"><script defer src="../../../assets/vendor/qrcode-generator-1.4.4.js"></script><script defer src="../../../assets/qr-tool.js"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="nav wrap">
-<a class="brand notranslate" translate="no" href="../../../en/"><span class="mark" aria-hidden="true">N</span>Niege</a>
-<nav class="navlinks" aria-label="Main navigation"><a href="../../../en/products/">Products & Tools</a><a href="../../../en/articles/">Writing</a><a href="../../../en/works/">Design & Stickers</a><a href="../../../en/lab/">Lab</a><a href="../../../en/collaboration/">Contact</a><a href="../../../en/about/">About</a></nav>
-<div class="controls"><a hreflang="zh-CN" lang="en" href="../../../tools/url-to-qr/">Chinese</a>
-<button class="theme" id="theme" type="button" data-light="Switch to light mode" data-dark="Switch to dark mode" aria-label="Switch to dark mode">☾</button></div>
-</div></header>
-<main id="main" class="wrap tool-workspace">
-<header class="workspace-intro"><a href="../../../en/products/#browser-tools">Online Tools & Websites</a>
-<h1>URL to QR Code Generator</h1><p>Turn a URL into a scannable QR code. Add your logo, choose colors and export for sharing or print.</p></header>
-<noscript><p>Enable JavaScript to use this tool in your browser.</p></noscript><section id="qr-studio" data-lang="en" aria-label="QR editor">
-<div class="qr-controls">
-<fieldset class="qr-entry"><legend>Code content</legend>
-<div class="qr-tabs"><label><input type="radio" name="qr-mode" value="url" checked><span>URL</span></label>
-<label><input type="radio" name="qr-mode" value="text"><span>Text</span></label></div>
-<label class="qr-field" id="qr-source-label" for="qr-source">Destination URL</label>
-<textarea id="qr-source" rows="2" maxlength="5000" spellcheck="false" autocapitalize="off" inputmode="url">https://niege9292.github.io/</textarea>
-<small>Replace the example to update the preview as you type.</small>
-</fieldset>
-<fieldset><legend>Appearance</legend>
-<div class="qr-pair">
-<label class="qr-field">Ink color<input id="qr-ink" type="color" value="#17251c"></label>
-<label class="qr-field">Background<input id="qr-paper" type="color" value="#ffffff"></label>
-</div>
-<label class="qr-field" for="qr-logo">Center logo (optional)</label>
-<input id="qr-logo" type="file" accept="image/png,image/jpeg,image/webp">
-<small>PNG / JPEG / WebP · 4 MB</small>
-<button id="qr-clear-logo" class="qr-link" type="button" hidden>Remove logo</button>
-<div class="qr-pair">
-<label class="qr-field">Error correction<select id="qr-correction"><option value="M">Standard (M)</option><option value="Q">Higher (Q)</option><option value="H">Highest (H)</option></select></label>
-<label class="qr-field">Export size<select id="qr-size"><option>300</option><option>512</option><option selected>1000</option><option>2000</option><option>3000</option></select></label>
-</div>
-</fieldset></div>
-<div class="qr-result"><div class="qr-result-head"><h2>Live preview</h2><small id="qr-dim"></small></div>
-<div class="qr-stage" id="qr-stage"><div id="qr-drawing"></div><p id="qr-placeholder" hidden>Waiting for valid content</p></div>
-<p class="qr-use" id="qr-destination" dir="auto"></p>
-<p class="qr-message" id="qr-status" role="status"></p>
-<div class="qr-export"><label class="qr-field">File format<select id="qr-format"><option>PNG</option><option>SVG</option><option>JPG</option><option>PDF</option></select></label>
-<button class="button primary" id="qr-export" type="button">Download PNG</button></div>
-<button class="qr-link" id="qr-copy" type="button" hidden>Copy QR image</button>
-<small>Static QR codes never expire. A URL code works as long as the destination does. Exports keep a standard four-module quiet zone. Test the code before printing.</small></div></section></main>
-<footer class="footer"><div class="wrap footer-inner">
-<div><strong class="notranslate" translate="no">Niege</strong><p><a href="../../../en/about/">About</a><a href="../../../en/collaboration/">Contact</a><a href="https://github.com/niege9292" target="_blank" rel="noopener">GitHub</a></p></div>
-<div class="footer-nav">
-<nav aria-label="Quick tools" class="footer-tools"><a href="../../../en/tools/quota-returned/">AI Quota Watch · Codex Reset Alerts</a><a href="../../../en/tools/url-to-qr/">URL to QR Code Generator</a><a href="../../../en/tools/image-compressor/">Online Image Compressor</a><a href="../../../en/tools/seal-generator/">Online Stamp Maker</a><a href="../../../en/tools/video-file-saver/">Video Downloader</a></nav>
-<nav aria-label="Topics" class="footer-topics"><a href="../../../en/tools/quota-returned/#codex">ChatGPT</a><a href="../../../en/tools/quota-returned/#claude">Claude</a><a href="../../../en/products/">Products</a><a href="../../../en/works/#design">Design</a><a href="../../../en/products/#mini">WeChat Mini Programs</a><a href="../../../en/articles/#wechat-follow">WeChat</a><a href="../../../en/products/inkloom/">AI writing</a><a href="../../../en/works/#stickers">WeChat stickers</a><a href="../../../en/articles/">Writing</a><a href="https://www.cochrane.org/evidence" title="Cochrane" target="_blank" rel="noopener">Evidence-based medicine</a><a href="https://github.com/niege9292?tab=repositories" target="_blank" rel="noopener">Open-source tools</a></nav>
-</div></div></footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URL to QR Code Generator</title><meta name="referrer" content="no-referrer">
+<link rel="icon" href="/assets/media/profile/cicada.webp">
+<style>body{font:16px/1.7 system-ui;margin:0;background:#f6f6ed;color:#202719}main{max-width:30rem;padding:2rem;margin:9vh auto}img{border-radius:16px}h1{font-size:clamp(25px,5vw,34px);line-height:1.3}button{font:inherit;font-weight:650;background:#184d3e;color:white;padding:12px 20px;border:0;border-radius:10px;cursor:pointer}a{color:#315746}p{margin:1.4rem 0;color:#54594c}</style>
+<script defer src="/assets/membership.js"></script></head>
+<body data-tool="en/tools/url-to-qr/index.html"><main><img width="62" height="62" alt="Babuganchan" src="/assets/media/profile/cicada.webp">
+<h1>URL to QR Code Generator</h1><p id="member-message" role="status">Checking membership…</p><button hidden id="member-start"></button>
+<p><a href="/en/">Home</a> · <a href="https://babuchan-members.allangkang92.workers.dev/">Membership</a></p></main></body></html>

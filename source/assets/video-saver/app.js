@@ -33,7 +33,7 @@ function select(key){
  $('#platform-name').replaceChildren(tab.firstElementChild.cloneNode(true),document.createTextNode(title));
  $('#headline').textContent=title+'下载工具';
  document.title=$('#headline').textContent+' · 八步赶蝉';
- $('#intro').textContent=wx?'粘贴分享链接，保存视频、图集或封面。免费，无需登录。':key==='web'?'粘贴视频文件链接或包含视频的公开网页地址。':key==='bili'?'粘贴 B 站公开视频链接，分 P 视频请复制对应分集的网址。':'粘贴'+short+'公开作品链接，查看可下载的文件。';
+ $('#intro').textContent=wx?'粘贴分享链接，保存视频、图集或封面。':key==='web'?'粘贴视频文件链接或包含视频的公开网页地址。':key==='bili'?'粘贴 B 站公开视频链接，分 P 视频请复制对应分集的网址。':'粘贴'+short+'公开作品链接，查看可下载的文件。';
  $('#tutorials').hidden=!wx;$('#guide').hidden=!wx;$('.quick-links .gethelp').hidden=!wx;
  $('#resolver-notice').hidden=key==='web'||key==='bili';
  $('.guide-link').href=wx?'#guide':'#faq';

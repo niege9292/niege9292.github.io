@@ -1,0 +1,22 @@
+name = "babuchan-members"
+main = "src/index.mjs"
+compatibility_date = "2026-12-18"
+workers_dev = true
+# Disable new checkout links by setting PAYMENTS_ENABLED to "false".
+[vars]
+PAYMENTS_ENABLED = "true"
+CLIENTS_JSON = '{"site":{"name":"八步赶蝉官网","redirects":["https://niege9292.github.io/member/"]}}'
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "babuchan-members"
+database_id = "9f28dfa2-fbc4-42d3-9fbf-ef767207cdc5"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 3 * * *"]
