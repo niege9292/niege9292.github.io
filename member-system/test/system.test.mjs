@@ -48,6 +48,7 @@ test('gateway RSA2 request signature + exact response verification + tamper refu
   const env={ALIPAY_PRIVATE_KEY:b64(await crypto.subtle.exportKey('pkcs8',merchant.privateKey)),ALIPAY_PUBLIC_KEY:b64(await crypto.subtle.exportKey('spki',alipay.publicKey))};
   const fetcher=async(url,opts)=>{
     assert.equal(url,'https://openapi.alipay.com/gateway.do');assert.equal(opts.method,'POST');
+    assert.equal(opts.redirect,'manual');
     const p=Object.fromEntries(opts.body);
     assert.equal(p.app_id,APP);assert.equal(JSON.parse(p.biz_content).out_product_id,PRODUCT);
     assert.equal(await crypto.subtle.verify(rsa,merchant.publicKey,Buffer.from(p.sign,'base64'),enc.encode(canonical(p))),true);
@@ -56,6 +57,8 @@ test('gateway RSA2 request signature + exact response verification + tamper refu
     return new Response('{"alipay_aipay_nowpaydirect_charge_query_response":'+payload+',"sign":"'+sig+'"}');
   };
   const result=await callAlipay(env,'charge.query',{out_product_id:PRODUCT},fetcher);assert.equal(result.code,'10000');
+  await assert.rejects(()=>callAlipay(env,'charge.query',{out_product_id:PRODUCT},async()=>Response.redirect('https://example.org',307)),{code:'GATEWAY_HTTP_307'});
+  await assert.rejects(()=>callAlipay(env,'charge.query',{out_product_id:PRODUCT},async()=>{throw new DOMException('timeout','TimeoutError')}),{code:'GATEWAY_TIMEOUT'});
   await assert.rejects(()=>callAlipay(env,'charge.query',{out_product_id:PRODUCT},async(...args)=>new Response((await (await fetcher(...args)).text()).replace('10000','20000'))),/支付服务/);
   assert.throws(()=>signedEnvelope('{"x":{},"x":{},"sign":"a"}','x'));
 });

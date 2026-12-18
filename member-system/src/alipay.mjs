@@ -85,16 +85,20 @@ export async function callAlipay(env, method, biz, fetcher = fetch) {
     sign_type:'RSA2', timestamp:chinaTime(), version:'1.0', biz_content:JSON.stringify(biz)};
   const signature = await crypto.subtle.sign(RSA, privateKey, encoder.encode(canonical(p)));
   p.sign = btoa(String.fromCharCode(...new Uint8Array(signature)));
-  let response;
+  let raw;
   try {
-    response = await fetcher('https://openapi.alipay.com/gateway.do', {
-      method:'POST', redirect:'error', body:new URLSearchParams(p),
+    // Workers with this compatibility date only support manual/follow. Never forward signed data.
+    const response = await fetcher('https://openapi.alipay.com/gateway.do', {
+      method:'POST', redirect:'manual', body:new URLSearchParams(p),
       headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
       signal:AbortSignal.timeout(10000)
     });
-    if (!response.ok) throw new Error();
-  } catch { throw new GatewayError('GATEWAY_UNREACHABLE'); }
-  const raw = await response.text();
+    if (!response.ok) throw new GatewayError('GATEWAY_HTTP_' + response.status);
+    raw = await response.text();
+  } catch(e) {
+    if (e instanceof GatewayError) throw e;
+    throw new GatewayError(['TimeoutError','AbortError'].includes(e?.name) ? 'GATEWAY_TIMEOUT' : 'GATEWAY_UNREACHABLE');
+  }
   if (raw.length > 250_000) throw new GatewayError('INVALID_ENVELOPE');
   let envl;
   try {
