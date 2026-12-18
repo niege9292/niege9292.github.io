@@ -68,3 +68,7 @@ Cloudflare 免费额度、区域可达性及真实支付宝 QR 返回尚未验�
 - `npx wrangler dev`：实际 Workers 本地预览需要 Wrangler，先执行 `npx wrangler d1 migrations apply DB --local`。默认配置没有私钥且销售关闭，没有模拟支付入口。
 - 支付宝官方文档：【[即刻收直连接入指南](https://aipay.alipay.com/docs/vibe-pay/nowpay/direct/nowpay-direct.html)】、[商品收费查询](https://aipay.alipay.com/docs/vibe-pay/nowpay/direct/api-list/charge_query.md)、[用户权益查询](https://aipay.alipay.com/docs/vibe-pay/nowpay/direct/api-list/purchase_consult.md)。
 - Cloudflare 官方文档：[Workers静态资源](https://developers.cloudflare.com/workers/static-assets/get-started/)、[D1迁移](https://developers.cloudflare.com/d1/cli-commands/)、[Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)。
+
+### Cloudflare Git 构建
+
+专用 Worker `babuchan-members` 的生产构建分支设置为 `member-system-preview`，根目录为 `member-system`，部署命令为 `npx wrangler deploy`。初期关闭正式收款，并且不修改个人站主分支。生产密钥仅在运行时密钥面板配置，不得提交到仓库。
