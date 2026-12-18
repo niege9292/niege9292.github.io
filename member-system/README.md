@@ -12,10 +12,10 @@
  
 需要用户自己的 Cloudflare 账号，操作不需要把支付宝私钥发给他人。不保证 `workers.dev` 在大陆所有网络直连可用；部署后务必真实网络测试。如实际商用需要其他备案/主体/资质或支付场景审核，遵守平台及所在地要求，不能用 Worker 绕过。
  
-1. 在本地终端克隆仓库，切换开发分支，进入本目录。安装官方 Wrangler CLI（建议 Node 24+，用于本地 SQLite 测试），登录自己的 Cloudflare。
+1. 在本地终端克隆仓库，切换 main，进入本目录。安装官方 Wrangler CLI（建议 Node 24+，用于本地 SQLite 测试），登录自己的 Cloudflare。
  
    ```sh
-   git clone --branch member-system-preview https://github.com/niege9292/niege9292.github.io.git
+   git clone --branch main https://github.com/niege9292/niege9292.github.io.git
    cd niege9292.github.io/member-system
    npm test
    npx wrangler login
@@ -29,7 +29,7 @@
    npx wrangler deploy
    ```
  
-   在新环境验收前设置 `PAYMENTS_ENABLED = "false"`，此时不会产生真实支付入口。若使用 Workers 的 Git 集成，将根目录设为 `member-system`、分支设为本开发分支，先确认 D1 数据库迁移已完成。
+   在新环境验收前设置 `PAYMENTS_ENABLED = "false"`，此时不会产生真实支付入口。若使用 Workers 的 Git 集成，将根目录设为 `member-system`、分支设为 main，先确认 D1 数据库迁移已完成。
  
 3. 在 Cloudflare 控制台 → Workers & Pages → babuchan-members → Settings → Variables and Secrets，新增两个 Secret（加密变量），或执行以下交互式命令，在自己的电脑输入，不要发送给聊天机器人、写进 GitHub、URL、网页 JS 或日志。
  
@@ -63,10 +63,10 @@
  
 ## 本地测试与官方依据
 - `npm test`：Node 24 使用内存 SQLite 模拟 D1、临时 RSA 密钥验证协议，不需要 npm 安装依赖，不联网、不生成真实支付。
-- `npx wrangler dev`：实际 Workers 本地预览需要 Wrangler，先执行 `npx wrangler d1 migrations apply DB --local`。默认配置没有私钥且销售关闭，没有模拟支付入口。
+- `npx wrangler dev`：实际 Workers 本地预览需要 Wrangler，先执行 `npx wrangler d1 migrations apply DB --local`。请在本地禁用销售，勿注入生产私钥。
 - 支付宝官方文档：【[即刻收直连接入指南](https://aipay.alipay.com/docs/vibe-pay/nowpay/direct/nowpay-direct.html)】、[商品收费查询](https://aipay.alipay.com/docs/vibe-pay/nowpay/direct/api-list/charge_query.md)、[用户权益查询](https://aipay.alipay.com/docs/vibe-pay/nowpay/direct/api-list/purchase_consult.md)。
 - Cloudflare 官方文档：[Workers静态资源](https://developers.cloudflare.com/workers/static-assets/get-started/)、[D1迁移](https://developers.cloudflare.com/d1/cli-commands/)、[Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)。
 
 ### Cloudflare Git 构建
 
-专用 Worker `babuchan-members` 的生产构建分支设置为 `member-system-preview`，根目录为 `member-system`，部署命令为 `npx wrangler deploy`。初期关闭正式收款，并且不修改个人站主分支。生产密钥仅在运行时密钥面板配置，不得提交到仓库。
+专用 Worker `babuchan-members` 的生产构建分支设置为 `main`，根目录为 `member-system`，部署命令为 `npx wrangler deploy`。此分支同时负责发布官网与真实支付服务。生产密钥仅在运行时密钥面板配置，不得提交到仓库。

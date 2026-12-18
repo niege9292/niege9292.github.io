@@ -120,12 +120,21 @@ test('registered application consent, PKCE, single-use code, live bearer entitle
   assert.equal((await ex()).r.status,401);
   const headers={Authorization:'Bearer '+exchange.data.access_token};
   assert.equal((await h.req('/api/entitlement',{headers,origin:'https://tool.example'})).data.decision,'TRIAL');
-  const load=()=>h.req('/api/entitlement?tool=tools/video-file-saver/index.html',{headers,origin:'https://tool.example'});
-  assert.match((await load()).data.html,/视频下载器|视频号/);
+  const pages=JSON.parse(readFileSync(new URL('../src/pages.json',import.meta.url)));
+  assert.ok(Object.keys(pages).length>=14);
+  async function checkTools(expected){
+    h.database.exec('DELETE FROM rate_limits'); // Independent time window for each scenario.
+    for(const [key,html] of Object.entries(pages)){
+      const resp=await h.req('/api/entitlement?tool='+encodeURIComponent(key),{headers,origin:'https://tool.example'});
+      assert.equal(resp.data.decision,expected,key);
+      assert.equal(resp.data.html,expected==='PURCHASE_REQUIRED'?undefined:html,key);
+    }
+  }
+  await checkTools('TRIAL');
   h.database.exec('UPDATE members SET created_at=unixepoch()-604800');
-  assert.equal((await load()).data.html,undefined);
+  await checkTools('PURCHASE_REQUIRED');
   h.setDecision(valid);
-  assert.ok((await load()).data.html);
+  await checkTools('ALLOW');
   const ent=await h.req('/api/entitlement',{headers,origin:'https://tool.example'});
   assert.equal(ent.data.member.id,data.member.id);assert.equal(ent.data.active,true);
   assert.equal((await h.req('/api/entitlement',{headers,origin:'https://evil.test'})).r.status,403);

@@ -23,3 +23,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 [会员中心](https://babuchan-members.allangkang92.workers.dev/) · [开发与发布](AGENTS.md) · [支付后端](member-system/README.md)
 
 修改工具后需同步构建后端页面包并运行会员测试。静态预览可检查公开页，完整登录与授权需要正式域名和 Worker。
+
+### 在 Codex 继续开发
+
+选择 GitHub 仓库 `niege9292/niege9292.github.io`，基于 `main` 开始。先读 AGENTS.md。源内容位于 content，工具模板与前端位于 source，通用账号和支付宝接口位于 member-system。GitHub Pages 和 Cloudflare 两边均从 main 部署。
+
+发布后验证官网、视频下载器、任一创作工具的登录跳转。确认同一账号的试用截止时间一致，过期账号不再获得工具页面。需要验证收银台时使用独立测试账号，检查购买前展示的档位和金额，付款由本人确认。付款后刷新权益，再次打开工具，确认不会重复引导购买。
