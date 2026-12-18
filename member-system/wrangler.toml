@@ -2,9 +2,9 @@ name = "babuchan-members"
 main = "src/index.mjs"
 compatibility_date = "2026-12-18"
 workers_dev = true
-# Payments are off until live gateway and fulfillment verification is complete.
+# Disable new checkout links by setting PAYMENTS_ENABLED to "false".
 [vars]
-PAYMENTS_ENABLED = "false"
+PAYMENTS_ENABLED = "true"
 CLIENTS_JSON = "{}"
 
 [assets]

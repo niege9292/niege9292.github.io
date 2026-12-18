@@ -92,6 +92,7 @@ test('registration, hashed credentials, sessions, login across devices, rate & o
 });
 test('live membership only, callback or tampered client ID cannot grant; disabled sales and active membership',async()=>{
   const h=harness();const {cookie,data}=await h.register();
+  h.database.exec('UPDATE members SET created_at=unixepoch()-604800');
   assert.equal((await h.req('/api/catalog')).data.enabled,true);
   const status=await h.req('/api/status?paid=1&user_id=someone',{cookie});assert.equal(status.data.active,false);
   assert.equal(h.calls.at(-1).biz.external_buyer_id,data.member.id);
@@ -118,10 +119,40 @@ test('registered application consent, PKCE, single-use code, live bearer entitle
   const exchange=await ex();assert.equal(exchange.r.status,200);
   assert.equal((await ex()).r.status,401);
   const headers={Authorization:'Bearer '+exchange.data.access_token};
+  assert.equal((await h.req('/api/entitlement',{headers,origin:'https://tool.example'})).data.decision,'TRIAL');
+  h.database.exec('UPDATE members SET created_at=unixepoch()-604800');
   h.setDecision(valid);
   const ent=await h.req('/api/entitlement',{headers,origin:'https://tool.example'});
   assert.equal(ent.data.member.id,data.member.id);assert.equal(ent.data.active,true);
   assert.equal((await h.req('/api/entitlement',{headers,origin:'https://evil.test'})).r.status,403);
   await h.req('/api/logout',{method:'POST',cookie,body:{}});
   assert.equal((await h.req('/api/entitlement',{headers,origin:'https://tool.example'})).r.status,401);
+});
+test('trial is 168 hours per account, no checkout or reset on login, access rechecked at export',async()=>{
+  const h=harness(),{cookie,data}=await h.register();
+  const request={method:'POST',body:{files:[{name:'甲.srt',text:'1\r\n00:00:01,100 --> 00:00:04,000\r\n<b>你好</b>'},{name:'乙.vtt',text:'WEBVTT\n\n00:02.000 --> 00:04.000 align:start\nHello &amp; bye'}]}};
+  const exportText=(cookie)=>h.req('/api/transcripts',{...request,cookie});
+  assert.equal((await exportText()).r.status,401);
+  const trial=(await h.req('/api/status',{cookie})).data;
+  assert.equal(trial.decision,'TRIAL');assert.ok(trial.remainingSeconds<=604800&&trial.remainingSeconds>604790);
+  assert.equal((await h.req('/api/buy',{method:'POST',cookie,body:{skipTrialForTest:true}})).data.purchaseUrl,undefined);
+  assert.deepEqual((await exportText(cookie)).data.documents,[{title:'甲',text:'你好'},{title:'乙',text:'Hello & bye'}]);
+  assert.equal(h.calls.length,0);
+  h.database.exec('UPDATE members SET created_at=unixepoch()-604500');
+  const other=await h.req('/api/login',{method:'POST',body:{key:data.loginKey}});
+  assert.ok((await h.req('/api/status',{cookie:other.cookie})).data.remainingSeconds<=300);
+  h.database.exec('UPDATE members SET created_at=unixepoch()-604800');
+  assert.equal((await exportText(cookie)).r.status,403);
+  h.setDecision(valid);assert.equal((await exportText(cookie)).r.status,200);
+  h.setDecision({...valid,valid_until:'2025-01-01 00:00:00'});assert.equal((await exportText(cookie)).r.status,403);
+  h.down();assert.equal((await exportText(cookie)).r.status,503);
+});
+test('explicit real payment test signup skips trial but grants no access, no cross-account effects',async()=>{
+  const h=harness(),normal=await h.register();
+  const testAcc=await h.req('/api/register',{method:'POST',body:{name:'实测',skipTrialForTest:true}});
+  const purchase=await h.req('/api/buy',{method:'POST',cookie:testAcc.cookie,body:{}});
+  assert.equal(purchase.data.active,false);assert.ok(purchase.data.purchaseUrl);
+  assert.equal((await h.req('/api/status',{cookie:normal.cookie})).data.decision,'TRIAL');
+  assert.equal((await h.req('/api/transcripts',{method:'POST',cookie:testAcc.cookie,body:{}})).r.status,403);
+  assert.equal((await h.req('/api/transcripts',{method:'POST',cookie:normal.cookie,body:{files:[{name:'bad.srt',text:'xxx'}]}})).r.status,400);
 });

@@ -1,4 +1,5 @@
-import {APP, PRODUCT, callAlipay, catalog, entitlement, GatewayError} from './alipay.mjs';
+import {transcript} from './transcripts.mjs';
+import {chinaTime, APP, PRODUCT, callAlipay, catalog, entitlement, GatewayError} from './alipay.mjs';
 
 const COOKIE = '__Host-bbm_session';
 const encoder = new TextEncoder();
@@ -36,7 +37,7 @@ async function limit(env, key, max, seconds) {
   if (!res || res.attempts > max) fail(429,'操作过于频繁，请稍后重试。','RATE_LIMIT');
 }
 const ip = req => req.headers.get('CF-Connecting-IP') || 'unknown';
-async function body(req) {
+async function body(req, maxBytes=8192) {
   if (!/^(application\/json)(;|$)/i.test(req.headers.get('Content-Type') || '')) fail(415,'仅支持 JSON 请求。');
   const reader = req.body?.getReader();
   const chunks = []; let total = 0;
@@ -45,7 +46,7 @@ async function body(req) {
     for (;;) {
       const {value,done}=await reader.read(); if(done) break;
       total+=value.length;
-      if(total>8192){ await reader.cancel(); fail(413,'请求过长。');}
+      if(total>maxBytes){ await reader.cancel(); fail(413,'请求过长。');}
       chunks.push(value);
     }
     const bytes=new Uint8Array(total);let i=0;
@@ -61,7 +62,7 @@ function sameOrigin(req) {
 async function member(req, env, required = true) {
   const token = sessionToken(req);
   const record = token && await query(env.DB,
-    'SELECT m.id,m.name FROM sessions s JOIN members m ON s.user_id=m.id WHERE s.token_hash=? AND s.expires_at>?',
+    'SELECT m.id,m.name,m.created_at FROM sessions s JOIN members m ON s.user_id=m.id WHERE s.token_hash=? AND s.expires_at>?',
     await digest(token),now());
   if (!record && required) fail(401,'请先登录会员中心。');
   return record || null;
@@ -107,6 +108,13 @@ async function liveCatalog(env, gateway) {
   return catalog(await gateway(env,'charge.query',{out_product_id:PRODUCT}));
 }
 async function liveEntitlement(env,req,user,gateway,includePurchase=false) {
+  // Trial is anchored in D1 and cannot be restarted by rotating login credentials.
+  const end=user.created_at+7*86400;
+  const t=now();
+  if(!user.id.startsWith('test_') && Number.isSafeInteger(user.created_at) && t>=user.created_at && t<end) {
+    return {decision:'TRIAL',active:true,validFrom:chinaTime(new Date(user.created_at*1000)),
+      validUntil:chinaTime(new Date(end*1000)),remainingSeconds:end-t};
+  }
   if(!liveKeys(env)) fail(503,'支付服务尚未完成密钥配置。','PAYMENT_SETUP');
   const result=await gateway(env,'purchase.consult',{out_product_id:PRODUCT,external_buyer_id:user.id,
     callback_url:new URL('/purchase-return',req.url).href});
@@ -130,9 +138,9 @@ async function api(req, env, gateway) {
   if(path==='/api/me' && method==='GET') return json({member:await member(req,env,false)});
   if(path==='/api/register' && method==='POST') {
     await limit(env,'register:'+ip(req),5,3600);
-    const {name}=await body(req);
+    const {name,skipTrialForTest}=await body(req);
     if(typeof name!=='string'||name.trim().length<2||name.trim().length>32||/[\x00-\x1f\x7f]/.test(name)) fail(400,'昵称需为 2 至 32 个字符。');
-    const id=crypto.randomUUID(),key='bbm_'+random();
+    const id=skipTrialForTest===true?'test_'+crypto.randomUUID().replaceAll('-',''):crypto.randomUUID(),key='bbm_'+random();
     await run(env.DB,'INSERT INTO members(id,name,login_hash,created_at) VALUES (?,?,?,?)',id,name.trim(),await digest(key),now());
     return json({member:{id,name:name.trim()},loginKey:key},201,{'Set-Cookie':await newSession(env,id)});
   }
@@ -170,6 +178,18 @@ async function api(req, env, gateway) {
     const user=await member(req,env);
     await limit(env,'status:'+user.id,20,60);
     return json(await liveEntitlement(env,req,user,gateway,false));
+  }
+  if(path==='/api/transcripts' && method==='POST') {
+    const user=await member(req,env);
+    await limit(env,'transcripts:'+user.id,12,60);
+    const access=await liveEntitlement(env,req,user,gateway);
+    if(!access.active)fail(403,access.decision==='PURCHASE_REQUIRED'?'试用或会员已到期，请先购买会员。':'暂时无法确认会员权益，请稍后重试。','ACCESS_REQUIRED');
+    const {files}=await body(req,1_500_000);
+    if(!Array.isArray(files)||!files.length||files.length>20)fail(400,'每次请选择 1 至 20 个文件。');
+    const documents=files.map(transcript);
+    const bad=documents.indexOf(null);
+    if(bad>=0)fail(400,'第 '+(bad+1)+' 个文件为空或格式不支持，请检查字幕及时间轴。');
+    return json({documents});
   }
   if(path==='/api/buy' && method==='POST') {
     const user=await member(req,env);
@@ -209,7 +229,7 @@ async function api(req, env, gateway) {
   if(path==='/api/entitlement' && method==='GET') {
     const token=(req.headers.get('Authorization')||'').match(/^Bearer ([A-Za-z0-9_-]{43})$/)?.[1];
     if(!token)fail(401,'缺少应用访问凭证。');
-    const row=await query(env.DB,'SELECT t.client_id,m.id,m.name FROM access_tokens t JOIN members m ON t.user_id=m.id WHERE t.token_hash=? AND t.expires_at>?',await digest(token),now());
+    const row=await query(env.DB,'SELECT t.client_id,m.id,m.name,m.created_at FROM access_tokens t JOIN members m ON t.user_id=m.id WHERE t.token_hash=? AND t.expires_at>?',await digest(token),now());
     if(!row)fail(401,'应用访问凭证无效或过期。');
     const client=getClients(env).get(row.client_id);if(!client)fail(403,'应用已停止接入。');checkClientOrigin(req,client);
     await limit(env,'entitlement:'+row.id,30,60);
