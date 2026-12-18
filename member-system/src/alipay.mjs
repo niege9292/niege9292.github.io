@@ -75,7 +75,7 @@ export function signedEnvelope(raw, key) {
   return { body: seen.get(name), signature: JSON.parse(seen.get('sign')), isError: name === 'error_response' };
 }
 export async function callAlipay(env, method, biz, fetcher = fetch) {
-  if (!['charge.query','purchase.consult'].includes(method)) throw new GatewayError('UNSUPPORTED_METHOD');
+  if (!['charge.query','purchase.consult','purchase.create'].includes(method)) throw new GatewayError('UNSUPPORTED_METHOD');
   let privateKey, publicKey;
   try {
     privateKey = await crypto.subtle.importKey('pkcs8', bytes(env.ALIPAY_PRIVATE_KEY,'PRIVATE_KEY'), RSA, false, ['sign']);

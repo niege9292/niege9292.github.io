@@ -157,3 +157,15 @@ test('payment test signup has no free entitlement',async()=>{
  const buy=await h.req('/api/buy',{method:'POST',cookie:account.cookie,body:{}});
  assert.equal(buy.data.active,false);assert.ok(buy.data.purchaseUrl);
 });
+test('selected plans use verified price, stable buyer and repeatable request, block active members',async()=>{
+ const h=harness(),{cookie}=await h.req('/api/register',{method:'POST',body:{name:'测试购买',skipTrialForTest:true}});
+ const requestId=crypto.randomUUID();
+ const buy=extra=>h.req('/api/buy',{method:'POST',cookie,body:{requestId,skuId:'month',expectedPrice:'12.90',...extra}});
+ assert.equal((await buy({skuId:'fake'})).r.status,409);
+ assert.equal((await buy({expectedPrice:'0.01'})).r.status,409);
+ assert.equal((await buy()).data.skuId,'month');
+ const first=h.calls.at(-1);assert.equal(first.method,'purchase.create');assert.equal(first.biz.sku_id,'month');assert.ok(!('price' in first.biz));
+ await buy();assert.deepEqual(h.calls.at(-1),first);
+ h.setDecision(valid);assert.equal((await buy()).data.active,true);
+ assert.equal(h.calls.at(-1).method,'purchase.consult');
+});

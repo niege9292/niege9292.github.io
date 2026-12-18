@@ -9,7 +9,24 @@ if(testing){
   say('start','创建实测账号');
   say('lead','真实支付测试入口。只影响新建的测试账号，已有账号的试用期不变。');
 }
-let expiryTimer;
+let expiryTimer, plans=[], selected=null, planState='loading';
+function drawPlans(){
+  const active=status?.active, trial=status?.decision==='TRIAL';
+  const eligible=member&&!keyPending&&status?.decision==='PURCHASE_REQUIRED';
+  const can=eligible&&sales;
+  say('salesBadge',active?(trial?'试用中':'会员有效'):planState==='error'?'待刷新':planState==='loading'?'查询中':!sales?'暂停销售':eligible?'可选购':'套餐一览');
+  const hint=active?(trial?'免费试用至 ':'当前会员到 ')+status.validUntil+'（北京时间），到期后可重新选购，不自动扣费。':can?'点击套餐选择时长，再点击下方按钮前往支付宝。':!member?'登录后可查看试用和购买资格。':keyPending?'请先保存登录密钥。':'请确认当前会员状态。';
+  say('catalogHint',hint+(planState==='error'?' 套餐价格加载失败，请重试。':planState==='closed'?' 暂停新购。':''));
+  set('retryPlans',planState==='error'||planState==='closed'||(!$('genericBuy').hidden&&can));
+  for(const card of $('tiers').children){
+    card.disabled=!can||pending;
+    card.setAttribute('aria-pressed',String(selected?.id===card.dataset.id));
+  }
+  set('buy',!!can);$('buy').disabled=!selected||pending;
+  say('buy',selected?'支付宝购买 · '+selected.name+' ¥'+selected.price:'请先选择套餐');
+  if(!can)set('genericBuy',false);
+}
+
 let returning=location.pathname==='/purchase-return';
 async function api(path,body){
   const opts={credentials:'same-origin',cache:'no-store'};
@@ -24,10 +41,9 @@ function controls(){
   const active=!!member&&!!status?.active;
   const ready=active&&!keyPending;
   if(clientReady)say('connectMessage',ready?'':keyPending?'请先保存上方登录密钥。':!member?'请先登录或注册账号。':status?.decision==='PURCHASE_REQUIRED'?'请在下方购买会员后刷新权益。':'正在确认会员权益。');
-  set('buy',!!member&&!active&&status?.decision==='PURCHASE_REQUIRED');
-  $('buy').disabled=!member||!sales||pending||keyPending||status?.decision!=='PURCHASE_REQUIRED';
-  $('buy').textContent=!member?'登录后购买':keyPending?'请先保存密钥':status?.active?'会员已生效':!sales?'暂未开放购买':status?.decision==='PURCHASE_REQUIRED'?'支付宝购买会员':'请先刷新会员状态';
+  drawPlans();
   $('authorize').disabled=!ready||!clientReady||pending;
+  $('logout').disabled=pending; $('genericBuy').disabled=pending;
   $('refresh').disabled=!member||pending;
   $('checkAgain').disabled=!member||pending;
 }
@@ -35,9 +51,10 @@ function renderMember(value){
   clearTimeout(expiryTimer);set('qrBackup',false);say('buyMessage','');
   $('payLink').removeAttribute('href');$('qrLink').removeAttribute('href');$('qrImage').removeAttribute('src');
   set('rotateForm',false);$('oldKey').value='';
-  member=value;status=null;set('signedIn',!!value);set('signedOut',!value);
+  selected=null;member=value;status=null;set('signedIn',!!value);set('signedOut',!value);
   say('accountBadge',value?'已登录':'未登录');
   if(value)say('memberName',value.name);
+  if(testing)set('lead',!value);
   say('statusBadge',value?'待查询':'待登录');say('statusHeading',value?'查询会员权益':'登录后查询权益');say('statusDetail','试用从注册时开始，付费有效期以支付宝为准。');
   set('dates',false);set('checkout',false);controls();
 }
@@ -45,6 +62,7 @@ function showKey(key){
   keyPending=true;say('newKey',key);set('keyPanel',true);controls();
 }
 function displayStatus(result){
+  if(result.active){selected=null;say('buyMessage','');}
   status=result;set('dates',!!result.active);say('statusMessage','');
   clearTimeout(expiryTimer);
   if(result.decision==='TRIAL'){
@@ -52,32 +70,40 @@ function displayStatus(result){
     say('statusDetail','到期后可自行购买，不会自动扣费。');say('validFrom',result.validFrom);say('validUntil',result.validUntil);
     set('checkout',false);set('returnHint',false);
     expiryTimer=setTimeout(refresh,Math.min(3600,result.remainingSeconds)*1000+500);
-  }else if(result.active){say('statusBadge','有效会员');say('statusHeading','会员权益已生效');say('statusDetail','你可使用已接入的会员服务。');say('validFrom',result.validFrom);say('validUntil',result.validUntil);set('checkout',false);set('returnHint',false);}
+  }else if(result.active){
+    const delay=Date.parse(result.validUntil.replace(' ','T')+'+08:00')-Date.now();
+    if(delay>0&&delay<2147483000)expiryTimer=setTimeout(refresh,delay+1000);
+    say('statusBadge','有效会员');say('statusHeading','会员权益已生效');say('statusDetail','你可使用已接入的会员服务。');say('validFrom',result.validFrom);say('validUntil',result.validUntil);set('checkout',false);set('returnHint',false);}
   else if(result.decision==='PURCHASE_REQUIRED'){say('statusBadge','未生效');say('statusHeading','暂无有效会员');say('statusDetail','可在下方选择支付宝购买。已付款请刷新状态，切勿重复付款。');}
   else {say('statusBadge','待确认');say('statusHeading','当前权益不可用');say('statusDetail','请稍后刷新，勿重复付款。');set('checkout',false);}
   controls();
 }
 async function refresh(){
   if(!member||pending)return;
+  if(planState==='error')void loadCatalog();
   pending=true;controls();say('statusMessage','正在查询会员权益…');
   try{const data=await api('/api/status');displayStatus(data);return data;}
   catch(e){status=null;set('dates',false);set('checkout',false);say('statusBadge','待确认');say('statusHeading','支付状态暂未确认');say('statusDetail','请稍后刷新。');say('statusMessage',e.message);}
   finally{pending=false;controls();}
 }
 async function loadCatalog(){
+  planState='loading';sales=false;selected=null;set('checkout',false);set('setupNotice',false);
+  $('tiers').replaceChildren();controls();
   try{
-    const data=await api('/api/catalog');sales=data.enabled;
-    if(data.options.length){const root=$('tiers');root.replaceChildren();for(const option of data.options){
-      const a=document.createElement('article');a.className='tier';
-      const p=document.createElement('p');p.textContent=option.name;
-      const price=document.createElement('div');price.className='price';price.textContent='¥'+option.price;
-      const period=document.createElement('span');period.textContent=option.period;a.append(p,price,period);root.append(a);
-    }say('catalogHint','当前档位由支付宝实时返回。');}
-    if(sales){set('setupNotice',false);say('salesBadge','可购买');}
-    else {say('setupNotice',data.live?'已连接支付宝，销售暂未开启。':'商品暂不可售。');say('salesBadge','尚未开放');}
-  }catch(e){sales=false;say('catalogHint','当前展示已配置的参考档位，实时价格尚未确认。');say('setupNotice','暂未连接支付宝收款服务，购买功能未开放。');}
+    const data=await api('/api/catalog');plans=data.options;
+    sales=data.enabled&&plans.length>0;planState=sales?'open':'closed';
+    for(const option of plans){
+      const card=document.createElement('button');card.type='button';card.className='tier';card.dataset.id=option.id;
+      for(const [cls,text] of [['label',option.name],['price','¥'+option.price],['period',option.period]]){
+        const span=document.createElement('span');span.className=cls;span.textContent=text;card.append(span);
+      }
+      card.onclick=()=>{selected=option;set('checkout',false);say('buyMessage','');controls();};
+      $('tiers').append(card);
+    }
+  }catch{sales=false;planState='error';}
   controls();
 }
+$('retryPlans').onclick=loadCatalog;
 function selectTab(login){
   set('registerForm',!login);set('loginForm',login);
   $('tabRegister').classList.toggle('active',!login);$('tabLogin').classList.toggle('active',login);say('accountMessage','');
@@ -98,12 +124,27 @@ $('logout').addEventListener('click',async()=>{if(keyPending){say('accountMessag
 $('showRotate').addEventListener('click',()=>{set('rotateForm',$('rotateForm').hidden);});
 $('rotateForm').addEventListener('submit',e=>{e.preventDefault();submit(e.target,async()=>{const r=await api('/api/rotate',{key:$('oldKey').value.trim()});$('oldKey').value='';set('rotateForm',false);showKey(r.loginKey);});});
 $('refresh').addEventListener('click',refresh);$('checkAgain').addEventListener('click',refresh);
-$('buy').addEventListener('click',async()=>{
+$('buy').onclick=()=>checkout(selected);
+$('genericBuy').onclick=()=>checkout(null);
+async function checkout(plan){
   if(!member||!sales||pending||keyPending)return;pending=true;controls();say('buyMessage','正在获取支付宝购买入口…');
   try{
-    const result=await api('/api/buy',{});displayStatus(result);
+    set('checkout',false);set('genericBuy',false);
+    let payload={},storage;
+    if(plan){
+      storage='planReq:'+member.id+':'+plan.id;
+      const old=JSON.parse(localStorage.getItem(storage)||'null');
+      const requestId=old&&Date.now()-old.at<300000?old.id:crypto.randomUUID();
+      localStorage.setItem(storage,JSON.stringify({id:requestId,at:Date.now()}));
+      payload={skuId:plan.id,expectedPrice:plan.price,requestId};
+    }
+    const result=await api('/api/buy',payload);
+    if(storage)localStorage.removeItem(storage);
+    displayStatus(result);
+    if(plan&&!result.active&&result.skuId!==plan.id)throw Error('未能确认指定套餐，请刷新后重试。');
+    say('payTitle',plan?'请在支付宝确认 '+plan.name+' ¥'+plan.price:'请在支付宝选择档位并确认金额');
     if(result.active){say('buyMessage','你已拥有有效会员，无需重复购买。');return;}
-    if(!result.purchaseUrl&&!result.qrUrl){say('buyMessage','暂时无法购买，请稍后刷新。');return;}
+    if(!result.purchaseUrl&&!result.qrUrl){set('genericBuy',!!plan);say('buyMessage','暂时无法购买，请稍后刷新。');return;}
     set('checkout',true);
     set('payLink',!!result.purchaseUrl);$('payLink').removeAttribute('href');if(result.purchaseUrl)$('payLink').href=result.purchaseUrl;
     set('qrLink',!!result.qrUrl);$('qrLink').removeAttribute('href');if(result.qrUrl)$('qrLink').href=result.qrUrl;
@@ -112,9 +153,9 @@ $('buy').addEventListener('click',async()=>{
     if(result.qrUrl&&new URL(result.qrUrl).hostname==='mobilecodec.alipay.com'){$('qrImage').src=result.qrUrl;set('qrImage',true);}
     else showBackup();
     say('buyMessage','');$('checkout').scrollIntoView({behavior:'smooth',block:'nearest'});
-  }catch(e){say('buyMessage',e.message);}
+  }catch(e){say('buyMessage',e.message);set('genericBuy',!!plan);set('retryPlans',true);}
   finally{pending=false;controls();}
-});
+}
 function showBackup(){
   set('qrImage',false);
   if(!status?.purchaseUrl||!window.qrcode)return;
@@ -131,9 +172,9 @@ function showBackup(){
 $('qrImage').addEventListener('error',showBackup);
 $('authorize').addEventListener('click',async()=>{try{const data=await api('/api/connect',{client_id:params.get('client_id'),redirect_uri:params.get('redirect_uri'),state:params.get('state'),code_challenge:params.get('code_challenge')});location.assign(data.redirect);}catch(e){say('connectMessage',e.message);}});
 async function boot(){
-  const loading=loadCatalog();
+  void loadCatalog();
   try{const result=await api('/api/me');renderMember(result.member);}catch(e){say('accountMessage',e.message);}
-  await loading;
+
   if(connecting){
     set('connectPanel',true);
     try{const c=await api('/api/client?'+new URLSearchParams({client_id:params.get('client_id')||'',redirect_uri:params.get('redirect_uri')||''}));say('clientName',c.name+' 想要连接你的八步赶蝉会员账号。');clientReady=true;}catch(e){say('connectMessage',e.message);}

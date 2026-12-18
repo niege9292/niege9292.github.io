@@ -107,7 +107,7 @@ async function liveCatalog(env, gateway) {
   if(!liveKeys(env)) fail(503,'支付服务尚未完成密钥配置。','PAYMENT_SETUP');
   return catalog(await gateway(env,'charge.query',{out_product_id:PRODUCT}));
 }
-async function liveEntitlement(env,req,user,gateway,includePurchase=false) {
+async function liveEntitlement(env,req,user,gateway,includePurchase=false,choice={}) {
   // Trial is anchored in D1 and cannot be restarted by rotating login credentials.
   const end=user.created_at+7*86400;
   const t=now();
@@ -119,9 +119,19 @@ async function liveEntitlement(env,req,user,gateway,includePurchase=false) {
   const result=await gateway(env,'purchase.consult',{out_product_id:PRODUCT,external_buyer_id:user.id,
     callback_url:new URL('/purchase-return',req.url).href});
   // An existing paid entitlement remains usable even after the product is taken off sale.
-  const allow=includePurchase && paymentEnabled(env) && result.decision==='PURCHASE_REQUIRED'
-    && result.capability_status==='ENABLED' && (await liveCatalog(env,gateway)).enabled;
-  return entitlement(result,Date.now(),allow);
+  const access=entitlement(result);
+  if(!includePurchase || !paymentEnabled(env) || access.decision!=='PURCHASE_REQUIRED')return access;
+  const plans=await liveCatalog(env,gateway);
+  if(!plans.enabled)return access;
+  if(choice.skuId===undefined)return entitlement(result,Date.now(),true);
+  const plan=plans.options.find(p=>p.id===choice.skuId);
+  if(!plan||plan.price!==choice.expectedPrice)fail(409,'套餐或价格有变化，请刷新套餐再选择。');
+  if(typeof choice.requestId!=='string'||!/^[a-f0-9-]{36}$/.test(choice.requestId))fail(400,'无效购买请求。');
+  const callback_url=new URL('/purchase-return',req.url).href;
+  const id=await digest(JSON.stringify([user.id,PRODUCT,plan.id,callback_url,choice.requestId]));
+  const biz={out_product_id:PRODUCT,external_buyer_id:user.id,callback_url,sku_id:plan.id,out_request_no:'plan_'+id};
+  const link=await gateway(env,'purchase.create',biz);
+  return {...entitlement({...result,purchase_url:link.purchase_url,purchase_qr_code:link.purchase_qr_code},Date.now(),true),skuId:plan.id};
 }
 async function api(req, env, gateway) {
   const path = new URL(req.url).pathname, method=req.method;
@@ -183,7 +193,7 @@ async function api(req, env, gateway) {
     const user=await member(req,env);
     await limit(env,'buy:'+user.id,6,60);
     if(!paymentEnabled(env))fail(503,'暂未开放购买，请稍后再试。','SALES_DISABLED');
-    const result=await liveEntitlement(env,req,user,gateway,true);
+    const result=await liveEntitlement(env,req,user,gateway,true,await body(req));
     return json(result);
   }
   if(path==='/api/client' && method==='GET') {

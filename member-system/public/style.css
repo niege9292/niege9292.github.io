@@ -3,3 +3,9 @@
 #tools,#connectPanel{margin:20px 0}#qrBackup{display:block;max-width:100%;width:280px;height:auto;margin:16px 0}
 #testNotice{display:block;font-weight:500;margin:0}
 #memberName{overflow-wrap:anywhere}
+button.tier{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;color:var(--ink);margin:0;position:relative}
+button.tier:disabled{opacity:1;cursor:default}
+button.tier .label{color:var(--ink);font-size:15px;font-weight:650}
+button.tier .price{font-size:clamp(22px,3vw,30px);font-weight:750;color:var(--green)}
+button.tier:not(:disabled):hover,button.tier[aria-pressed=true]{background:var(--soft);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+button.tier[aria-pressed=true]:after{content:'✓';position:absolute;right:10px;bottom:12px;color:var(--green)}
