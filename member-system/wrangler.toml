@@ -1,0 +1,22 @@
+name = "babuchan-members"
+main = "src/index.mjs"
+compatibility_date = "2026-12-18"
+workers_dev = true
+# Payments are off until live gateway and fulfillment verification is complete.
+[vars]
+PAYMENTS_ENABLED = "false"
+CLIENTS_JSON = "{}"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "babuchan-members"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 3 * * *"]
