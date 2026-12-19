@@ -3,6 +3,28 @@
   "providers": {
     "codex": [
       {
+        "time": "2026-12-19T05:41:43Z",
+        "kind": "reset",
+        "scope": "paid",
+        "source": "https://x.com/thsottiaux/status/2134162240869916889",
+        "details": {
+          "announcement": {
+            "zh": "Codex 已发布额度重置公告。",
+            "en": "Codex published a notice: quota reset."
+          },
+          "context": {
+            "zh": "适用范围为所有付费用户。具体到账以账户用量页为准。",
+            "en": "Affected accounts: All paid users. See account usage for delivery."
+          },
+          "scope": {
+            "zh": "所有付费用户 · 已公告",
+            "en": "All paid users · Announced"
+          },
+          "quote": "OK fine. Reset landing tomorrow by 4pm PST. Merry GPT-6.3 Astra."
+        },
+        "event_id": "2134162240869916889"
+      },
+      {
         "time": "2026-12-12T04:09:55Z",
         "kind": "reset",
         "scope": "paid",
@@ -711,5 +733,5 @@
       }
     ]
   },
-  "checked_at": "2026-12-19T02:05:57Z"
+  "checked_at": "2026-12-19T08:01:48Z"
 }
