@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240">
+<defs>
+<linearGradient id="sky" x1="0" x2=".85" y2="1"><stop stop-color="#f7e2bc"/><stop offset="1" stop-color="#e1b784"/></linearGradient>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#14283d" opacity=".26"/></pattern>
+<path id="star" d="M0-15Q2-2 13 0Q2 2 0 15Q-2 2-13 0Q-2-2 0-15" fill="#fffdf3"/>
+</defs>
+<rect width="500" height="240" fill="url(#sky)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+
+<circle cx="299" cy="96" r="69" fill="#dd643c"/><path d="M0 144 120 81l91 62 64-20 97 22 81-83 47 27v151H0z" fill="#ac9f7d"/>
+<path d="M0 174 85 146l95 48 131-55 59 15 130-62v148H0z" fill="#79867c"/>
+<path d="M0 221q140-67 276-39t224-29v87H0" fill="#375457"/>
+<g fill="#263e42"><path d="M188 200v-72h46v72zM194 113V78h34v35M209 73V23h4v50"/>
+<path transform="translate(211 53) scale(1)" d="M0-12Q-7 2-44 13q22 14 88 0Q7 2 0-12"/><path transform="translate(211 92) scale(1.23)" d="M0-12Q-7 2-44 13q22 14 88 0Q7 2 0-12"/><path transform="translate(211 131) scale(1.46)" d="M0-12Q-7 2-44 13q22 14 88 0Q7 2 0-12"/>
+<path d="M329 40q8-6 18 3 4-8 15-8-7 1-15 13-9-10-18-8m-30-6q5-4 12 2 2-6 10-6-5 1-10 10-9-8-12-6"/></g>
+<path d="M55 209h93m120 11h119M36 87h76" stroke="#ffe7bd" stroke-width="3"/>
+</g>
+<path fill="url(#dots)" opacity=".36" d="M0 0H500V240H0z"/>
+</svg>

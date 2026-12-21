@@ -20,10 +20,10 @@ def video_view(locale):
 <section class="work-panel video-panel">
 <h2>Save authorized media</h2>
 <p>Use the source platform’s own save option first. Only submit a public link if you own the work or have permission and the source allows downloads. Social links may be sent to BugPk for processing.</p>
-<div class="actions"><a class="button primary" href="{VIDEO_SITE}">Open the video tool</a></div>
+<div class="actions"><a class="button primary" href="/tools/video-file-saver/">Open the video tool</a></div>
 </section>
 <section class="work-panel video-guide">
 <h2>Looking for the share link?</h2>
 <p>Open the post on your phone, tap Share and scroll through the lower row. If copying is unavailable, ask the creator for a file. Do not bypass restrictions.</p>
-<p><a href="{VIDEO_SITE}#guide">Illustrated guide</a> · <a href="{VIDEO_SITE}#terms">Terms</a> · <a href="{VIDEO_SITE}#privacy">Privacy</a> · <a href="{VIDEO_SITE}#report">Copyright complaints</a></p>
+<p><a href="/tools/video-file-saver/#guide">Illustrated guide</a> · <a href="/tools/video-file-saver/#terms">Terms</a> · <a href="/tools/video-file-saver/#privacy">Privacy</a> · <a href="/tools/video-file-saver/#report">Copyright complaints</a></p>
 </section></div>"""

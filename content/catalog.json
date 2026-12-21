@@ -153,7 +153,12 @@
         }
       },
       "home_order": 40,
-      "local_app": true
+      "local_app": true,
+      "home_copy": {
+        "zh": "梳理小说人物、时间线和伏笔",
+        "en": "Plan characters and plot threads"
+      },
+      "home_image": "media/home/inkloom.svg"
     },
     {
       "id": "WEB02",
@@ -188,7 +193,12 @@
         }
       },
       "home_order": 20,
-      "local_app": true
+      "local_app": true,
+      "home_copy": {
+        "zh": "从历史事件找短剧灵感",
+        "en": "Explore Chinese history for stories"
+      },
+      "home_image": "media/home/time-into-story.svg"
     },
     {
       "id": "WEB03",
@@ -216,7 +226,12 @@
         "en": "The core workflow is a reusable shot list, character reference, and release package. Try the finished sample first. Your Jimeng account and generation allowance are managed separately."
       },
       "home_order": 30,
-      "local_app": true
+      "local_app": true,
+      "home_copy": {
+        "zh": "准备贴图拍摄单和发布配文",
+        "en": "Plan and caption a sticker set"
+      },
+      "home_image": "media/home/suishou-studio.svg"
     },
     {
       "id": "WEB05",
@@ -238,7 +253,12 @@
       },
       "image": "media/tools/quota-returned.jpg",
       "image_en": "media/tools/quota-returned-en.jpg",
-      "home_order": 20
+      "home_order": 20,
+      "home_copy": {
+        "zh": "追踪 Codex 额度重置公告",
+        "en": "Follow Codex reset announcements"
+      },
+      "home_image": "media/home/quota-returned.svg"
     },
     {
       "id": "WEB08",
@@ -255,13 +275,18 @@
         "en": "Turn a URL into a scannable QR code. Add your logo, choose colors and export for sharing or print."
       },
       "first_step": {
-        "zh": "用你的链接替换示例，确认预览下方的网址，再选择下载格式。",
-        "en": "Replace the example URL, check the destination beneath the preview and choose an export format."
+        "zh": "用你的链接替换示例。默认留白较窄，印刷时建议切换到标准留白并试扫。",
+        "en": "Replace the example URL. For print, choose a four-module quiet zone and test the code."
       },
       "image": "media/tools/url-to-qr.jpg",
       "image_en": "media/tools/url-to-qr-en.jpg",
       "home_order": 30,
-      "code_url": "https://github.com/niege9292/url-to-qr"
+      "code_url": "https://github.com/niege9292/url-to-qr",
+      "home_copy": {
+        "zh": "生成可长期使用的静态码",
+        "en": "Create lasting static QR codes"
+      },
+      "home_image": "media/home/url-to-qr.svg"
     },
     {
       "id": "WEB09",
@@ -283,7 +308,12 @@
       },
       "image": "media/tools/compression-sample.jpg",
       "home_order": 40,
-      "code_url": "https://github.com/niege9292/local-image-compressor"
+      "code_url": "https://github.com/niege9292/local-image-compressor",
+      "home_copy": {
+        "zh": "按目标大小压缩，调整尺寸",
+        "en": "Resize and set a file size limit"
+      },
+      "home_image": "media/home/image-compressor.svg"
     },
     {
       "id": "WEB10",
@@ -305,7 +335,12 @@
       },
       "image": "media/tools/seal-generator.jpg",
       "image_en": "media/tools/seal-generator-en.jpg",
-      "home_order": 50
+      "home_order": 50,
+      "home_copy": {
+        "zh": "调文字和印色，导出透明图",
+        "en": "Make a stamp on a transparent background"
+      },
+      "home_image": "media/home/seal-generator.svg"
     },
     {
       "id": "WEB11",
@@ -322,8 +357,8 @@
         "en": "Save authorized public videos, photos and covers from shared links."
       },
       "first_step": {
-        "zh": "粘贴网址或分享文字，点击「下载视频」。App 没有链接时，可按手机接入指南用开源桌面工具发现视频。",
-        "en": "Paste the URL or share text and click Download. Use the phone setup guide for open-source desktop media discovery when an app has no link."
+        "zh": "粘贴已获授权的公开分享链接，查看来源实际提供的素材。部分作品只有封面或文案。",
+        "en": "Paste an authorized share URL. Some public posts only provide a caption or cover."
       },
       "workflow": {
         "zh": "网页处理可读取的链接。遇到 B 站网页访问失败，可转到 Bili23-Downloader。手机 App 无分享链接时，可尝试 res-downloader。",
@@ -337,7 +372,12 @@
         "url": "https://shizhen-studio.congenialledge4.chatgpt.site/"
       },
       "home_order": 10,
-      "image": "media/tools/video-downloader.jpg"
+      "image": "media/tools/video-downloader.jpg",
+      "home_copy": {
+        "zh": "保存公开视频和直链文件",
+        "en": "Save public videos and direct links"
+      },
+      "home_image": "media/home/video-file-saver.svg"
     },
     {
       "id": "WEB12",
@@ -348,17 +388,23 @@
         "en": "Babu · Video Dispatch"
       },
       "description": {
-        "zh": "一次选择视频和文案，为六个平台准备投稿。Chrome 扩展可尝试填入上传表单，由你检查并发布。",
-        "en": "Prepare one video for six channels. An experimental Chrome extension helps fill upload forms for your review."
+        "zh": "整理投稿文案、截取封面，打开六个平台的创作后台手动发布，在本机记录进度。",
+        "en": "Prepare captions, capture covers, open six publishing dashboards and track your posts locally."
       },
       "status": "early",
       "url": "https://niege9292.github.io/apps/dispatch",
       "local_app": true,
       "home_order": 10,
       "first_step": {
-        "zh": "选择视频并勾选平台。使用分发功能前，请先安装扩展并登录对应创作者后台。",
-        "en": "Select a video and destinations. Install the extension and sign in to each creator site before sending."
-      }
+        "zh": "填好标题、简介和话题，复制文案后打开对应平台，手动上传视频并发布。预览和截取封面时再选择本机视频即可。",
+        "en": "Copy your title, description and tags. Open a platform to upload and publish manually. Select a local video only to preview or capture a cover."
+      },
+      "home_copy": {
+        "zh": "备好视频和文案，分平台发布",
+        "en": "Prepare once, post on each platform"
+      },
+      "home_image": "media/home/dispatch.svg",
+      "image": "media/home/dispatch.svg"
     }
   ],
   "works": [

@@ -33,7 +33,7 @@ function select(key){
  $('#platform-name').replaceChildren(tab.firstElementChild.cloneNode(true),document.createTextNode(title));
  $('#headline').textContent=title+'下载工具';
  document.title=$('#headline').textContent+' · 八步赶蝉';
- $('#intro').textContent=wx?'粘贴分享链接，保存视频、图集或封面。':key==='web'?'粘贴视频文件链接或包含视频的公开网页地址。':key==='bili'?'粘贴 B 站公开视频链接，分 P 视频请复制对应分集的网址。':'粘贴'+short+'公开作品链接，查看可下载的文件。';
+ $('#intro').textContent=wx?'粘贴分享链接，查看可保存的素材。部分作品只能在微信打开。':key==='web'?'粘贴视频文件链接或包含视频的公开网页地址。':key==='bili'?'粘贴 B 站公开视频链接，分 P 视频请复制对应分集的网址。':'粘贴'+short+'公开作品链接，查看可下载的文件。';
  $('#tutorials').hidden=!wx;$('#guide').hidden=!wx;$('.quick-links .gethelp').hidden=!wx;
  $('#resolver-notice').hidden=key==='web'||key==='bili';
  $('.guide-link').href=wx?'#guide':'#faq';
@@ -48,7 +48,12 @@ function extract(text){
  for(const item of matches){
    try{const u=new URL(item.replace(/[),.!?;\]}]+$/,''));if(!u.hostname.includes('.')||u.username||u.password)continue;
    const key=Object.keys(sites).find(k=>sites[k].slice(2).some(d=>u.hostname===d||u.hostname.endsWith('.'+d)))||'web';
-   if(key==='wx'){const id=u.pathname.match(/^\/sph\/([a-z0-9_-]{4,60})(?![a-z0-9_-])/i)?.[1];if(!id)continue;return {key,url:'https://weixin.qq.com/sph/'+id}}
+   if(key==='wx'){
+     const id=u.hostname==='channels.weixin.qq.com'&&u.pathname==='/finder-preview/pages/sph'
+       ? u.searchParams.get('id') : u.hostname==='weixin.qq.com'&&u.pathname.match(/^\/sph\/([a-z0-9_-]{4,60})\/?$/i)?.[1];
+     if(!id||!/^[a-z0-9_-]{4,60}$/i.test(id))continue;
+     return {key,url:'https://weixin.qq.com/sph/'+id}
+   }
    return {key,url:u.href}
    }catch{}
  }
@@ -60,13 +65,37 @@ $('#clear').onclick=()=>{input.value='';input.oninput();input.focus()};
 $('#paste').onclick=async()=>{try{const text=await navigator.clipboard.readText();if(!text)throw Error();input.value=text.slice(0,12000);input.oninput();input.focus()}catch{input.focus();message('请在输入框里长按粘贴，电脑可用 ⌘V 或 Ctrl+V。')}};
 const path=v=>typeof v==='string'&&/^\/download\/(?:source|image|bilibili)\/[\w.=?&-]+$/.test(v)?origin+v:'';
 function previewImage(url){const img=el('img');img.src=url+'?view';img.alt='图片预览';img.onerror=()=>{img.replaceWith(el('p','图片已经失效，请重新解析。'))};inside.replaceChildren(el('h2','图片预览'),img);modal.showModal()}
+// A share code opens the original post. Never present it as a media download.
+function originalPost(source,reason){
+ message();
+ const area=el('div',null,'post-help'),info=el('div'),actions=el('div',null,'result-buttons');
+ info.append(el('h3','这次没有取得可下载的视频'),el('p',reason),
+   el('p','用微信扫码或打开原帖，点分享，查看是否有「保存视频」。没有这个选项时，请向作者索取原片。'));
+ actions.append(anchor('打开原帖',source,'primary'),button('重试解析',()=>form.requestSubmit(),'ghost'));
+ info.append(actions);
+ if(window.qrcode){
+   const qr=window.qrcode(0,'M');qr.addData(source,'Byte');qr.make();
+   const size=qr.getModuleCount(),canvas=el('canvas'),g=canvas.getContext('2d');
+   canvas.width=canvas.height=(size+8)*6;
+   canvas.setAttribute('aria-label','用微信扫码打开原帖');
+   g.fillStyle='#fff';g.fillRect(0,0,canvas.width,canvas.height);
+   g.fillStyle='#111';for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(qr.isDark(y,x))g.fillRect(6*(x+4),6*(y+4),6,6);
+   area.append(canvas);
+ }
+ area.append(info);result.replaceChildren(area);result.hidden=false;
+}
 function render(data,source){
  const download=path(data.download),cover=path(data.cover),images=(data.images||[]).map(path).filter(Boolean);
- if(!download&&!cover&&!images.length)throw Error('没有找到可以保存的文件。');
+ if(!download&&!cover&&!images.length&&!data.metadataOnly)throw Error('没有找到可以保存的文件。');
  const bar=el('div',null,'bar');bar.append(el('span',[sites[platform][0],data.author].filter(Boolean).join(' / ')),anchor('查看原帖',source));
  result.replaceChildren(bar);result.hidden=false;
  const title=el('h3',(data.title?.length>78?data.title.slice(0,76)+'…':data.title)||'解析结果');
  result.append(title);
+ if(data.title)bar.append(button('复制文案',async e=>{
+   const target=e.currentTarget;
+   try{await navigator.clipboard.writeText(data.title);target.textContent='已复制'}
+   catch{title.textContent=data.title;getSelection().selectAllChildren(title);message('已选中文案，请手动复制。')}
+ }));
  if(data.title?.length>78){const full=button('展开全文',()=>{title.textContent=data.title;full.remove()});bar.insertBefore(full,bar.lastChild)}
  const media=el('div',null,'media'), info=el('div'),actions=el('div',null,'result-buttons');
  if(cover){const img=el('img');img.src=cover+'?view';img.alt='作品封面';img.onerror=()=>img.hidden=true;img.onclick=()=>previewImage(cover);media.append(img)}
@@ -83,9 +112,14 @@ function render(data,source){
        modal.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load();inside.replaceChildren()},{once:true})
      });actions.append(preview)
    }
- }else info.append(el('p',images.length?'已找到 '+images.length+' 张图片':'该分享页仅返回封面，没有可下载的视频。'));
+ }else if(images.length)info.append(el('p','已找到 '+images.length+' 张图片'));
+ else {
+   info.append(el('p',cover?'已找到封面和文案，未取得可下载的视频。':'已找到文案，未取得可下载的视频或图片。'),
+     el('p','请打开原帖查看是否有「保存视频」。如果没有，可向作者索取原片。'));
+   if(platform==='wx')actions.append(anchor('在微信查看原帖',source,'ghost'))
+ }
  if(cover)actions.append(anchor('下载封面',cover,download?'':'primary',true));
- info.append(actions,el('p','临时链接 10 分钟内有效。下载后可在浏览器下载记录中查看。'));media.append(info);result.append(media);
+ info.append(actions);if(!data.metadataOnly)info.append(el('p','临时链接 10 分钟内有效。下载后可在浏览器下载记录中查看。'));media.append(info);result.append(media);
  if(images.length){
    if(images.length>1)actions.append(button('打包图集',e=>bundle(images,e.currentTarget),'ghost'));
    const grid=el('div',null,'gallery');images.forEach((url,i)=>{const cell=el('div'),img=el('img');img.loading='lazy';img.alt='图片 '+(i+1);img.src=url+'?view';img.onclick=()=>previewImage(url);cell.append(img,anchor('保存图片 '+(i+1),url,'',true));grid.append(cell)});
@@ -104,14 +138,20 @@ form.onsubmit=async e=>{
  message('正在读取公开作品，请稍候…','busy');
  try{
    const r=await fetch(origin+'/api/prepare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:x.url,authorized:$('#rights').checked}),signal:controller.signal});
-   const d=await r.json().catch(()=>({error:'服务暂时没有返回数据，请稍后重试。'}));if(run!==generation)return;
+   const d=await r.json().catch(()=>({error:r.status===403?'当前网络无法连接下载服务，可直接打开原帖。':'下载服务暂时不可用，请稍后重试。'}));if(run!==generation)return;
+   if(x.key==='wx'&&(r.status>=500||r.status===422)){
+     originalPost(x.url,'已识别视频号链接，公开解析服务暂时无法提供文件。本次不计入免费使用日，开通会员也无法改变来源限制。');return;
+   }
    if(!r.ok||d.error)throw Error(d.error||'暂时无法读取作品。');
-   message();render(d,x.url)
+   message();render(d,x.url);if(d.download||d.images?.length)window.dispatchEvent(new Event('babu:used'))
  }catch(err){
    if(run!==generation)return;
+   if(x.key==='wx'&&(err.name==='AbortError'||err instanceof TypeError)){
+     originalPost(x.url,'当前网络未连上下载服务。可先回到微信查看原帖。');return;
+   }
    message(err.name==='AbortError'?'来源响应超时，请稍后重试。':err instanceof TypeError?'网络连接失败，请检查网络后重试。':err.message,'error');
    note.append(button('重试',()=>form.requestSubmit()));
-   if(x.key==='wx')note.append(button('复制原链接',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(x.url);b.textContent='已复制'}catch{input.select()}}));
+   if(x.key==='wx')note.append(anchor('打开微信原帖',x.url),button('复制原链接',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(x.url);b.textContent='已复制'}catch{input.select()}}));
    if(/停用/.test(err.message))note.append(anchor('版权投诉与申诉','#report'));
  }finally{clearTimeout(timer);if(run===generation){submit.disabled=false;submit.lastElementChild.textContent='解析作品';form.removeAttribute('aria-busy')}}
 };

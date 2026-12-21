@@ -26,7 +26,7 @@ OUTPUT = ROOT / "docs"
 SITE_URL = os.environ.get("NIEGE_SITE_URL", "https://niege9292.github.io").rstrip("/")
 SITE_HOSTS = {urlsplit(site).netloc for site in (SITE_URL, VIDEO_SITE)}
 GITHUB = "https://github.com/niege9292"
-SITE_UPDATE_DATE = "2026-12-18"
+SITE_UPDATE_DATE = "2026-12-21"
 MEMBERS = "https://babuchan-members.allangkang92.workers.dev/"
 HOME = ""
 
@@ -143,6 +143,7 @@ def shell(locale, route, title, description, content, script="", styles=()):
     footer_links = "".join(f'<a href="{base + page_path(locale, app_route(item))}">{label(item, "title", locale)}</a>' for item in tools)
     scripts = (script,) if isinstance(script, str) and script else script
     additional = "".join(f'<script defer src="{base}assets/{name}"></script>' for name in scripts)
+    additional += f'<script defer src="{base}assets/account.js?v=1"></script>'
     stylesheets = "".join(f'<link rel="stylesheet" href="{base}assets/{name}">' for name in styles)
     page = f"""<!doctype html>
 <html lang="{t['lang']}"{translation_opt_out}>
@@ -162,7 +163,7 @@ def shell(locale, route, title, description, content, script="", styles=()):
 <link rel="alternate" hreflang="en" href="{escape(SITE_URL)}/en/{route}">
 <link rel="icon" href="{base}assets/media/profile/cicada.webp" type="image/webp">
 <script src="{base}assets/theme.js"></script>
-<link rel="stylesheet" href="{base}assets/site.css?v=20261218-cicada">
+<link rel="stylesheet" href="{base}assets/site.css?v=20261220-open">
 {stylesheets}{additional}
 </head>
 <body>
@@ -170,7 +171,7 @@ def shell(locale, route, title, description, content, script="", styles=()):
 <header class="top"><div class="nav wrap">
 <a class="brand notranslate" translate="no" href="{href['home']}"><img class="mark" width="36" height="36" alt="" src="{base}assets/media/profile/cicada.webp">{brand}</a>
 <nav class="navlinks" aria-label="{t['nav_label']}">{navigation}</nav>
-<div class="controls"><a hreflang="{t['alt_lang']}" lang="en" href="{href['switch']}">{t['switch']}</a>
+<div class="controls"><a class="member-login" data-account href="{MEMBERS}">{t["signin"]}</a><a hreflang="{t['alt_lang']}" lang="en" href="{href['switch']}">{t['switch']}</a>
 <button class="theme" id="theme" type="button" data-light="{t['light']}" data-dark="{t['dark']}" aria-label="{t['dark']}">☾</button></div>
 </div></header>
 {content}
@@ -295,14 +296,14 @@ def follow(locale, route):
 
 def home_product(locale, item, base):
     title = label(item, "title", locale)
-    if locale == "zh" and item["kind"] in ("tool", "web"):
-        title = title.split(" · ")[-1] if item["slug"] == "dispatch" else title.split(" · ")[0]
-    description = label(item, "description", locale)
-    if item["kind"] == "tool":
-        target = base + page_path(locale, app_route(item))
-    else:
-        target = base + page_path(locale, "products/" + item["slug"] + "/")
-    return f'<li><a href="{target}"><strong>{title}</strong><span>{description}</span></a></li>'
+    if " · " in title:
+        title = title.split(" · ")[-1 if item["slug"] == "dispatch" else 0]
+    description = label(item, "home_copy" if item.get("home_copy") else "description", locale)
+    target = base + page_path(locale, app_route(item)) if item["kind"] == "tool" else creator_entry(base, item)
+    preview = ""
+    if item.get("home_image"):
+        preview = f'<img src="{base}assets/{escape(item["home_image"])}" alt="" width="500" height="240">'
+    return f'<li><a href="{target}">{preview}<div><strong>{title}</strong><span>{description}</span></div></a></li>'
 
 
 def home_mini(locale, item, base):
@@ -338,10 +339,10 @@ def home(locale):
     content = f"""<main id="main" class="homepage">
 <header class="wrap personal-home"><div><h1 class="notranslate" translate="no">{ui['headline']}</h1><p>{escape(ui['intro'])}</p><p>{escape(ui['intro_more'])}</p>
 <div class="actions"><a class="button primary" href="#selected-projects">{ui['browse']}</a>
-<a class="button" href="{MEMBERS}">{ui['members']} ↗</a><a href="collaboration/">{ui['work_together']}</a><a href="about/">{ui['bio_more']}</a></div></div>
+<a href="collaboration/">{ui['work_together']}</a><a href="about/">{ui['bio_more']}</a></div></div>
 {contact_line(locale)}</header>
 <div class="section" id="selected-projects"><div class="wrap">
-<p class="muted"><a href="{MEMBERS}">{ui['try_member']} ↗</a> · {ui['product_intro']}</p>
+<p class="guest-note"><span data-days>{ui['product_intro']}</span> <a href="{MEMBERS}">{ui['members']}</a></p>
 <section>
 <div class="section-head"><h2>{ui['home_websites']}</h2><a href="products/#browser-tools">{ui['all_websites']}</a></div>
 <ul class="home-product-list">{tool_links}</ul></section>
@@ -531,7 +532,7 @@ def quota_app(locale):
 
 APPS = {
     "quota": (quota_app, ("product-tools.js", "token-usage.js", "reset-feed.js", "quota-resources.js"), "reset-tool.css"),
-    "qr": (qr_app, ("vendor/qrcode-generator-1.4.4.js", "qr-tool.js"), "qr-tool.css"),
+    "qr": (qr_app, ("vendor/qrcode-generator-1.4.4.js", "qr-tool.js?v=2"), "qr-tool.css?v=2"),
     "compress": (compress_view, ("compress-tool.js",), "compress-tool.css"),
     "seal": (seal_view, ("seal-tool.js",), "seal-tool.css"),
     "video": (video_view, (), "video-tool.css"),
@@ -558,7 +559,7 @@ def tool_app(locale, item):
 <h1>{title}</h1><p>{escape(description)}</p></header>
 {notice}{render(locale)}</main>"""
     if item["app"] == "video":
-        body = body.replace("</main>", f'<p><a href="{MEMBERS}">{ui["try_member"]}</a></p></main>')
+        body = body.replace("</main>", f'<p><a href="{MEMBERS}">{ui["members"]}</a></p></main>')
     return shell(locale, route, item["title"][locale] + " · " + TEXT[locale]["headline"], description, body, scripts, (style,))
 
 
@@ -621,7 +622,7 @@ def validate_catalog():
                 raise ValueError(f"Unknown product tool: {identifier}")
             if "home_order" in item and (section != "products" or type(item["home_order"]) is not int):
                 raise ValueError(f"Invalid home order: {identifier}")
-            for field in ("image", "image_en", "screenshot", "scan_preview"):
+            for field in ("image", "image_en", "screenshot", "scan_preview", "home_image"):
                 if item.get(field):
                     file = (ROOT / "source" / "assets" / item[field]).resolve()
                     if media not in file.parents or not file.is_file():
@@ -649,21 +650,31 @@ def copy_creator_apps(stage, sitemap):
         SubElement(SubElement(sitemap, "url"), "loc").text = local_url + "/"
 
 
-def member_gate(tool, title, en=False):
+def member_gate(tool, title, en=False, guest=None):
     lang = "en" if en else "zh-CN"
     label = "Babuganchan" if en else "八步赶蝉"
-    checking = "Checking membership…" if en else "正在确认会员权益…"
+    checking = ("Opening…" if en else "正在打开…") if tool else ("Connecting…" if en else "正在连接…")
+    # Only this trusted build can supply the anonymous version. Escape HTML
+    # delimiters so scripts inside the tool cannot end the JSON element.
+    payload = json.dumps(guest, ensure_ascii=False).replace("<", r"\u003c") if guest else ""
+    embedded = f'<script id="guest-page" type="application/json">{payload}</script>' if guest else ""
+    hidden = 'hidden' if guest else ''
     home = "Home" if en else "返回首页"
     member = "Membership" if en else "会员中心"
+    metadata = ""
+    if guest:
+        # Expose the tool description and canonical URL before JavaScript runs.
+        metadata = "\n".join(re.findall(r'<(?:link rel="(?:canonical|alternate)"|meta (?:name="description"|property="og:[^"]+"))[^>]*>', guest.split("</head>", 1)[0]))
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title><meta name="referrer" content="no-referrer">
+{metadata}
 <link rel="icon" href="/assets/media/profile/cicada.webp">
 <style>body{{font:16px/1.7 system-ui;margin:0;background:#f6f6ed;color:#202719}}main{{max-width:30rem;padding:2rem;margin:9vh auto}}img{{border-radius:16px}}h1{{font-size:clamp(25px,5vw,34px);line-height:1.3}}button{{font:inherit;font-weight:650;background:#184d3e;color:white;padding:12px 20px;border:0;border-radius:10px;cursor:pointer}}a{{color:#315746}}p{{margin:1.4rem 0;color:#54594c}}</style>
-<script defer src="/assets/membership.js"></script></head>
-<body data-tool="{escape(tool)}"><main><img width="62" height="62" alt="{label}" src="/assets/media/profile/cicada.webp">
+<script defer src="/assets/membership.js?v=3"></script></head>
+<body data-tool="{escape(tool)}">{embedded}<main {hidden}><img width="62" height="62" alt="{label}" src="/assets/media/profile/cicada.webp">
 <h1>{escape(title)}</h1><p id="member-message" role="status">{checking}</p><button hidden id="member-start"></button>
-<p><a href="{'/en/' if en else '/'}">{home}</a> · <a href="{MEMBERS}">{member}</a></p></main></body></html>"""
+<p><a href="{'/en/' if en else '/'}">{home}</a> · <a href="{MEMBERS}">{member}</a></p></main><noscript>{'Enable JavaScript to use this tool.' if en else '请启用 JavaScript 后使用工具。'}</noscript></body></html>"""
 
 
 def protect_tools(stage, output, preview_wechat):
@@ -679,7 +690,7 @@ def protect_tools(stage, output, preview_wechat):
             file = stage / path
             pages[path] = file.read_text(encoding="utf-8")
             en = path.startswith("en/")
-            file.write_text(member_gate(path, item["title"]["en" if en else "zh"], en), encoding="utf-8")
+            file.write_text(member_gate(path, item["title"]["en" if en else "zh"], en, pages[path]), encoding="utf-8")
     (stage / "member").mkdir(exist_ok=True)
     (stage / "member/index.html").write_text(member_gate("", "八步赶蝉"), encoding="utf-8")
     if output == OUTPUT.resolve() and not preview_wechat:

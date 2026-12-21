@@ -34,3 +34,9 @@ footer .wrap{flex-wrap:wrap}#report-note{user-select:all}details:target{scroll-m
 }
 @media(max-width:360px){.quick-links{font-size:12px;column-gap:8px}}
 #video-url{scroll-margin-top:clamp(64px,23vh,240px)}
+
+.post-help{display:flex;align-items:center;text-align:left;gap:20px}
+.post-help canvas{width:148px;height:auto;flex:none;border:1px solid var(--line);border-radius:10px}
+.post-help h3{font-size:18px}.post-help p{margin:.35rem 0}
+.post-help .result-buttons a{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:580px){.post-help{flex-direction:column-reverse;align-items:flex-start;gap:6px}.post-help canvas{align-self:center}}

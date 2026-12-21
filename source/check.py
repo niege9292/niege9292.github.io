@@ -73,6 +73,9 @@ def check_site(output):
     for relative, html in bundle.items():
         path = output / relative
         assert f'data-tool="{relative}"' in path.read_text(encoding="utf-8")
+        if output == OUTPUT.resolve():
+            payload = path.read_text(encoding="utf-8").split('<script id="guest-page" type="application/json">', 1)[1].split('</script>', 1)[0]
+            assert json.loads(payload) == html, relative
         if not relative.startswith("apps/"):
             pages[path].ids.update(Page(path, html).ids)
             pages[path].refs.extend(Page(path, html).refs)

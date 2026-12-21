@@ -28,6 +28,11 @@ def qr_view(lang, default_url):
 <label class="qr-field">{t('容错等级', 'Error correction')}<select id="qr-correction"><option value="M">{t('标准（M）','Standard (M)')}</option><option value="Q">{t('较高（Q）','Higher (Q)')}</option><option value="H">{t('最高（H）','Highest (H)')}</option></select></label>
 <label class="qr-field">{t('导出大小', 'Export size')}<select id="qr-size"><option>300</option><option>512</option><option selected>1000</option><option>2000</option><option>3000</option></select></label>
 </div>
+<label for="qr-margin" class="qr-field">{t('四周留白','Quiet zone')}</label>
+<select id="qr-margin">
+<option value="2" selected>{t('紧凑 · 2 个码点','Compact · 2 modules')}</option>
+<option value="4">{t('印刷标准 · 4 个码点','Print standard · 4 modules')}</option>
+</select><small id="qr-margin-tip"></small>
 </fieldset></div>
 <div class="qr-result"><div class="qr-result-head"><h2>{t('实时预览', 'Live preview')}</h2><small id="qr-dim"></small></div>
 <div class="qr-stage" id="qr-stage"><div id="qr-drawing"></div><p id="qr-placeholder" hidden>{t('等待有效内容', 'Waiting for valid content')}</p></div>
@@ -36,4 +41,4 @@ def qr_view(lang, default_url):
 <div class="qr-export"><label class="qr-field">{t('文件格式', 'File format')}<select id="qr-format"><option>PNG</option><option>SVG</option><option>JPG</option><option>PDF</option></select></label>
 <button class="button primary" id="qr-export" type="button">{t('下载 PNG', 'Download PNG')}</button></div>
 <button class="qr-link" id="qr-copy" type="button" hidden>{t('复制二维码图片', 'Copy QR image')}</button>
-<small>{t('静态二维码永久有效，直接打开原网址。能否访问取决于原网址是否仍可用。导出保留标准的四码点留白，印刷前建议先实扫。', 'Static QR codes never expire. A URL code works as long as the destination does. Exports keep a standard four-module quiet zone. Test the code before printing.')}</small></div></section>"""
+<small>{t('静态二维码永久有效，直接打开原网址。能否访问取决于原网址是否仍可用。印刷前建议先实扫。', 'Static QR codes never expire. A URL code works as long as the destination does. Test the code before printing.')}</small></div></section>"""

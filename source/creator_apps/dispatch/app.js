@@ -1,5 +1,4 @@
 const $=id=>document.getElementById(id)
-const ready=()=>document.documentElement.dataset.dispatch==='ready'
 const modal=$('modal'),file=$('video'),player=$('player'),key='babu-log-v1'
 const brands=['#ee8a21','#152324','#ec3651','#e16c98','#f46728','#e92223']
 let timer,url
@@ -7,17 +6,9 @@ function toast(s){
  const out=document.querySelector('output')
  out.textContent=s;out.hidden=false;clearTimeout(timer);timer=setTimeout(()=>out.hidden=true,3000)
 }
-function guide(){
- $('content').replaceChildren($('install').content.cloneNode(true));modal.showModal()
-}
-$('guide').onclick=guide
-function list(){return sites.map((_,i)=>i).filter(i=>$('sel'+i).checked)}
-function update(){
- const count=list().length
- $('all').textContent=count===6?'清空选择':'全选'
- $('guide').textContent=ready()?'扩展已连接':'安装扩展'
- $('hint').textContent=ready()?'扩展已连接 · 确认后会打开 '+count+' 个后台。请等传送完成再离开。':'未检测到扩展。安装后可辅助上传，或点「后台」手动投稿。'
- $('send').textContent=ready()?'一键分发到 '+count+' 个平台 →':'安装扩展以分发 →'
+function progress(){
+ const done=document.querySelectorAll('#targets input:checked').length
+ $('progress').textContent='已发布 '+done+' / '+sites.length
 }
 function logs(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
 function save(i,status){
@@ -26,34 +17,37 @@ function save(i,status){
 }
 sites.forEach(([name,href],i)=>{
  const row=document.createElement('div');row.className='target'
- row.innerHTML='<input type="checkbox" id="sel'+i+'"><label for="sel'+i+'"><b style="--brand:'+brands[i]+'">'+['微','抖','红','B','快','▶'][i]+'</b><span>'+name+'<small id="status'+i+'">待选择</small></span></label><a href="'+href+'" target="_blank" rel="noopener noreferrer">后台 ↗</a><button title="手动登记发布结果">登记</button>'
+ row.innerHTML='<b style="--brand:'+brands[i]+'">'+['微','抖','红','B','快','▶'][i]+'</b><strong>'+name+'</strong><a href="'+href+'" aria-label="打开'+name+'投稿后台" target="_blank" rel="noopener noreferrer">打开后台</a><label><input type="checkbox" id="done'+i+'" aria-label="'+name+'已发布">已发</label>'
  $('targets').append(row)
- const box=$('sel'+i),s=$('status'+i)
- box.onchange=()=>{if(['待选择','待分发'].includes(s.textContent))s.textContent=box.checked?'待分发':'待选择';update()}
- s.onchange=()=>{if(!s.textContent.startsWith('本地传送'))save(i,s.textContent)}
- row.querySelector('button').onclick=()=>{
- if(!$('title').value.trim())return toast('请先输入标题')
- if(confirm('已核对 '+name+' 的账号、原创和 AI 标识，并确认后台已成功发布《'+$('title').value+'》？')){
- s.textContent='已发布 · 手动登记';box.checked=false;save(i,s.textContent);update()
- }
+ row.querySelector('a').onclick=()=>window.dispatchEvent(new Event('babu:used'))
+ const box=$('done'+i)
+ box.onchange=()=>{
+   if(!$('title').value.trim()){box.checked=false;$('title').focus();return toast('输入标题后即可登记')}
+   save(i,box.checked?'已发布 · 手动登记':'已撤销登记')
+   progress()
  }
 })
-$('all').onclick=()=>{const on=list().length!==6;sites.forEach((_,i)=>{const b=$('sel'+i);b.checked=on;b.onchange()})}
-$('send').onclick=()=>{
- if(!ready())return guide()
- if(!file.files.length||!file.files[0].type.startsWith('video/'))return toast('先选择视频')
- if(!$('title').value.trim())return toast('请输入标题')
- if(!list().length)return toast('请勾选目标平台')
+$('copyAll').onclick=async()=>{
+ const text=['title','body','tags'].map(id=>$(id).value.trim()).filter(Boolean).join('\n\n')
+ if(!text)return toast('请先填写标题、简介或话题')
+ try{await navigator.clipboard.writeText(text);toast('已复制标题、简介和话题');$('manualCopy').hidden=true}
+ catch{const box=$('manualCopy');box.value=text;box.hidden=false;box.select();toast('请手动复制选中的文案')}
 }
+function resetProgress(){
+ document.querySelectorAll('#targets input').forEach(box=>box.checked=false)
+ $('manualCopy').hidden=true;progress()
+}
+$('title').addEventListener('input',resetProgress)
+player.onerror=()=>toast('浏览器无法预览此视频，仍可使用文案和投稿入口')
 file.onchange=()=>{
  const f=file.files[0];if(!f)return
  if(!f.type.startsWith('video/')){file.value='';return toast('请选择视频文件')}
  if(url)URL.revokeObjectURL(url)
  player.src=url=URL.createObjectURL(f);player.hidden=$('meta').hidden=false;$('drop').hidden=true
  $('filename').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB'
- $('title').value=f.name.replace(/\.[^.]+$/,'')
- $('body').value=$('tags').value=''
- sites.forEach((_,i)=>$('status'+i).textContent=$('sel'+i).checked?'待分发':'待选择')
+ if(!$('title').value.trim()||$('title').value===$('title').dataset.auto)$('title').value=f.name.replace(/\.[^.]+$/,'')
+ $('title').dataset.auto=f.name.replace(/\.[^.]+$/,'')
+ resetProgress()
 }
 $('replace').onclick=()=>file.click()
 $('cover').onclick=()=>{
@@ -73,5 +67,4 @@ $('history').onclick=()=>{
  for(const r of logs()){const p=document.createElement('p');p.textContent=[r.time,r.platform,r.name,r.status].join(' · ');c.append(p)}
  const b=document.createElement('button');b.textContent='清空记录';b.onclick=()=>{if(confirm('删除本机全部投稿记录？')){localStorage.removeItem(key);modal.close()}};c.append(b);modal.showModal()
 }
-new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['data-dispatch']})
-update()
+progress()

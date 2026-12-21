@@ -1,5 +1,5 @@
 import pages from './pages.json' with {type:'json'};
-import {chinaTime, APP, PRODUCT, callAlipay, catalog, entitlement, GatewayError} from './alipay.mjs';
+import {APP, PRODUCT, callAlipay, catalog, entitlement, GatewayError} from './alipay.mjs';
 
 const COOKIE = '__Host-bbm_session';
 const encoder = new TextEncoder();
@@ -13,6 +13,38 @@ const sessionSeconds = 30 * 24 * 60 * 60;
 const now = () => Math.floor(Date.now() / 1000);
 const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 const random = () => b64url(crypto.getRandomValues(new Uint8Array(32)));
+// A recovery code is independent of the password. Store only its hash in
+// members.login_hash, leaving the original buyer ID and payment history intact.
+function recoveryCode(){
+  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>alphabet[b&31]).join('');
+}
+function recoveryKey(value){
+  if(typeof value!=='string')return null;
+  if(/^bbm_[A-Za-z0-9_-]{43}$/.test(value))return value;
+  const normalized=value.replace(/[-\s]/g,'').toUpperCase();
+  return /^[A-HJ-NP-Z2-9]{24}$/.test(normalized)?normalized:null;
+}
+function accountName(value){
+  const name=typeof value==='string'?value.trim().normalize('NFKC').toLowerCase():'';
+  if(!/^[a-z0-9_\-\u4e00-\u9fff]{2,32}$/.test(name))fail(400,'请用 2 至 32 个汉字、字母、数字、下划线或短横线作为账号。');
+  return name;
+}
+// The browser uses Web Crypto PBKDF2 with a per-account random salt.
+// Its output must be treated as a password, never logged or stored in clear.
+async function passwordHash(proof){
+  if(!tok(proof))fail(400,'请重新输入密码。');
+  return digest('account-v1/'+proof);
+}
+const loginTable=`CREATE TABLE IF NOT EXISTS password_accounts(
+  user_id TEXT PRIMARY KEY REFERENCES members(id) ON DELETE CASCADE,
+  account TEXT NOT NULL UNIQUE,
+  salt TEXT NOT NULL,
+  verifier TEXT NOT NULL
+)`;
+async function accounts(db){
+  await db.prepare(loginTable).run();
+}
 const digest = async value => b64url(await crypto.subtle.digest('SHA-256', encoder.encode(value)));
 const tok = value => typeof value === 'string' && /^[A-Za-z0-9_-]{43}$/.test(value);
 function json(value, status = 200, headers = {}) {
@@ -108,13 +140,7 @@ async function liveCatalog(env, gateway) {
   return catalog(await gateway(env,'charge.query',{out_product_id:PRODUCT}));
 }
 async function liveEntitlement(env,req,user,gateway,includePurchase=false,choice={}) {
-  // Trial is anchored in D1 and cannot be restarted by rotating login credentials.
-  const end=user.created_at+7*86400;
-  const t=now();
-  if(!user.id.startsWith('test_') && Number.isSafeInteger(user.created_at) && t>=user.created_at && t<end) {
-    return {decision:'TRIAL',active:true,validFrom:chinaTime(new Date(user.created_at*1000)),
-      validUntil:chinaTime(new Date(end*1000)),remainingSeconds:end-t};
-  }
+  // Free days belong to the browser, signing up never changes paid access.
   if(!liveKeys(env)) fail(503,'支付服务尚未完成密钥配置。','PAYMENT_SETUP');
   const result=await gateway(env,'purchase.consult',{out_product_id:PRODUCT,external_buyer_id:user.id,
     callback_url:new URL('/purchase-return',req.url).href});
@@ -139,27 +165,60 @@ async function api(req, env, gateway) {
   if(foreign && method==='OPTIONS') return new Response(null,{status:204,headers:{...SEC_HEADERS,...cors(req,env)}});
   const headers=foreign?cors(req,env):{};
   if(method==='POST' && !foreign) sameOrigin(req);
-  if(path==='/api/health' && method==='GET') return json({ok:true,configured:liveKeys(env),salesEnabled:paymentEnabled(env),app:APP});
+  if(path==='/api/health' && method==='GET') return json({ok:true,version:'guest-password-v2',configured:liveKeys(env),salesEnabled:paymentEnabled(env),app:APP});
   if(path==='/api/catalog' && method==='GET') {
     await limit(env,'catalog:'+ip(req),30,60);
     const result=await liveCatalog(env,gateway);
     return json({...result,enabled:result.enabled&&paymentEnabled(env),live:result.enabled});
   }
   if(path==='/api/me' && method==='GET') return json({member:await member(req,env,false)});
-  if(path==='/api/register' && method==='POST') {
-    await limit(env,'register:'+ip(req),5,3600);
-    const {name,skipTrialForTest}=await body(req);
-    if(typeof name!=='string'||name.trim().length<2||name.trim().length>32||/[\x00-\x1f\x7f]/.test(name)) fail(400,'昵称需为 2 至 32 个字符。');
-    const id=skipTrialForTest===true?'test_'+crypto.randomUUID().replaceAll('-',''):crypto.randomUUID(),key='bbm_'+random();
-    await run(env.DB,'INSERT INTO members(id,name,login_hash,created_at) VALUES (?,?,?,?)',id,name.trim(),await digest(key),now());
-    return json({member:{id,name:name.trim()},loginKey:key},201,{'Set-Cookie':await newSession(env,id)});
+  if(path==='/api/salt'&&method==='POST'){
+    await limit(env,'salt:'+ip(req),40,900);
+    const name=accountName((await body(req)).name);
+    await accounts(env.DB);
+    const row=await query(env.DB,'SELECT salt FROM password_accounts WHERE account=?',name);
+    return json({salt:row?.salt||random()});
+  }
+  if((path==='/api/register'||path==='/api/recover') && method==='POST') {
+    const recovery=path==='/api/recover';
+    await limit(env,(recovery?'recover:':'register:')+ip(req),recovery?10:5,recovery?900:3600);
+    const input=await body(req),name=accountName(input.name),verifier=await passwordHash(input.proof);
+    if(!tok(input.salt))fail(400,'请刷新页面，重新设置密码。');
+    await accounts(env.DB);
+    const db=env.DB, key=recoveryCode(), keyHash=await digest(key);
+    const stored=await query(db,'SELECT user_id FROM password_accounts WHERE account=?',name);
+    let id=crypto.randomUUID();
+    if(recovery){
+      const oldKey=recoveryKey(input.recovery);
+      const oldHash=oldKey&&await digest(oldKey);
+      const user=oldHash&&await query(db,'SELECT id FROM members WHERE login_hash=?',oldHash);
+      if(!user||stored&&stored.user_id!==user.id)fail(401,'账号或恢复码不正确。');
+      id=user.id;
+      const current=await query(db,'SELECT account FROM password_accounts WHERE user_id=?',id);
+      if(current&&current.account!==name)fail(401,'账号或恢复码不正确。');
+      // Rotate and revoke atomically. A concurrent request with the same
+      // code cannot update a password after losing the compare-and-swap.
+      const [updated]=await db.batch([
+        db.prepare('UPDATE members SET login_hash=?,name=? WHERE id=? AND login_hash=?').bind(keyHash,name,id,oldHash),
+        db.prepare('INSERT INTO password_accounts(user_id,account,salt,verifier) SELECT id,?,?,? FROM members WHERE id=? AND login_hash=? ON CONFLICT(user_id) DO UPDATE SET salt=excluded.salt,verifier=excluded.verifier').bind(name,input.salt,verifier,id,keyHash),
+        ...['sessions','auth_codes','access_tokens'].map(table=>db.prepare('DELETE FROM '+table+' WHERE user_id=? AND EXISTS(SELECT 1 FROM members WHERE id=? AND login_hash=?)').bind(id,id,keyHash))
+      ]);
+      if(updated.meta.changes!==1)fail(401,'该恢复码已失效。');
+    }else{
+      if(stored)fail(409,'这个账号已被使用，请换一个或直接登录。');
+      await db.batch([
+        db.prepare('INSERT INTO members(id,name,login_hash,created_at) VALUES (?,?,?,?)').bind(id,name,keyHash,now()),
+        db.prepare('INSERT INTO password_accounts(user_id,account,salt,verifier) VALUES (?,?,?,?)').bind(id,name,input.salt,verifier)
+      ]);
+    }
+    return json({member:{id,name},recoveryCode:key},recovery?200:201,{'Set-Cookie':await newSession(env,id)});
   }
   if(path==='/api/login' && method==='POST') {
     await limit(env,'login:'+ip(req),15,900);
-    const {key}=await body(req);
-    if(typeof key!=='string'||!/^bbm_[A-Za-z0-9_-]{43}$/.test(key)) fail(401,'会员登录密钥无效。');
-    const user=await query(env.DB,'SELECT id,name FROM members WHERE login_hash=?',await digest(key));
-    if(!user) fail(401,'会员登录密钥无效。');
+    const input=await body(req),name=accountName(input.name),hash=await passwordHash(input.proof);
+    await accounts(env.DB);
+    const user=await query(env.DB,'SELECT user_id AS id,account AS name FROM password_accounts WHERE account=? AND verifier=?',name,hash);
+    if(!user)fail(401,'账号或密码不正确。');
     const old=sessionToken(req);if(old)await run(env.DB,'DELETE FROM sessions WHERE token_hash=?',await digest(old));
     return json({member:user},200,{'Set-Cookie':await newSession(env,user.id)});
   }
@@ -169,20 +228,15 @@ async function api(req, env, gateway) {
     if(user) await env.DB.batch([env.DB.prepare('DELETE FROM access_tokens WHERE user_id=?').bind(user.id),env.DB.prepare('DELETE FROM auth_codes WHERE user_id=?').bind(user.id)]);
     return json({ok:true},200,{'Set-Cookie':cookie('',0)});
   }
-  if(path==='/api/rotate' && method==='POST') {
+  if(path==='/api/rotate'&&method==='POST'){
     const user=await member(req,env);
     await limit(env,'rotate:'+user.id,5,600);
-    const {key}=await body(req);
-    if(typeof key!=='string'||!/^bbm_[A-Za-z0-9_-]{43}$/.test(key))fail(400,'请输入现在的登录密钥。');
-    const fresh='bbm_'+random();
-    const result=await run(env.DB,'UPDATE members SET login_hash=? WHERE id=? AND login_hash=?',await digest(fresh),user.id,await digest(key));
-    if(result.meta?.changes!==1)fail(401,'当前密钥错误。');
-    await env.DB.batch([
-      env.DB.prepare('DELETE FROM sessions WHERE user_id=?').bind(user.id),
-      env.DB.prepare('DELETE FROM auth_codes WHERE user_id=?').bind(user.id),
-      env.DB.prepare('DELETE FROM access_tokens WHERE user_id=?').bind(user.id)
-    ]);
-    return json({loginKey:fresh},200,{'Set-Cookie':await newSession(env,user.id)});
+    const hash=await passwordHash((await body(req)).proof);
+    await accounts(env.DB);
+    const code=recoveryCode();
+    const changed=await run(env.DB,'UPDATE members SET login_hash=? WHERE id=? AND EXISTS(SELECT 1 FROM password_accounts WHERE user_id=? AND verifier=?)',await digest(code),user.id,user.id,hash);
+    if(changed.meta.changes!==1)fail(401,'当前密码不正确。');
+    return json({recoveryCode:code});
   }
   if(path==='/api/status' && method==='GET') {
     const user=await member(req,env);
@@ -235,7 +289,7 @@ async function api(req, env, gateway) {
     const tool=new URL(req.url).searchParams.get('tool');
     if(tool!==null){
       if(row.client_id!=='site'||!Object.hasOwn(pages,tool))fail(404,'未知工具。');
-      if(ent.active && ['ALLOW','TRIAL'].includes(ent.decision))return json({...ent,html:pages[tool]},200,headers);
+      if(ent.active && ent.decision==='ALLOW')return json({...ent,html:pages[tool]},200,headers);
     }
     return json({member:{id:row.id,name:row.name},...ent},200,headers);
   }

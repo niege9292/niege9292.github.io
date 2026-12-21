@@ -1,21 +1,25 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let member=null, sales=false, status=null, pending=false, keyPending=false, clientReady=false;
-const connecting=location.pathname==='/connect';
-const params=new URLSearchParams(location.search);
-const testing=params.get('test')==='1';
-if(testing){
-  set('testNotice',true);$('skipTrial').required=true;
-  say('start','创建实测账号');
-  say('lead','真实支付测试入口。只影响新建的测试账号，已有账号的试用期不变。');
+let member=null, sales=false, status=null, pending=false, clientReady=false;
+const returning=location.pathname==='/purchase-return';
+const continuation='babuchan:pending-connect';
+let params=new URLSearchParams(location.search);
+// Alipay can bring the same tab back to /purchase-return. Keep only the
+// public connection arguments, never a session, verifier or payment link.
+if(returning){
+  try {
+    const saved=JSON.parse(sessionStorage.getItem(continuation));
+    if(saved && Date.now()-saved.at<1800000)params=new URLSearchParams(saved.query);
+  } catch {}
 }
+const connecting=location.pathname==='/connect'||(returning&&params.has('code_challenge'));
 let expiryTimer, plans=[], selected=null, planState='loading';
 function drawPlans(){
-  const active=status?.active, trial=status?.decision==='TRIAL';
-  const eligible=member&&!keyPending&&status?.decision==='PURCHASE_REQUIRED';
+  const active=status?.active;
+  const eligible=member&&status?.decision==='PURCHASE_REQUIRED';
   const can=eligible&&sales;
-  say('salesBadge',active?(trial?'试用中':'会员有效'):planState==='error'?'待刷新':planState==='loading'?'查询中':!sales?'暂停销售':eligible?'可选购':'套餐一览');
-  const hint=active?(trial?'免费试用至 ':'当前会员到 ')+status.validUntil+'（北京时间），到期后可重新选购，不自动扣费。':can?'点击套餐选择时长，再点击下方按钮前往支付宝。':!member?'登录后可查看试用和购买资格。':keyPending?'请先保存登录密钥。':'请确认当前会员状态。';
+  say('salesBadge',active?'会员有效':planState==='error'?'待刷新':planState==='loading'?'查询中':!sales?'暂停销售':eligible?'可选购':'套餐一览');
+  const hint=active?'当前会员到 '+status.validUntil+'（北京时间），到期后可重新选购，不自动扣费。':can?'点击套餐选择时长，再点击下方按钮前往支付宝。':!member?'登录后可查看权益和选购。':'请确认当前会员状态。';
   say('catalogHint',hint+(planState==='error'?' 套餐价格加载失败，请重试。':planState==='closed'?' 暂停新购。':''));
   set('retryPlans',planState==='error'||planState==='closed'||(!$('genericBuy').hidden&&can));
   for(const card of $('tiers').children){
@@ -27,9 +31,9 @@ function drawPlans(){
   if(!can)set('genericBuy',false);
 }
 
-let returning=location.pathname==='/purchase-return';
+
 async function api(path,body){
-  const opts={credentials:'same-origin',cache:'no-store'};
+  const opts={credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000)};
   if(body!==undefined){opts.method='POST';opts.headers={'Content-Type':'application/json'};opts.body=JSON.stringify(body);}
   const r=await fetch(path,opts);const data=await r.json();
   if(!r.ok)throw new Error(data.error||'操作未完成，请稍后重试。');
@@ -38,9 +42,8 @@ async function api(path,body){
 function say(id,msg=''){ $(id).textContent=msg; }
 function set(el,visible){$(el).hidden=!visible;}
 function controls(){
-  const active=!!member&&!!status?.active;
-  const ready=active&&!keyPending;
-  if(clientReady)say('connectMessage',ready?'':keyPending?'请先保存上方登录密钥。':!member?'请先登录或注册账号。':status?.decision==='PURCHASE_REQUIRED'?'请在下方购买会员后刷新权益。':'正在确认会员权益。');
+  const ready=!!member;
+  if(clientReady)say('connectMessage',!ready?'登录后即可连接。':status?.decision==='PURCHASE_REQUIRED'?'还有免费使用日可以直接返回，已用完可在下方选购。':'');
   drawPlans();
   $('authorize').disabled=!ready||!clientReady||pending;
   $('logout').disabled=pending; $('genericBuy').disabled=pending;
@@ -54,23 +57,40 @@ function renderMember(value){
   selected=null;member=value;status=null;set('signedIn',!!value);set('signedOut',!value);
   say('accountBadge',value?'已登录':'未登录');
   if(value)say('memberName',value.name);
-  if(testing)set('lead',!value);
-  say('statusBadge',value?'待查询':'待登录');say('statusHeading',value?'查询会员权益':'登录后查询权益');say('statusDetail','试用从注册时开始，付费有效期以支付宝为准。');
+  set('keyPanel',false);say('newKey','');
+  say('statusBadge',value?'待查询':'待登录');say('statusHeading',value?'查询会员权益':'登录后查询权益');say('statusDetail','付费有效期以支付宝为准，不自动续费。');
   set('dates',false);set('checkout',false);controls();
 }
 function showKey(key){
-  keyPending=true;say('newKey',key);set('keyPanel',true);controls();
+  say('newKey',key.match(/.{1,6}/g).join('-'));set('keyPanel',true);controls();
 }
+$('saveKey').onclick=()=>{
+  if(!member||!$('newKey').textContent)return;
+  const contents='八步赶蝉 · 恢复文件 v1\n'+member.name+'\n'+$('newKey').textContent+'\n仅供本人重设密码，请勿分享。更新恢复码后这份备份失效。';
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([contents],{type:'text/plain;charset=utf-8'}));
+  link.download='八步赶蝉-恢复文件-'+new Date().toISOString().slice(0,10)+'.txt';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  say('accountMessage','请检查下载目录，在安全位置保管这份明文备份。');
+};
+$('importKey').onclick=()=>$('keyFile').click();
+$('keyFile').onchange=async()=>{
+  const file=$('keyFile').files[0];
+  if(!file)return;
+  $('keyFile').value='';
+  try{
+    if(file.size>2048)throw Error();
+    const [header,name,code]=(await file.text()).split(/\r?\n/);
+    if(header!=='八步赶蝉 · 恢复文件 v1'||!code||! /^(?:[A-HJ-NP-Z2-9]{6}-){3}[A-HJ-NP-Z2-9]{6}$|^bbm_[A-Za-z0-9_-]{43}$/.test(code))throw Error();
+    $('name').value=name;$('recovery').value=code;say('accountMessage','已读取备份，请设置新密码。');
+  }catch{$('recovery').value='';say('accountMessage','未识别到恢复码，请选择本站下载的 TXT 备份。');}
+};
 function displayStatus(result){
   if(result.active){selected=null;say('buyMessage','');}
   status=result;set('dates',!!result.active);say('statusMessage','');
   clearTimeout(expiryTimer);
-  if(result.decision==='TRIAL'){
-    say('statusBadge','免费试用');say('statusHeading','试用还剩 '+Math.ceil(result.remainingSeconds/86400)+' 天');
-    say('statusDetail','到期后可自行购买，不会自动扣费。');say('validFrom',result.validFrom);say('validUntil',result.validUntil);
-    set('checkout',false);set('returnHint',false);
-    expiryTimer=setTimeout(refresh,Math.min(3600,result.remainingSeconds)*1000+500);
-  }else if(result.active){
+  if(result.active){
     const delay=Date.parse(result.validUntil.replace(' ','T')+'+08:00')-Date.now();
     if(delay>0&&delay<2147483000)expiryTimer=setTimeout(refresh,delay+1000);
     say('statusBadge','有效会员');say('statusHeading','会员权益已生效');say('statusDetail','你可使用已接入的会员服务。');say('validFrom',result.validFrom);say('validUntil',result.validUntil);set('checkout',false);set('returnHint',false);}
@@ -104,30 +124,65 @@ async function loadCatalog(){
   controls();
 }
 $('retryPlans').onclick=loadCatalog;
-function selectTab(login){
-  set('registerForm',!login);set('loginForm',login);
+function selectTab(login,restore=false){
+  set('registerForm',!login);set('loginForm',login);set('restore',restore);
+  $('recovery').required=restore;
+  $('reveal').checked=false;$('password').type='password';
+  $('registerForm').reset();$('key').value='';
+  say('start',restore?'重设密码并登录':'创建账号');
   $('tabRegister').classList.toggle('active',!login);$('tabLogin').classList.toggle('active',login);say('accountMessage','');
 }
-$('tabLogin').addEventListener('click',()=>selectTab(true));
-$('tabRegister').addEventListener('click',()=>selectTab(false));
+$('tabLogin').onclick=()=>selectTab(true);
+$('tabRegister').onclick=()=>selectTab(false);
+$('forgot').onclick=()=>{selectTab(false,true);$('name').value=$('loginName').value};
+$('reveal').onchange=()=>$('password').type=$('reveal').checked?'text':'password';
+const encode=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+async function credential(name,password,creating=false){
+  const enc=new TextEncoder();
+  if(creating&&Array.from(password.normalize('NFC')).length<15)throw Error('请至少输入 15 个字符，可使用一句话。');
+  const salt=creating?encode(crypto.getRandomValues(new Uint8Array(32))):(await api('/api/salt',{name})).salt;
+  const key=await crypto.subtle.importKey('raw',enc.encode(password.normalize('NFC')),'PBKDF2',false,['deriveBits']);
+  const proof=encode(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:600000,hash:'SHA-256'},key,256));
+  return {name,salt,proof};
+}
 async function submit(form,fn){
   const btn=form.querySelector('button[type=submit]');btn.disabled=true;say('accountMessage','处理中…');
   try{await fn();say('accountMessage','');}catch(e){say('accountMessage',e.message);}
   finally{btn.disabled=false;}
 }
-$('registerForm').addEventListener('submit',e=>{e.preventDefault();submit(e.target,async()=>{const data=await api('/api/register',{name:$('name').value,skipTrialForTest:testing&&$('skipTrial').checked});renderMember(data.member);showKey(data.loginKey);$('name').value='';await refresh();});});
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();submit(e.target,async()=>{const data=await api('/api/login',{key:$('key').value.trim()});$('key').value='';renderMember(data.member);await refresh();});});
-$('copyKey').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('newKey').textContent);say('accountMessage','已复制，请保存到安全的密码管理器。');}catch{say('accountMessage','请手动选中并复制密钥。');}});
-$('confirmKey').addEventListener('click',()=>{keyPending=false;say('newKey','');set('keyPanel',false);say('accountMessage','');controls();});
-window.addEventListener('beforeunload',e=>{if(keyPending){e.preventDefault();e.returnValue='';}});
-$('logout').addEventListener('click',async()=>{if(keyPending){say('accountMessage','请先保存密钥。');return;}try{await api('/api/logout',{});renderMember(null);say('accountMessage','已退出登录。');}catch(e){say('accountMessage',e.message);}});
-$('showRotate').addEventListener('click',()=>{set('rotateForm',$('rotateForm').hidden);});
-$('rotateForm').addEventListener('submit',e=>{e.preventDefault();submit(e.target,async()=>{const r=await api('/api/rotate',{key:$('oldKey').value.trim()});$('oldKey').value='';set('rotateForm',false);showKey(r.loginKey);});});
+$('registerForm').onsubmit=e=>{
+  e.preventDefault();
+  submit(e.target,async()=>{
+    const restoring=!$('restore').hidden;
+    const input=await credential($('name').value,$('password').value,true);
+    if(restoring)input.recovery=$('recovery').value.trim();
+    const data=await api(restoring?'/api/recover':'/api/register',input);
+    e.target.reset();renderMember(data.member);showKey(data.recoveryCode);await refresh();
+  });
+};
+$('loginForm').onsubmit=e=>{
+  e.preventDefault();
+  submit(e.target,async()=>{
+    const data=await api('/api/login',await credential($('loginName').value,$('key').value));
+    e.target.reset();renderMember(data.member);await refresh();
+  });
+};
+$('copyKey').onclick=async()=>{try{await navigator.clipboard.writeText($('newKey').textContent);say('accountMessage','已复制，请存入密码管理器。');}catch{say('accountMessage','请手动选中并复制恢复码。');}};
+$('confirmKey').onclick=()=>{say('newKey','');set('keyPanel',false);say('accountMessage','')};
+$('logout').onclick=async()=>{try{await api('/api/logout',{});renderMember(null);selectTab(true);say('accountMessage','已退出登录。');}catch(e){say('accountMessage',e.message);}};
+$('showRotate').onclick=()=>set('rotateForm',$('rotateForm').hidden);
+$('rotateForm').onsubmit=e=>{
+  e.preventDefault();
+  submit(e.target,async()=>{
+    const r=await api('/api/rotate',await credential(member.name,$('oldKey').value));
+    e.target.reset();set('rotateForm',false);showKey(r.recoveryCode);
+  });
+};
 $('refresh').addEventListener('click',refresh);$('checkAgain').addEventListener('click',refresh);
 $('buy').onclick=()=>checkout(selected);
 $('genericBuy').onclick=()=>checkout(null);
 async function checkout(plan){
-  if(!member||!sales||pending||keyPending)return;pending=true;controls();say('buyMessage','正在获取支付宝购买入口…');
+  if(!member||!sales||pending)return;pending=true;controls();say('buyMessage','正在获取支付宝购买入口…');
   try{
     set('checkout',false);set('genericBuy',false);
     let payload={},storage;
@@ -170,14 +225,20 @@ function showBackup(){
   }catch{say('buyMessage','请在手机上点击打开支付宝。');}
 }
 $('qrImage').addEventListener('error',showBackup);
-$('authorize').addEventListener('click',async()=>{try{const data=await api('/api/connect',{client_id:params.get('client_id'),redirect_uri:params.get('redirect_uri'),state:params.get('state'),code_challenge:params.get('code_challenge')});location.assign(data.redirect);}catch(e){say('connectMessage',e.message);}});
+$('authorize').addEventListener('click',async()=>{try{const data=await api('/api/connect',{client_id:params.get('client_id'),redirect_uri:params.get('redirect_uri'),state:params.get('state'),code_challenge:params.get('code_challenge')});try{sessionStorage.removeItem(continuation)}catch{}location.assign(data.redirect);}catch(e){say('connectMessage',e.message);}});
 async function boot(){
   void loadCatalog();
   try{const result=await api('/api/me');renderMember(result.member);}catch(e){say('accountMessage',e.message);}
 
   if(connecting){
+
     set('connectPanel',true);
-    try{const c=await api('/api/client?'+new URLSearchParams({client_id:params.get('client_id')||'',redirect_uri:params.get('redirect_uri')||''}));say('clientName',c.name+' 想要连接你的八步赶蝉会员账号。');clientReady=true;}catch(e){say('connectMessage',e.message);}
+    try{const c=await api('/api/client?'+new URLSearchParams({client_id:params.get('client_id')||'',redirect_uri:params.get('redirect_uri')||''}));say('clientName',c.name+' 想要连接你的八步赶蝉会员账号。');clientReady=true;
+      if(!returning){
+        const query=new URLSearchParams();
+        for(const key of ['client_id','redirect_uri','state','code_challenge'])query.set(key,params.get(key)||'');
+        try{sessionStorage.setItem(continuation,JSON.stringify({query:query.toString(),at:Date.now()}));}catch{}
+      }}catch(e){say('connectMessage',e.message);}
     controls();
   }
   if(member){
@@ -185,6 +246,6 @@ async function boot(){
       set('returnHint',true);
       for(const delay of [0,2500,5000,8000]){if(delay)await new Promise(r=>setTimeout(r,delay));if((await refresh())?.active)break;}
     }else await refresh();
-  }else if(returning){say('accountMessage','请登录购买时使用的账号，再查询支付结果。');selectTab(true);}
+  }else if(returning){selectTab(true);say('accountMessage','请登录购买时使用的账号，再查询支付结果。');}
 }
 boot();

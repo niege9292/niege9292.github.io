@@ -7,41 +7,61 @@
 <title>会员中心 · 八步赶蝉</title>
 <meta name="description" content="八步赶蝉工具会员中心，管理账号、会员权益及有效期。">
 <link rel="icon" href="/cicada.webp">
-<link rel="stylesheet" href="/style.css?v=plans2">
+<link rel="stylesheet" href="/style.css?v=guest2">
 <script src="/qr.js" defer></script>
-<script src="/app.js?v=plans2" defer></script>
+<script src="/app.js?v=guest2" defer></script>
 </head>
 <body>
 <header><div class="top"><a class="brand" href="/" aria-label="八步赶蝉会员中心"><img class="mark" src="/cicada.webp" alt=""><span>八步赶蝉<span class="brand-en">会员中心</span></span></a><a href="https://niege9292.github.io/" class="home">返回官方网站 ↗</a></div></header>
 <main>
-  <div class="intro"><div><p class="eyebrow">八步赶蝉工具会员</p><h1>八步赶蝉会员中心</h1><p class="lead" id="lead">注册后免费试用 7 天，到期后自愿购买，不自动扣费。</p></div><span class="secure"><span class="dot"></span> 支付宝官方收款</span></div>
+  <div class="intro"><div><p class="eyebrow">八步赶蝉工具会员</p><h1>八步赶蝉会员中心</h1><p class="lead" id="lead">每月有 3 个免费使用日，无需登录。经常用？一份会员可畅用全部 9 款工具。</p></div><span class="secure"><span class="dot"></span> 支付宝官方收款</span></div>
   <div class="notice" id="setupNotice" role="status" hidden>正在核对支付宝商品与价格…</div>
   <div class="dashboard">
     <section class="card account" aria-labelledby="accountTitle">
       <div class="card-top"><h2 id="accountTitle">我的账号</h2><span class="pill" id="accountBadge">未登录</span></div>
       <div id="signedOut">
-        <div class="tabs" role="group" aria-label="账号操作"><button id="tabRegister" class="tab active" type="button">创建账号</button><button id="tabLogin" class="tab" type="button">登录</button></div>
-        <form id="registerForm"><label for="name">昵称</label><input maxlength="32" minlength="2" id="name" name="name" placeholder="请输入昵称" required autocomplete="nickname"><p class="hint">无需手机号或邮箱。创建后将生成专属随机登录密钥，请妥善保存。</p><label id="testNotice" class="notice" hidden><input id="skipTrial" type="checkbox"> 我确认新建真实支付测试账号，跳过 7 天试用。付款时按支付宝显示的金额实际扣款。</label><button id="start" class="primary" type="submit">开始 7 天免费试用</button></form>
-        <form id="loginForm" hidden><label for="key">会员登录密钥</label><input id="key" type="password" name="key" placeholder="bbm_..." required autocomplete="current-password"><p class="hint">使用创建账号时保存的密钥，在任何设备登录同一账号。</p><button class="primary" type="submit">登录</button></form>
+        <div class="tabs" role="group" aria-label="账号操作"><button id="tabLogin" class="tab active" type="button">登录</button><button id="tabRegister" class="tab" type="button">创建账号</button></div>
+        <form id="loginForm" method="post">
+          <label for="loginName">账号</label><input id="loginName" name="username" autocomplete="username" required maxlength="32" autocapitalize="none">
+          <label for="key">密码</label><input id="key" name="password" type="password" autocomplete="current-password" required maxlength="128">
+          <div class="row-buttons"><button class="primary" type="submit">登录</button><button type="button" class="text-btn" id="forgot">忘记密码？</button></div>
+        </form>
+        <form id="registerForm" method="post" hidden>
+          <label for="name">设置账号</label><input maxlength="32" minlength="2" id="name" name="username" placeholder="2 至 32 个字，可用中文" required autocomplete="username" autocapitalize="none">
+          <div id="restore" hidden>
+            <label for="recovery">恢复码</label><input id="recovery" type="password" autocomplete="off" placeholder="粘贴恢复码或导入备份">
+            <button type="button" class="secondary" id="importKey">导入备份</button><input type="file" hidden id="keyFile" accept=".txt,text/plain">
+            <p class="hint">填写原账号或导入恢复文件。</p>
+          </div>
+          <label for="password">设置密码</label><input id="password" type="password" required name="password" autocomplete="new-password" minlength="15" maxlength="128">
+          <p class="hint">至少 15 个字符，可以用一句好记的话，或让浏览器生成并保存。</p>
+          <label class="show"><input type="checkbox" id="reveal"> 显示密码</label>
+          <button id="start" class="primary" type="submit">创建账号</button>
+        </form>
       </div>
-      <div id="signedIn" hidden><p class="hello" id="memberName"></p><p class="hint">换设备时使用同一把登录密钥，试用时间与会员权益不变。</p><div class="row-buttons"><button id="logout" type="button" class="secondary">退出登录</button><button id="showRotate" type="button" class="text-btn">更换登录密钥</button></div>
-        <form id="rotateForm" hidden><label for="oldKey">当前登录密钥</label><input id="oldKey" type="password" autocomplete="current-password" required><button type="submit" class="secondary">生成新密钥</button><p class="hint">旧密钥和已连接的应用会立即失效。</p></form>
+      <div id="signedIn" hidden><p class="hello" id="memberName"></p><p class="hint">使用账号和密码登录。忘记密码时可用备份重设。</p>
+        <div class="row-buttons"><button id="logout" type="button" class="secondary">退出登录</button><button id="showRotate" type="button" class="text-btn">更换恢复码</button></div>
+        <form id="rotateForm" method="post" hidden><label for="oldKey">当前密码</label><input id="oldKey" type="password" autocomplete="current-password" required><button type="submit" class="secondary">生成新恢复码</button><p class="hint">旧备份将失效，密码不变。</p></form>
       </div>
-      <div class="key-panel" id="keyPanel" hidden><strong>保存你的登录密钥</strong><p>这是你在新设备登录的唯一凭证。请勿分享。无法找回遗失的密钥；不要在未保存的情况下购买。</p><code id="newKey"></code><button id="copyKey" class="secondary" type="button">复制登录密钥</button><button id="confirmKey" class="primary" type="button">我已安全保存</button></div>
+      <div class="key-panel" id="keyPanel" hidden>
+        <strong>备份账号</strong><p>日常登录只用自己设的密码。忘记密码时需要这份备份，请妥善保管，不要转发。</p>
+        <button id="saveKey" class="secondary" type="button">下载恢复文件</button><details><summary>查看恢复码</summary><code id="newKey" dir="ltr"></code><button id="copyKey" class="secondary" type="button">复制恢复码</button></details>
+        <button id="confirmKey" class="text-btn" type="button">收起</button>
+      </div>
       <p class="message" id="accountMessage" role="status" aria-live="polite"></p>
     </section>
-    <section class="card status" aria-labelledby="statusTitle"><div class="card-top"><h2 id="statusTitle">会员权益</h2><span class="pill" id="statusBadge">待登录</span></div><div class="status-hero"><span id="statusHeading">登录后查询权益</span><p id="statusDetail">试用从注册时开始，付费有效期以支付宝为准。</p></div><div id="dates" hidden><dl><div><dt>生效时间（北京时间）</dt><dd id="validFrom"></dd></div><div><dt>到期时间（北京时间）</dt><dd id="validUntil"></dd></div></dl></div><button id="refresh" class="secondary" type="button" disabled>刷新会员状态</button><p class="hint" id="returnHint" hidden>正在向支付宝确认支付结果。暂未查询到不代表支付失败，请勿重复付款。</p><p class="message" id="statusMessage" role="status" aria-live="polite"></p></section>
+    <section class="card status" aria-labelledby="statusTitle"><div class="card-top"><h2 id="statusTitle">会员权益</h2><span class="pill" id="statusBadge">待登录</span></div><div class="status-hero"><span id="statusHeading">登录后查询权益</span><p id="statusDetail">付费有效期以支付宝为准，不自动续费。</p></div><div id="dates" hidden><dl><div><dt>生效时间（北京时间）</dt><dd id="validFrom"></dd></div><div><dt>到期时间（北京时间）</dt><dd id="validUntil"></dd></div></dl></div><button id="refresh" class="secondary" type="button" disabled>刷新会员状态</button><p class="hint" id="returnHint" hidden>正在向支付宝确认支付结果。暂未查询到不代表支付失败，请勿重复付款。</p><p class="message" id="statusMessage" role="status" aria-live="polite"></p></section>
   </div>
-  <section id="connectPanel" class="card" hidden><h2>返回官网</h2><p id="clientName"></p><p class="hint">仅授权官网查询账号和使用期限，不会传递登录密钥或付款信息。</p><button id="authorize" class="primary" disabled type="button">同意连接，继续使用</button><p class="message" id="connectMessage" role="status"></p></section>
+  <section id="connectPanel" class="card" hidden><h2>返回官网</h2><p id="clientName"></p><p class="hint">仅授权官网查询账号和使用期限，不会传递密码或付款信息。</p><button id="authorize" class="primary" disabled type="button">同意连接，继续使用</button><p class="message" id="connectMessage" role="status"></p></section>
   <section class="card" id="tools"><h2>一份会员，9 款工具通用</h2><p>实用网站包括视频下载器、额度回来了、URL 链接转二维码、在线图片压缩、在线透明印章生成器。</p><p>创作工具包括视频分发台、时光入戏、随手片场、墨构。</p><a class="secondary" href="https://niege9292.github.io/#selected-projects">打开工具列表 ↗</a></section>
   <section class="card plans" aria-labelledby="plansTitle"><div class="card-top"><div><h2 id="plansTitle">会员套餐</h2><p class="hint" id="catalogHint">以下为已设置的档位，等待支付宝实时校验。</p></div><span class="pill" id="salesBadge">查询中</span></div>
     <div id="tiers" class="tiers"></div>
     <button id="retryPlans" type="button" class="secondary" hidden>刷新套餐</button>
     <button id="genericBuy" type="button" class="secondary" hidden>改在支付宝内选档</button>
-    <div class="plan-footer"><p>固定时长，不自动续费。以支付宝收银台的商品信息、金额和有效期为准。</p><button id="buy" hidden class="primary buy" disabled type="button">先免费试用</button></div>
+    <div class="plan-footer"><p>固定时长，不自动续费。以支付宝收银台的商品信息、金额和有效期为准。</p><button id="buy" hidden class="primary buy" disabled type="button">选择套餐</button></div>
     <div id="checkout" hidden><h3 id="payTitle">请在支付宝确认档位并完成付款</h3><p>购买链接属于当前账号。付款后请返回这里刷新权益，不要分享链接或重复支付。</p><div class="row-buttons"><a id="payLink" class="primary" hidden>打开支付宝</a><a id="qrLink" class="secondary" target="_blank" rel="noopener noreferrer" hidden>打开支付宝扫码入口</a></div><canvas id="qrBackup" hidden aria-label="使用支付宝扫一扫打开购买页"></canvas><img id="qrImage" alt="支付宝付款二维码" hidden><button id="checkAgain" type="button" class="secondary">我已付款，查询结果</button></div><p class="message" id="buyMessage" role="status" aria-live="polite"></p>
   </section>
-  <section class="card help"><h2>购买须知</h2><details><summary>哪些工具可以使用会员？</summary><p>官网的 5 个实用网站和 4 个创作工具共用一次试用和同一份会员。微信小程序不在其中。所有套餐功能相同，仅有效期不同。</p></details><details><summary>付款完成后为什么还没显示会员？</summary><p>支付确认可能存在延迟。请稍后刷新会员状态；暂未查到时不要重复付款。若仍有疑问，请从官网合作入口联系开发者。</p></details><details><summary>如何保管账号？</summary><p>使用在创建账号时生成的密钥登录，无需手机号。请将它保存至安全的密码管理器。丢失密钥将无法自动找回。</p></details><details><summary>退款与数据说明</summary><p>支付由支付宝托管。会员中心保存昵称、随机账号 ID、密钥及会话的哈希，不保存付款密码。购买之前请阅读即刻收商品的实际服务与退款说明；如需售后请通过<a href="https://niege9292.github.io/collaboration/">官网合作页</a>联系开发者。</p></details></section>
+  <section class="card help"><h2>购买须知</h2><details><summary>哪些工具可以使用会员？</summary><p>每个浏览器每月有 3 个免登录使用日，按北京时间计算，次月恢复。官网的 5 个实用网站和 4 个创作工具共用一份会员。微信小程序不在其中。视频下载取决于来源是否提供文件，开通会员不改变来源权限。所有套餐功能相同，仅有效期不同。</p></details><details><summary>付款完成后为什么还没显示会员？</summary><p>支付确认可能存在延迟。请稍后刷新会员状态；暂未查到时不要重复付款。若仍有疑问，请从官网合作入口联系开发者。</p></details><details><summary>如何保管账号？</summary><p>用浏览器保存账号和密码。忘记密码时点击「忘记密码」，导入恢复文件并设置新密码。若密码和备份都丢失，无法自助找回。</p></details><details><summary>退款与数据说明</summary><p>支付由支付宝托管。会员中心保存账号名、随机账号 ID、密码验证信息、恢复码和会话的哈希，不保存付款密码。购买之前请阅读即刻收商品的实际服务与退款说明；如需售后请通过<a href="https://niege9292.github.io/collaboration/">官网合作页</a>联系开发者。</p></details></section>
 </main><footer>八步赶蝉 · 会员中心 <a href="https://niege9292.github.io/">官方网站</a></footer>
 </body>
 </html>

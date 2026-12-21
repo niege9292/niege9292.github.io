@@ -1,13 +1,13 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
-<title>八步赶蝉 · 视频分发台</title><link rel="stylesheet" href="style.css">
-<script defer src="sites.js"></script><script defer src="app.js"></script></head>
-<body><header><nav><strong><i>▸</i> 八步赶蝉</strong><span>视频分发台</span><a href="../../">返回官网</a><button id="guide">安装扩展</button></nav></header>
-<main><div class="line"><h1>新建投稿</h1><button id="history">投稿记录 ↗</button></div>
+<title>八步赶蝉 · 视频分发台</title><link rel="stylesheet" href="style.css?v=2">
+<script defer src="sites.js"></script><script defer src="app.js?v=2"></script></head>
+<body><header><nav><strong><i>▸</i> 八步赶蝉</strong><span>视频分发台</span><a href="../../">返回官网</a></nav></header>
+<main><div class="line"><h1>新建投稿</h1><button id="history">投稿记录</button></div>
 <div class="columns"><section>
 <h2>视频与文案</h2>
-<label id="drop"><input type="file" id="video" accept="video/*"><b>↑</b><strong>选择或拖入视频</strong><small>推荐 MP4 · 扩展单条上限 512 MB</small></label>
+<label id="drop"><input type="file" id="video" accept="video/*"><b>↑</b><strong>选择或拖入视频</strong><small>可选 · 仅在本机预览和截取封面</small></label>
 <video id="player" controls playsinline hidden></video>
 <div class="line" id="meta" hidden><small id="filename"></small><button id="replace">更换</button></div>
 <div class="line"><label for="title">标题</label><button data-copy="title">复制</button></div>
@@ -16,17 +16,16 @@
 <textarea id="body" rows="4" placeholder="写下故事、亮点和需要披露的制作信息"></textarea>
 <div class="line"><label for="tags">话题</label><button data-copy="tags">复制</button></div>
 <input id="tags" placeholder="#主题 #创作日常">
-<details><summary>从当前画面截取封面</summary><p>暂停在喜欢的画面，导出居中裁剪的 JPG，在各平台手动选择。</p><select id="ratio"><option>3:4</option><option>6:7</option><option>9:16</option><option>4:3</option><option>16:9</option></select> <button id="cover">下载封面 ↓</button></details>
+<details><summary>从当前画面截取封面</summary><p>暂停在喜欢的画面，导出居中裁剪的 JPG，在各平台手动选择。</p><select id="ratio"><option>3:4</option><option>6:7</option><option>9:16</option><option>4:3</option><option>16:9</option></select> <button id="cover">下载封面</button></details>
 </section>
-<section><div class="line"><h2>分发平台</h2><button id="all">全选</button></div>
+<section>
+<div class="line"><h2>去平台投稿</h2><span id="progress" role="status"></span></div>
+<p>复制文案，打开创作后台，选择视频并手动发布。发布后可以回来打勾，记下进度。</p>
 <div id="targets"></div>
-<p id="hint"></p>
-<button id="send">一键分发</button>
-<small>请先登录并核对账号。分发会上传原片，可能产生草稿。请保留本页，在各后台检查封面、标签、原创和 AI 标识，最后手动发布。</small>
+<button id="copyAll">复制整段文案</button>
+<textarea id="manualCopy" aria-label="手动复制整段文案" hidden readonly></textarea>
+<small>各平台需单独登录。提交前记得核对账号、封面、原创及 AI 标识。</small>
 </section></div>
-<footer>八步赶蝉 · 工具会员　/　视频仅在你确认后传给选定平台，本站不保存原片。</footer></main>
-<dialog id="modal"><form method="dialog"><button>关闭 ×</button></form><div id="content"></div></dialog><output hidden></output>
-<template id="install"><h2>安装 Chrome 扩展</h2><p>使用电脑端 Chrome。此测试版尚未上架扩展商店，仅从本站下载并确认权限。</p>
-<ol><li><a href="dispatch.zip" download>下载分发助手 ZIP ↓</a>，解压后保留文件夹。</li><li>在地址栏打开 <code>chrome://extensions</code>，开启开发者模式，选择「加载已解压的扩展程序」，选中含 manifest.json 的目录。</li><li>刷新本页，先单独登录目标平台，确认当前账号。选择视频，勾选平台，点击分发。</li></ol>
-<p>扩展可在本站工作台和六个创作者域名读写页面。它只在任务标签页尝试传入视频与填写空白字段，不读取登录凭证。遇到验证请自行完成。YouTube 可能需先点「创建 → 上传视频」。表单变化、跨框架或账号权限可能导致失败。请检查后台再重试，避免重复上传。</p><a href="dispatch.zip" download>下载扩展 v0.1.0</a></template>
+<footer>视频始终留在本机。投稿记录保存在当前浏览器中。</footer></main>
+<dialog id="modal"><form method="dialog"><button>关闭 ×</button></form><div id="content"></div></dialog><output hidden role="status"></output>
 </body></html>

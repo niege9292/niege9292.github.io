@@ -20,7 +20,7 @@ function db() {
   database.exec(readFileSync(new URL('../migrations/0001_members.sql',import.meta.url),'utf8'));
   const binding={prepare(sql){
     const stmt=database.prepare(sql);
-    return {bind(...args){
+    return {async run(){return {meta:{changes:stmt.run().changes}};},bind(...args){
       return {async first(){return stmt.get(...args)??null;},async run(){return {meta:{changes:stmt.run(...args).changes}};}};
     }};
   },async batch(stmts){return Promise.all(stmts.map(s=>s.run()));}};
@@ -39,7 +39,8 @@ function harness() {
     const data=r.status===204?null:await r.json();
     return {r,data,cookie:r.headers.get('set-cookie')?.split(';')[0]};
   }
-  const register=()=>req('/api/register',{method:'POST',body:{name:'测试会员'}});
+  let counter=0;
+  const register=()=>req('/api/register',{method:'POST',body:{name:'测试会员'+(++counter),salt:'s'.repeat(43),proof:'p'.repeat(43)}});
   return {req,register,env,database,calls,setDecision(v){decision=v;},setProduct(v){productState=v;},down(){unavailable=true;}};
 }
 test('gateway RSA2 request signature + exact response verification + tamper refusal',async()=>{
@@ -74,20 +75,32 @@ test('plans and entitlement fail closed, respect signed effective times',()=>{
   assert.equal(entitlement({...required,purchase_url:'javascript:alert(1)',purchase_qr_code:'https://alipay.com.evil.test/x'},Date.now(),true).purchaseUrl,null);
   assert.equal(entitlement(required,Date.now(),true).qrUrl,required.purchase_qr_code);
 });
-test('registration, hashed credentials, sessions, login across devices, rate & origin protection',async()=>{
-  const h=harness();const {r,data,cookie}=await h.register();
-  assert.equal(r.status,201);assert.match(data.loginKey,/^bbm_/);assert.match(r.headers.get('set-cookie'),/HttpOnly.*Secure.*SameSite=Lax/);
-  const saved=h.database.prepare('SELECT * FROM members').get();assert.notEqual(saved.login_hash,data.loginKey);assert.equal(saved.id,data.member.id);
-  assert.equal((await h.req('/api/me',{cookie})).data.member.id,data.member.id);
+test('unique account, hashed backup, rotation, recovery, rate limit and session revocation',async()=>{
+  const h=harness(),{r,data,cookie}=await h.register();
+  const name=data.member.name,proof='p'.repeat(43),salt='s'.repeat(43);
+  const post=(path,body,cookie)=>h.req('/api/'+path,{method:'POST',body,cookie});
+  const login=proof=>post('login',{name,proof});
+  assert.equal(r.status,201);assert.match(data.recoveryCode,/^[A-HJ-NP-Z2-9]{24}$/);
+  assert.match(r.headers.get('set-cookie'),/HttpOnly.*Secure.*SameSite=Lax/);
+  assert.notEqual(h.database.prepare('SELECT login_hash FROM members').get().login_hash,data.recoveryCode);
+  assert.notEqual(h.database.prepare('SELECT verifier FROM password_accounts').get().verifier,proof);
+  assert.equal((await post('register',{name,salt,proof})).r.status,409);
+  assert.equal((await post('salt',{name})).data.salt,salt);
+  assert.equal((await login('q'.repeat(43))).r.status,401);
+  const other=await login(proof);assert.equal(other.data.member.id,data.member.id);
   assert.equal((await h.req('/api/status')).r.status,401);
-  assert.equal((await h.req('/api/login',{method:'POST',body:{key:'bad'}})).r.status,401);
-  assert.equal((await h.req('/api/register',{method:'POST',body:{name:'evil'},origin:'https://evil.test'})).r.status,403);
-  const login=await h.req('/api/login',{method:'POST',body:{key:data.loginKey}});assert.equal(login.data.member.id,data.member.id);
-  const rotated=await h.req('/api/rotate',{method:'POST',cookie:login.cookie,body:{key:data.loginKey}});assert.equal(rotated.r.status,200);
-  assert.equal((await h.req('/api/login',{method:'POST',body:{key:data.loginKey}})).r.status,401);
-  assert.equal((await h.req('/api/me',{cookie})).data.member,null);
-  assert.equal((await h.req('/api/login',{method:'POST',body:{key:rotated.data.loginKey}})).r.status,200);
-  for(let i=0;i<4;i++)assert.equal((await h.register()).r.status,201);
+  assert.equal((await h.req('/api/register',{method:'POST',body:{name,salt,proof},origin:'https://evil.test'})).r.status,403);
+  assert.equal((await post('rotate',{proof:'q'.repeat(43)},cookie)).r.status,401);
+  const rotated=await post('rotate',{proof},cookie);
+  const recover=recovery=>post('recover',{name,proof:'q'.repeat(43),salt:'n'.repeat(43),recovery});
+  assert.equal((await recover(data.recoveryCode)).r.status,401);
+  const code=rotated.data.recoveryCode.match(/.{6}/g).join('-').toLowerCase();
+  assert.equal((await recover(code)).data.member.id,data.member.id);
+  assert.equal((await recover(code)).r.status,401);
+  assert.equal((await login(proof)).r.status,401);
+  assert.equal((await login('q'.repeat(43))).data.member.id,data.member.id);
+  assert.equal((await h.req('/api/me',{cookie:other.cookie})).data.member,null);
+  for(let i=0;i<3;i++)assert.equal((await h.register()).r.status,201);
   assert.equal((await h.register()).r.status,429);
 });
 test('live membership only, callback or tampered client ID cannot grant; disabled sales and active membership',async()=>{
@@ -119,7 +132,7 @@ test('registered application consent, PKCE, single-use code, live bearer entitle
   const exchange=await ex();assert.equal(exchange.r.status,200);
   assert.equal((await ex()).r.status,401);
   const headers={Authorization:'Bearer '+exchange.data.access_token};
-  assert.equal((await h.req('/api/entitlement',{headers,origin:'https://tool.example'})).data.decision,'TRIAL');
+  assert.equal((await h.req('/api/entitlement',{headers,origin:'https://tool.example'})).data.decision,'PURCHASE_REQUIRED');
   const pages=JSON.parse(readFileSync(new URL('../src/pages.json',import.meta.url)));
   assert.ok(Object.keys(pages).length>=14);
   async function checkTools(expected){
@@ -130,7 +143,7 @@ test('registered application consent, PKCE, single-use code, live bearer entitle
       assert.equal(resp.data.html,expected==='PURCHASE_REQUIRED'?undefined:html,key);
     }
   }
-  await checkTools('TRIAL');
+  await checkTools('PURCHASE_REQUIRED');
   h.database.exec('UPDATE members SET created_at=unixepoch()-604800');
   await checkTools('PURCHASE_REQUIRED');
   h.setDecision(valid);
@@ -141,24 +154,14 @@ test('registered application consent, PKCE, single-use code, live bearer entitle
   await h.req('/api/logout',{method:'POST',cookie,body:{}});
   assert.equal((await h.req('/api/entitlement',{headers,origin:'https://tool.example'})).r.status,401);
 });
-test('seven days shared across logins, no early checkout',async()=>{
-  const h=harness(),{cookie,data}=await h.register();
-  const trial=(await h.req('/api/status',{cookie})).data;
-  assert.equal(trial.decision,'TRIAL');assert.ok(trial.remainingSeconds<=604800&&trial.remainingSeconds>604790);
-  assert.equal((await h.req('/api/buy',{method:'POST',cookie,body:{skipTrialForTest:true}})).data.purchaseUrl,undefined);
-  h.database.exec('UPDATE members SET created_at=unixepoch()-604500');
-  const other=await h.req('/api/login',{method:'POST',body:{key:data.loginKey}});
-  assert.ok((await h.req('/api/status',{cookie:other.cookie})).data.remainingSeconds<=300);
-  h.database.exec('UPDATE members SET created_at=unixepoch()-604800');
-  assert.equal((await h.req('/api/status',{cookie})).data.decision,'PURCHASE_REQUIRED');
-});
-test('payment test signup has no free entitlement',async()=>{
- const h=harness(),account=await h.req('/api/register',{method:'POST',body:{name:'实测',skipTrialForTest:true}});
- const buy=await h.req('/api/buy',{method:'POST',cookie:account.cookie,body:{}});
- assert.equal(buy.data.active,false);assert.ok(buy.data.purchaseUrl);
+test('signup does not restart free days and cannot create paid access',async()=>{
+ const h=harness(),{cookie}=await h.register();
+ const status=await h.req('/api/status',{cookie});
+ assert.equal(status.data.decision,'PURCHASE_REQUIRED');
+ assert.equal(status.data.active,false);
 });
 test('selected plans use verified price, stable buyer and repeatable request, block active members',async()=>{
- const h=harness(),{cookie}=await h.req('/api/register',{method:'POST',body:{name:'测试购买',skipTrialForTest:true}});
+ const h=harness(),{cookie}=await h.register();
  const requestId=crypto.randomUUID();
  const buy=extra=>h.req('/api/buy',{method:'POST',cookie,body:{requestId,skuId:'month',expectedPrice:'12.90',...extra}});
  assert.equal((await buy({skuId:'fake'})).r.status,409);
@@ -168,4 +171,13 @@ test('selected plans use verified price, stable buyer and repeatable request, bl
  await buy();assert.deepEqual(h.calls.at(-1),first);
  h.setDecision(valid);assert.equal((await buy()).data.active,true);
  assert.equal(h.calls.at(-1).method,'purchase.consult');
+});
+
+test('recover original test buyer using a pre-launch key exactly once',async()=>{
+ const h=harness(),old='bbm_'+Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64url');
+ const hash=Buffer.from(await crypto.subtle.digest('SHA-256',enc.encode(old))).toString('base64url');
+ h.database.prepare('INSERT INTO members VALUES (?,?,?,0)').run('test_buyer','test',hash);
+ const recover=()=>h.req('/api/recover',{method:'POST',body:{name:'new_name',proof:'p'.repeat(43),salt:'s'.repeat(43),recovery:old}});
+ assert.equal((await recover()).data.member.id,'test_buyer');
+ assert.equal((await recover()).r.status,401);
 });

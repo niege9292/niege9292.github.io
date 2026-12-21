@@ -77,7 +77,7 @@
     }
     const qr = getMatrix(payload);
     const n = qr.getModuleCount();
-    const margin = 4;
+    const margin = Number($('margin').value);
     const side = n + 2 * margin;
     const pixels = Number($("size").value);
     if (pixels < 3 * side) throw new Error(t("请增大导出尺寸，让每个码点有足够像素。","Increase the export size to give each module enough pixels."));
@@ -123,6 +123,9 @@
       $("destination").textContent = "";
       $("dim").textContent = "";
     }
+    $("margin-tip").textContent = $("margin").value === "4"
+      ? t("四周保留 4 个码点，适合印刷。","A four-module quiet zone is ready for print.")
+      : t("适合浅色底图。排版或印刷时，请将四周净空补足至 4 个码点。","For light backgrounds. Leave four modules of clear space in the final layout.");
     $("placeholder").hidden = !!current;
     status(message);
     $("correction").disabled = !!logo;
@@ -205,7 +208,7 @@
     });
   }
   source.addEventListener("input",scheduleUpdate);
-  for (const key of ["paper","ink","size","correction","format"]) $(key).addEventListener("input",update);
+  for (const key of ["paper","ink","size","correction","format","margin"]) $(key).addEventListener("input",update);
 
   // One printable page containing the rendered JPEG, with byte-accurate cross references.
   // Embedding the image also keeps a custom center logo identical to the preview.
@@ -263,6 +266,7 @@
     try {
       const image = encodeFile(current, "PNG", Number($("size").value));
       await navigator.clipboard.write([new ClipboardItem({"image/png":image})]);
+      window.dispatchEvent(new Event("babu:used"));
       status(t("已复制二维码图片。", "QR image copied."));
     } catch {
       status(t("浏览器未允许复制图片，可以下载 PNG。", "Clipboard unavailable. Download the PNG instead."));
