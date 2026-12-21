@@ -16,7 +16,7 @@
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="../../assets/video-saver/styles.css?v=38">
 <script src="../../assets/vendor/qrcode-generator-1.4.4.js" defer></script>
-<script src="../../assets/video-saver/app.js?v=38" defer></script>
+<script src="../../assets/video-saver/app.js?v=39" defer></script>
 <script src="../../assets/video-saver/creator.js?v=32" defer></script>
 <meta name="referrer" content="no-referrer">
 </head>
@@ -58,7 +58,7 @@
 </form>
 <div class="consent">
 <input type="checkbox" id="rights" form="download-form" required aria-labelledby="consent-text">
-<div id="consent-text"><label for="rights">我确认有权保存该公开作品，同意</label><a href="#terms">使用条款</a>和<a href="#privacy">隐私说明</a><span id="resolver-notice">，并同意由 <a href="https://api.bugpk.com/doc-wxsph.html" target="_blank" rel="noreferrer">BugPk</a> 解析分享链接</span>。</div>
+<div id="consent-text"><label for="rights">我确认有权保存该公开作品，同意</label><a href="#terms">使用条款</a>和<a href="#privacy">隐私说明</a><span id="resolver-notice">，并同意由 <span id="wx-provider"><a href="https://api.aiys.net/" target="_blank" rel="noreferrer">Aiys</a> 或 </span><a href="https://api.bugpk.com/doc-wxsph.html" target="_blank" rel="noreferrer">BugPk</a> 解析分享链接</span>。</div>
 </div>
 <div role="status" aria-live="polite" id="status" hidden></div>
 <div id="result" hidden></div>
@@ -112,7 +112,7 @@
 <details><summary>可以下载 1080p 视频吗？</summary><p>清晰度取决于平台返回的文件。预览能读取尺寸时会显示实际分辨率，无法读取时只列出已知信息。部分分享页只提供封面。</p></details>
 <details><summary>下载的视频在哪里？链接能保留多久？</summary><p>在浏览器的下载记录或 Mac 的「下载」文件夹中查看。临时下载链接 10 分钟后失效，重新解析即可。</p></details>
 <details id="terms"><summary>使用条款</summary><p>仅限本人作品或已获相应授权且来源允许保存的公开内容。请优先使用平台自带的下载功能。请勿提交私密、付费、受限内容，勿绕过技术保护、批量采集或擅自转载。能打开链接不代表获得复制或商用权。发现违规会停用相关链接。</p><p>本站独立运营，与各平台无官方合作关系。每月可免登录使用 3 天，会员不限使用天数，到期不自动扣费。文件可用性、格式及清晰度取决于来源。语音识别可能有误，发布前请校对。</p></details>
-<details id="privacy"><summary>隐私说明</summary><p>八步赶蝉提供本工具。粘贴内容在浏览器中提取网址，点击解析后才发到本站服务端。视频号仅使用公开分享标识向微信查询公开预览。视频号、小红书、抖音、快手、知乎和 TikTok 的网址会转交 <a href="https://api.bugpk.com/doc-wxsph.html" rel="noreferrer" target="_blank">BugPk 解析服务</a>，以获取作品信息和媒体地址。B 站及普通网页由服务端访问来源。不同意可使用本地工作台。切勿提交含私人信息、口令或访问令牌的链接。</p><p>解析结果在内存中短时复用，最长 3 分钟内可命中。下载凭证有效期 10 分钟。本站统计表仅按北京时间汇总访问、解析、下载响应、工具使用和调研次数，保留近 90 天，不写入原链接、文件、IP 或访客标识。为执行下架，另保留被停用网址的摘要至解除限制。</p><p>本页工作台在此浏览器处理文件和文字，启动转写才会请求 jsDelivr 和 Hugging Face 的程序与模型。托管方、来源及第三方服务可能处理网络请求信息，相关日志期限由各服务方决定。投诉材料仅用于核实和处置，处理完毕后删除不再需要的材料。查询、更正或删除请<a href="https://niege9292.github.io/collaboration/">联系站长</a>。</p></details>
+<details id="privacy"><summary>隐私说明</summary><p>八步赶蝉提供本工具。粘贴内容在浏览器中提取网址，点击解析后才发到本站服务端。视频号仅发送去除参数的公开作品短链接给 <a href="https://api.aiys.net/" rel="noreferrer" target="_blank">Aiys</a>。未取得文件时可转由 BugPk 解析，并向微信查询公开预览。小红书、抖音、快手、知乎和 TikTok 的网址会转交 <a href="https://api.bugpk.com/doc-wxsph.html" rel="noreferrer" target="_blank">BugPk 解析服务</a>，以获取作品信息和媒体地址。B 站及普通网页由服务端访问来源。不同意可使用本地工作台。切勿提交含私人信息、口令或访问令牌的链接。</p><p>解析结果在内存中短时复用，最长 3 分钟内可命中。下载凭证有效期 10 分钟。本站统计表仅按北京时间汇总访问、解析、下载响应、工具使用和调研次数，保留近 90 天，不写入原链接、文件、IP 或访客标识。为执行下架，另保留被停用网址的摘要至解除限制。</p><p>本页工作台在此浏览器处理文件和文字，启动转写才会请求 jsDelivr 和 Hugging Face 的程序与模型。托管方、来源及第三方服务可能处理网络请求信息，相关日志期限由各服务方决定。投诉材料仅用于核实和处置，处理完毕后删除不再需要的材料。查询、更正或删除请<a href="https://niege9292.github.io/collaboration/">联系站长</a>。</p></details>
 <details id="report"><summary>版权投诉与申诉</summary><p>权利人请提供原作品网址、涉诉分享链接、权属或授权证明及有效联系方式，通过站长微信私下发送。请遮盖无关信息，无需发送账号密码。收到有效通知后核验并及时停用相关链接。被误拦截的用户可通过同一渠道提供授权依据申请恢复。</p>
 <div class="toolrow"><button id="copy-report">复制投诉模板</button><a href="https://niege9292.github.io/collaboration/" target="_blank" rel="noreferrer">联系站长</a></div><p id="report-note" role="status"></p></details>
 </section>

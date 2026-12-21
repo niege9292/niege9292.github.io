@@ -35,6 +35,7 @@ function select(key){
  document.title=$('#headline').textContent+' · 八步赶蝉';
  $('#intro').textContent=wx?'粘贴分享链接，查看可保存的素材。部分作品只能在微信打开。':key==='web'?'粘贴视频文件链接或包含视频的公开网页地址。':key==='bili'?'粘贴 B 站公开视频链接，分 P 视频请复制对应分集的网址。':'粘贴'+short+'公开作品链接，查看可下载的文件。';
  $('#tutorials').hidden=!wx;$('#guide').hidden=!wx;$('.quick-links .gethelp').hidden=!wx;
+ if($('#wx-provider'))$('#wx-provider').hidden=!wx;
  $('#resolver-notice').hidden=key==='web'||key==='bili';
  $('.guide-link').href=wx?'#guide':'#faq';
  $('.guide-link').lastChild.textContent=wx?'使用教程':'常见问题';
@@ -133,14 +134,15 @@ form.onsubmit=async e=>{
  if(!$('#rights').checked){message('请先阅读使用条款并确认授权。','error');return}
  if(platform!==x.key)select(x.key);
  const run=generation;pending=new AbortController();const controller=pending;
- const timer=setTimeout(()=>controller.abort(),39000);
+ const timer=setTimeout(()=>controller.abort(),x.key==='wx'?59000:39000);
+ const waiting=setTimeout(()=>{if(run===generation&&x.key==='wx')message('正在核对视频文件，必要时会自动换用备用解析服务…','busy')},6500);
  submit.disabled=true;form.setAttribute('aria-busy','true');submit.lastElementChild.textContent='解析中';
  message('正在读取公开作品，请稍候…','busy');
  try{
-   const r=await fetch(origin+'/api/prepare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:x.url,authorized:$('#rights').checked}),signal:controller.signal});
+   const r=await fetch(origin+'/api/prepare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:x.url,authorized:$('#rights').checked,channelsResolvers:x.key==='wx'&&$('#wx-provider')?'aiys-bugpk':undefined}),signal:controller.signal});
    const d=await r.json().catch(()=>({error:r.status===403?'当前网络无法连接下载服务，可直接打开原帖。':'下载服务暂时不可用，请稍后重试。'}));if(run!==generation)return;
    if(x.key==='wx'&&(r.status>=500||r.status===422)){
-     originalPost(x.url,'已识别视频号链接，公开解析服务暂时无法提供文件。本次不计入免费使用日，开通会员也无法改变来源限制。');return;
+     originalPost(x.url,'已识别链接，但这次解析没有返回可用的视频。本次不计入免费天数。');return;
    }
    if(!r.ok||d.error)throw Error(d.error||'暂时无法读取作品。');
    message();render(d,x.url);if(d.download||d.images?.length)window.dispatchEvent(new Event('babu:used'))
@@ -153,7 +155,7 @@ form.onsubmit=async e=>{
    note.append(button('重试',()=>form.requestSubmit()));
    if(x.key==='wx')note.append(anchor('打开微信原帖',x.url),button('复制原链接',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(x.url);b.textContent='已复制'}catch{input.select()}}));
    if(/停用/.test(err.message))note.append(anchor('版权投诉与申诉','#report'));
- }finally{clearTimeout(timer);if(run===generation){submit.disabled=false;submit.lastElementChild.textContent='解析作品';form.removeAttribute('aria-busy')}}
+ }finally{clearTimeout(waiting);clearTimeout(timer);if(run===generation){submit.disabled=false;submit.lastElementChild.textContent='解析作品';form.removeAttribute('aria-busy')}}
 };
 
 if(!matchMedia('(max-width:740px)').matches)changeDevice($('#guide .lesson'),'mac');

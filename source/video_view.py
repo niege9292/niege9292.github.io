@@ -19,7 +19,7 @@ def video_view(locale):
     return f"""<div class="video-workspace">
 <section class="work-panel video-panel">
 <h2>Save authorized media</h2>
-<p>Use the source platform’s own save option first. Only submit a public link if you own the work or have permission and the source allows downloads. Social links may be sent to BugPk for processing.</p>
+<p>Use the source platform’s own save option first. Only submit a public link if you own the work or have permission and the source allows downloads. WeChat Channels short links may be processed by Aiys and BugPk. Other social links may be sent to BugPk.</p>
 <div class="actions"><a class="button primary" href="/tools/video-file-saver/">Open the video tool</a></div>
 </section>
 <section class="work-panel video-guide">
