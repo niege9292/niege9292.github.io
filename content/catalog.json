@@ -1080,7 +1080,7 @@
       "title_original": "甲方让画零下10℃，不许画雪",
       "title_en": "The Client Asked Me to Draw −10°C Without Snow",
       "url": "https://mp.weixin.qq.com/s/SPTQPOH1f0dF0InAjB6apA",
-      "featured": true,
+      "featured": false,
       "published_on": "2026-12-17",
       "reviewed_on": null,
       "historical": true
@@ -1110,6 +1110,48 @@
       "url": "https://mp.weixin.qq.com/s/7FfVgrfb4SOrGGpYzuS1gw",
       "featured": false,
       "published_on": "2026-12-12",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A41",
+      "category": {
+        "zh": "效率技巧",
+        "en": "Productivity tips"
+      },
+      "title_original": "ChatGPT充值新方法，苹果官网100美元实测",
+      "title_en": "A New Way to Top Up ChatGPT: My $100 Test on Apple’s Website",
+      "url": "https://mp.weixin.qq.com/s/Nm3PEoCivf20Hszh5PZ98Q",
+      "featured": true,
+      "published_on": "2026-12-18",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A42",
+      "category": {
+        "zh": "生活与见闻",
+        "en": "Life and observations"
+      },
+      "title_original": "低武世界与高武世界",
+      "title_en": "Low-Power vs. High-Power Martial Arts Worlds",
+      "url": "https://mp.weixin.qq.com/s/l6A8C525LC7PvObtqoMFJg",
+      "featured": true,
+      "published_on": "2026-12-22",
+      "reviewed_on": null,
+      "historical": true
+    },
+    {
+      "id": "A43",
+      "category": {
+        "zh": "生活与见闻",
+        "en": "Life and observations"
+      },
+      "title_original": "当圣诞老人来互联网公司实习",
+      "title_en": "When Santa Interns at a Tech Company",
+      "url": "https://mp.weixin.qq.com/s/-eYvktkg1-rQUWAImZE4Qw",
+      "featured": true,
+      "published_on": "2026-12-24",
       "reviewed_on": null,
       "historical": true
     }
