@@ -603,6 +603,28 @@
     ],
     "gemini": [
       {
+        "time": "2026-12-24T22:51:24Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/_mohansolo/status/2136233307503525904",
+        "details": {
+          "announcement": {
+            "zh": "所有用户的 Antigravity 额度已重置。",
+            "en": "Antigravity usage limits for all users have been reset."
+          },
+          "context": {
+            "zh": "圣诞假期",
+            "en": "Christmas holiday"
+          },
+          "scope": {
+            "zh": "所有用户",
+            "en": "All users"
+          },
+          "quote": "Santa is in town with gifts, resetting Gemini quota on Antigravity🎅 We’ve changed the reset system so your weekly refresh time is unchanged.…"
+        },
+        "event_id": "2136233307503525904"
+      },
+      {
         "time": "2026-12-05T22:05:13Z",
         "kind": "reset",
         "scope": "all",
@@ -733,5 +755,5 @@
       }
     ]
   },
-  "checked_at": "2026-12-24T19:59:06Z"
+  "checked_at": "2026-12-25T02:17:36Z"
 }
