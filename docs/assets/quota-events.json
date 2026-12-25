@@ -1,7 +1,29 @@
 {
-  "checked_on": "2026-12-25",
+  "checked_on": "2026-12-26",
   "providers": {
     "codex": [
+      {
+        "time": "2026-12-25T19:39:35Z",
+        "kind": "reset",
+        "scope": "paid",
+        "source": "https://x.com/thsottiaux/status/2136547424890200433",
+        "details": {
+          "announcement": {
+            "zh": "Codex 已发布额度重置公告。",
+            "en": "Codex published a notice: quota reset."
+          },
+          "context": {
+            "zh": "圣诞节",
+            "en": "Christmas"
+          },
+          "scope": {
+            "zh": "所有付费用户 · 已公告",
+            "en": "All paid users · Announced"
+          },
+          "quote": "Reset lands before 1pm PST today. Hope you have a fabulous day."
+        },
+        "event_id": "2136547424890200433"
+      },
       {
         "time": "2026-12-19T22:21:11Z",
         "kind": "reset",
@@ -755,5 +777,5 @@
       }
     ]
   },
-  "checked_at": "2026-12-25T14:10:17Z"
+  "checked_at": "2026-12-25T19:57:07Z"
 }
