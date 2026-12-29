@@ -3,6 +3,50 @@
   "providers": {
     "codex": [
       {
+        "time": "2026-12-29T00:58:05Z",
+        "kind": "reset",
+        "scope": "paid",
+        "source": "https://x.com/thsottiaux/status/2137714741552595054",
+        "details": {
+          "announcement": {
+            "zh": "Codex 已发布额度重置公告。",
+            "en": "Codex published a notice: quota reset."
+          },
+          "context": {
+            "zh": "适用范围为所有付费用户。具体到账以账户用量页为准。",
+            "en": "Affected accounts: All paid users. See account usage for delivery."
+          },
+          "scope": {
+            "zh": "所有付费用户 · 已公告",
+            "en": "All paid users · Announced"
+          },
+          "quote": "We will reset again tomorrow"
+        },
+        "event_id": "2137714741552595054"
+      },
+      {
+        "time": "2026-12-28T23:03:48Z",
+        "kind": "reset",
+        "scope": "paid",
+        "source": "https://x.com/thsottiaux/status/2137685978311720999",
+        "details": {
+          "announcement": {
+            "zh": "Codex 已发布额度重置公告。",
+            "en": "Codex published a notice: quota reset."
+          },
+          "context": {
+            "zh": "节日庆祝",
+            "en": "Holiday celebration"
+          },
+          "scope": {
+            "zh": "所有付费用户 · 已公告",
+            "en": "All paid users · Announced"
+          },
+          "quote": "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy."
+        },
+        "event_id": "2137685978311720999"
+      },
+      {
         "time": "2026-12-28T00:04:56Z",
         "kind": "reset",
         "scope": "paid",
@@ -669,6 +713,28 @@
     ],
     "gemini": [
       {
+        "time": "2026-12-28T21:11:06Z",
+        "kind": "reset",
+        "scope": "all",
+        "source": "https://x.com/_mohansolo/status/2137657618319728735",
+        "details": {
+          "announcement": {
+            "zh": "所有用户的 Antigravity 额度已重置。",
+            "en": "Antigravity usage limits for all users have been reset."
+          },
+          "context": {
+            "zh": "Neon/Helium 年底冲刺",
+            "en": "Neon/Helium year-end sprint"
+          },
+          "scope": {
+            "zh": "所有用户",
+            "en": "All users"
+          },
+          "quote": "Resetting Gemini quota again for all Antigravity users without changing weekly refresh time! Want to give you all one final push with Neon…"
+        },
+        "event_id": "2137657618319728735"
+      },
+      {
         "time": "2026-12-24T22:51:24Z",
         "kind": "reset",
         "scope": "all",
@@ -821,5 +887,5 @@
       }
     ]
   },
-  "checked_at": "2026-12-28T20:02:27Z"
+  "checked_at": "2026-12-29T03:10:49Z"
 }
