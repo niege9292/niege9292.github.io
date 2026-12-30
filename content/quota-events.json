@@ -9,16 +9,16 @@
         "source": "https://x.com/thsottiaux/status/2138087855608275015",
         "details": {
           "announcement": {
-            "zh": "Codex 已发布额度重置公告。",
-            "en": "Codex published a notice: quota reset."
+            "zh": "所有付费用户的 Codex 额度已重置。",
+            "en": "Codex usage limits for all paid users have been reset."
           },
           "context": {
             "zh": "假期",
             "en": "Holiday"
           },
           "scope": {
-            "zh": "所有付费用户 · 已公告",
-            "en": "All paid users · Announced"
+            "zh": "所有付费用户",
+            "en": "All paid users"
           },
           "quote": "ok"
         },
@@ -887,5 +887,5 @@
       }
     ]
   },
-  "checked_at": "2026-12-30T02:15:50Z"
+  "checked_at": "2026-12-30T08:24:12Z"
 }
