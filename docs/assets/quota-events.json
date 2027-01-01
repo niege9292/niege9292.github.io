@@ -3,24 +3,24 @@
   "providers": {
     "codex": [
       {
-        "time": "2026-12-31T05:36:44Z",
+        "time": "2027-01-01T01:10:43Z",
         "kind": "reset",
         "scope": "paid",
-        "source": "https://x.com/thsottiaux/status/2138509638547222619",
+        "source": "https://x.com/thsottiaux/status/2138805081932001443",
         "details": {
           "announcement": {
-            "zh": "Codex 已发布额度重置公告。",
-            "en": "Codex published a notice: quota reset."
+            "zh": "所有付费用户的 Codex 额度已重置。",
+            "en": "Codex usage limits for all paid users have been reset."
           },
           "context": {
-            "zh": "适用范围为所有付费用户。具体到账以账户用量页为准。",
-            "en": "Affected accounts: All paid users. See account usage for delivery."
+            "zh": "新年",
+            "en": "New Year"
           },
           "scope": {
-            "zh": "所有付费用户 · 已公告",
-            "en": "All paid users · Announced"
+            "zh": "所有付费用户",
+            "en": "All paid users"
           },
-          "quote": "Tomorrow = Reset"
+          "quote": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027…"
         },
         "event_id": "2138488687654748540"
       },
@@ -909,5 +909,5 @@
       }
     ]
   },
-  "checked_at": "2026-12-31T19:59:39Z"
+  "checked_at": "2027-01-01T02:20:41Z"
 }
